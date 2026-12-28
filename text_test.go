@@ -3,6 +3,7 @@ package kc1
 import (
 	"os"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -20,19 +21,28 @@ func roundTrip(t *testing.T, ctx int, text string) int {
 }
 
 // None of the held-out lines were used to build the tables, unlike the short
-// samples in codec_test.go. The Chinese ones were written by an LLM, the others
-// are from tatoeba.org, with sentence numbers that are left out of training.
+// samples in codec_test.go. The Chinese ones were written by an LLM. The others
+// are from tatoeba.org, with sentence numbers that are left out of training, and
+// without those that nearly repeat a sentence of the training text.
 func TestHeldOutCompression(t *testing.T) {
 	for _, tc := range []struct {
 		file     string
 		ctx      int
 		minSaved float64
 	}{
-		{"testdata/heldout_zh.txt", CtxHanja, 0.55},
-		{"testdata/heldout_zh_tw.txt", CtxHanja, 0.55},
-		{"testdata/heldout_en.txt", CtxEnglish, 0.62},
-		{"testdata/heldout_ja.txt", CtxJapanese, 0.70},
-	} {
+		{"testdata/heldout_zh.txt", CtxChinese, 0.70},
+		{"testdata/heldout_zh_tw.txt", CtxChineseTW, 0.68},
+		{"testdata/heldout_tl.txt", CtxFilipino, 0.69},
+		{"testdata/heldout_id.txt", CtxIndonesian, 0.73},
+		{"testdata/heldout_ms.txt", CtxMalay, 0.72},
+		{"testdata/heldout_en.txt", CtxEnglish, 0.67},
+		{"testdata/heldout_ja.txt", CtxJapanese, 0.74},
+		{"testdata/heldout_ru.txt", CtxRussian, 0.80},
+		{"testdata/heldout_fr.txt", CtxFrench, 0.71},
+		{"testdata/heldout_hi.txt", CtxHindi, 0.86},
+		{"testdata/heldout_vi.txt", CtxVietnamese, 0.75},
+		{"testdata/heldout_th.txt", CtxThai, 0.87},
+		{"testdata/heldout_ko.txt", CtxKo, 0.73}} {
 		data, err := os.ReadFile(tc.file)
 		if err != nil {
 			t.Fatal(err)
@@ -64,7 +74,7 @@ func TestHanziFoldingIsLossless(t *testing.T) {
 		"오늘 国会议事堂 갔다가 景福宮 갔어요 🙂 发票",
 		"𠮷野家龘靐齉㗎", // outside the table
 	} {
-		for ctx := range 5 {
+		for ctx := range numCtx {
 			roundTrip(t, ctx, text)
 		}
 	}
@@ -73,6 +83,7 @@ func TestHanziFoldingIsLossless(t *testing.T) {
 		for _, r := range e {
 			roundTrip(t, CtxHanja, string(r))
 			roundTrip(t, CtxHanja, "这个们"+string(r))
+			roundTrip(t, CtxChinese, string(r))
 		}
 	}
 }
@@ -81,8 +92,11 @@ func FuzzTextRoundTrip(f *testing.F) {
 	f.Add("头发发现 後面 20分。", uint8(2))
 	f.Add("Hello THERE. it's 5pm! McDonald's? \x01\x04", uint8(3))
 	f.Add("キャンプでヴァイオリンをギュッと、ーゕゖヷゐゑ㍿", uint8(4))
+	f.Add("ÉCOLE. école İstanbul ǅ ß ẞ Привет, МИР. ça", uint8(11))
+	f.Add("각힣ㅋㅋ ㅠ 뷁 \u1100\u1161\u11a8 \x05", uint8(1))
+	f.Add("สวัสดี नमस्ते Tiếng Việt e\u0301", uint8(13))
 	f.Fuzz(func(t *testing.T, text string, ctx uint8) {
-		roundTrip(t, int(ctx%5), strings.ToValidUTF8(text, ""))
+		roundTrip(t, int(ctx%numCtx), strings.ToValidUTF8(text, ""))
 	})
 }
 
@@ -101,10 +115,10 @@ func TestDecodeGarbage(t *testing.T) {
 			seed = seed*1664525 + 1013904223
 			data[i] = byte(seed >> 24)
 		}
-		for ctx := range 5 {
+		for ctx := range numCtx {
 			_, _ = codec.DecodeText(ctx, data)
 		}
-		_, _ = codec.DecodeBatch(append([]byte{'K', 'C', batchVer, 3, 0}, data...))
+		_, _ = codec.DecodeBatch(append([]byte{'K', 'C', batchVer, byte(data[0] % numCtx), 0}, data...))
 	}
 }
 
@@ -114,9 +128,12 @@ func BenchmarkEncode(b *testing.B) {
 		ctx  int
 		text string
 	}{
-		{"zh", CtxHanja, "请问这附近有什么好吃的烤肉店吗？我们一共四个人，想找便宜一点的。"},
+		{"zh", CtxChinese, "请问这附近有什么好吃的烤肉店吗？我们一共四个人，想找便宜一点的。"},
 		{"en", CtxEnglish, "Is there a good barbecue place near here? There are four of us."},
 		{"ja", CtxJapanese, "この近くに美味しい焼肉屋さんはありますか？四人です。"},
+		{"ko", CtxKo, "이 근처에 맛있는 고깃집 있나요? 저희 네 명이에요."},
+		{"ru", CtxRussian, "Здесь рядом есть хороший ресторан? Нас четверо."},
+		{"th", CtxThai, "แถวนี้มีร้านหมูย่างอร่อยๆ ไหมคะ เรามากันสี่คน"},
 	} {
 		b.Run(bc.name, func(b *testing.B) {
 			b.ReportAllocs()
@@ -127,8 +144,39 @@ func BenchmarkEncode(b *testing.B) {
 	}
 }
 
+func TestCtxFor(t *testing.T) {
+	for ctx, l := range languages {
+		if l.code != "" && (CtxFor(l.code) != ctx || codec.model(ctx) == nil) {
+			t.Errorf("no model for %q", l.code)
+		}
+	}
+	if CtxFor("") != CtxLatin || CtxFor("xx") != CtxLatin {
+		t.Error("an unknown language must have the Latin context")
+	}
+}
+
+// Many goroutines may need a model at once.
+func TestConcurrentFirstUse(t *testing.T) {
+	c := New(Phrases{})
+	var wg sync.WaitGroup
+	for range 8 {
+		wg.Go(func() {
+			if got, err := c.DecodeText(CtxThai, c.EncodeText(CtxThai, "สวัสดี")); err != nil || got != "สวัสดี" {
+				t.Errorf("got %q, %v", got, err)
+			}
+		})
+	}
+	wg.Wait()
+}
+
 func BenchmarkNew(b *testing.B) {
 	for b.Loop() {
 		New(Phrases{})
+	}
+}
+
+func BenchmarkWarm(b *testing.B) {
+	for b.Loop() {
+		New(Phrases{}).Warm()
 	}
 }

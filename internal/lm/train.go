@@ -1,198 +1,466 @@
 package lm
 
 import (
+	"cmp"
 	"fmt"
+	"maps"
 	"math"
+	"runtime"
 	"slices"
 	"strings"
+	"sync"
 	"unicode/utf8"
 )
 
-// Train builds a model file with a dictionary of size words from lines of text.
-//
-// It starts from the most frequent character sequences, and repeatedly splits the
-// text with the current dictionary and keeps the entries that save the most.
-func Train(kind Kind, lines []string, size int) string {
-	m := &Model{Kind: kind, Marks: map[int][]int{}}
-	var texts [][]rune
-	count := map[string]float64{}
+// Options are what differs between languages.
+type Options struct {
+	Kind     Kind
+	Size     int // words in the dictionary, besides single characters
+	MaxRunes int // of a word
+	MinCount int // of a word in the text
+	RawFirst rune
+	RawBits  int
+}
+
+// Trainer builds a model from text. It starts from the most frequent character
+// sequences, and repeatedly splits the text with the current dictionary and keeps
+// the words that save the most.
+type Trainer struct {
+	m       *Model
+	texts   [][]rune
+	singles int // the tokens before this are single characters
+}
+
+// NewTrainer trains the dictionary. Finish chooses the classes.
+func NewTrainer(opt Options, lines []string) *Trainer {
+	m := &Model{Kind: opt.Kind, RawFirst: opt.RawFirst, RawBits: opt.RawBits}
+	t := &Trainer{m: m}
 	for _, line := range lines {
-		in, ok := m.prepare(line)
-		if !ok {
-			continue
+		if in, ok := m.prepare(line); ok && len(in) > 0 {
+			t.texts = append(t.texts, in)
 		}
-		texts = append(texts, in)
-		s := string(in)
-		for i := range s { // every run of up to maxTokenRunes characters
-			n, end := 0, i
-			for n < maxTokenRunes && end < len(s) {
-				_, w := utf8.DecodeRuneInString(s[end:])
-				end += w
-				n++
-				count[s[i:end]]++
+	}
+
+	// A sequence is only counted if the one without its last character was
+	// frequent enough, which keeps the count small.
+	count := map[string]int{}
+	for n := 1; n <= opt.MaxRunes; n++ {
+		longer := map[string]int{}
+		for _, in := range t.texts {
+			for i := 0; i+n <= len(in); i++ {
+				if n > 1 && (count[string(in[i:i+n-1])] < opt.MinCount || count[string(in[i+1:i+n])] < opt.MinCount) {
+					continue
+				}
+				longer[string(in[i:i+n])]++
+			}
+		}
+		for tok, c := range longer {
+			if n == 1 || c >= opt.MinCount {
+				count[tok] = c
 			}
 		}
 	}
 
-	keep := map[string]float64{}
+	keep := map[string]bool{}
 	var words []string
 	for tok, n := range count {
-		if utf8.RuneCountInString(tok) == 1 {
-			if n >= 3 && !isControl(rune(tok[0])) || tok[0] < 0x80 {
-				keep[tok] = n
-			}
-		} else if n >= 20 {
+		if utf8.RuneCountInString(tok) > 1 {
 			words = append(words, tok)
+		} else if n >= 3 {
+			keep[tok] = true
 		}
 	}
-	gain := func(tok string) float64 { return count[tok] * float64(utf8.RuneCountInString(tok)-1) }
-	best := func(toks []string, value func(string) float64, n int) []string {
-		slices.SortFunc(toks, func(a, b string) int {
-			if va, vb := value(a), value(b); va != vb {
-				if va > vb {
-					return -1
-				}
-				return 1
-			}
-			return strings.Compare(a, b)
-		})
-		return toks[:min(n, len(toks))]
-	}
-	words = best(words, gain, size*8)
+	words = best(words, func(tok string) float64 {
+		return float64(count[tok] * (utf8.RuneCountInString(tok) - 1))
+	}, opt.Size*8)
 
-	// What must be codable: everything typed on a keyboard, and kana by parts.
-	single := func(r rune) { keep[string(r)] += 1 }
+	// What must be codable: everything typed on a keyboard.
 	for r := rune(' '); r <= '~'; r++ {
-		single(r)
+		if opt.Kind == Kana || !isUpper(r) {
+			keep[string(r)] = true
+		}
 	}
-	single(escape)
-	if kind == English {
-		single(shift)
-		single(noShift)
-	} else {
-		single(kataMode)
+	keep[string(rune(escape))], keep[string(rune(end))] = true, true
+	switch opt.Kind {
+	case Kana:
+		keep[string(rune(kataMode))] = true
 		for r := range splitKana {
 			delete(keep, string(r))
 			delete(keep, string(r+kataShift))
 		}
 		for _, k := range splitKana {
-			keep[string(k.base)] = 1
+			keep[string(k.base)] = true
+		}
+	default:
+		keep[string(rune(shift))], keep[string(rune(noShift))] = true, true
+	}
+	singles := slices.Sorted(maps.Keys(keep))
+	t.singles = len(singles)
+	t.setup(append(singles, words...))
+	for i, tok := range m.Tokens {
+		m.Counts[0][i] = count[tok]
+		if r := []rune(tok); opt.Kind == Kana && len(r) == 1 {
+			for _, mark := range kanaMarks[r[0]] {
+				m.Counts[0][i] += count[string(joinKana[kana{r[0], mark}])]
+			}
 		}
 	}
-	singles := make([]string, 0, len(keep))
-	for tok := range keep {
-		singles = append(singles, tok)
-	}
-	slices.Sort(singles)
 
-	// Until there is something better, a token costs what its frequency says.
-	setup := func(words []string) {
-		m.Tokens = append(slices.Clone(singles), words...)
-		for c := range Classes {
+	for _, n := range []int{opt.Size * 4, opt.Size * 2, opt.Size * 3 / 2, opt.Size * 5 / 4, opt.Size, opt.Size} {
+		seen := t.parse()
+		words := t.valuable(seen, n)
+		counts := map[string]int{}
+		for i, tok := range m.Tokens {
+			for _, row := range seen.rows {
+				counts[tok] += row[i]
+			}
+		}
+		t.setup(append(slices.Clone(m.Tokens[:t.singles]), words...))
+		for i, tok := range m.Tokens {
+			m.Counts[0][i] = counts[tok]
+		}
+		m.Marks = seen.marks
+		m.fillMarks()
+	}
+	return t
+}
+
+// setup starts a dictionary with a single class.
+func (t *Trainer) setup(tokens []string) {
+	m := t.m
+	m.Tokens = tokens
+	m.classes, m.letters, m.others = nil, 0, 0
+	m.Counts = [][]int{make([]int, len(tokens))}
+	m.Marks = map[int][]int{}
+	m.fillMarks()
+	m.maxRunes = 0
+	m.reindex()
+}
+
+func best(toks []string, value func(string) float64, n int) []string {
+	slices.SortFunc(toks, func(a, b string) int {
+		return cmp.Or(cmp.Compare(value(b), value(a)), strings.Compare(a, b))
+	})
+	return toks[:min(n, len(toks))]
+}
+
+// usage is how often each token came after each character.
+type usage struct {
+	rows  map[rune]map[int]int
+	marks map[int][]int
+}
+
+func (t *Trainer) parse() usage {
+	bits := t.m.idealBits()
+	cost := func(table, sym int) float64 { return bits[table][sym] }
+	workers := min(8, runtime.GOMAXPROCS(0))
+	parts := make([]usage, workers)
+	var wg sync.WaitGroup
+	for w := range workers {
+		wg.Go(func() {
+			u := usage{rows: map[rune]map[int]int{}, marks: map[int][]int{}}
+			for i := w; i < len(t.texts); i += workers {
+				in := t.texts[i]
+				at := 0
+				var prev rune
+				for _, s := range append(t.m.split(in, cost), t.m.endStep(in)) {
+					if s.Table >= MarkTables {
+						if u.marks[s.Table] == nil {
+							u.marks[s.Table] = make([]int, len(t.m.Marks[s.Table]))
+						}
+						u.marks[s.Table][s.Sym]++
+						continue
+					}
+					if u.rows[prev] == nil {
+						u.rows[prev] = map[int]int{}
+					}
+					u.rows[prev][s.Sym]++
+					switch s.Sym {
+					case t.m.kata, t.m.endSym:
+					case t.m.escSym:
+						at++
+					default:
+						at += utf8.RuneCountInString(t.m.Tokens[s.Sym])
+					}
+					if at > 0 {
+						prev = in[at-1]
+					}
+				}
+			}
+			parts[w] = u
+		})
+	}
+	wg.Wait()
+	all := parts[0]
+	for _, u := range parts[1:] {
+		for prev, row := range u.rows {
+			if all.rows[prev] == nil {
+				all.rows[prev] = map[int]int{}
+			}
+			for sym, n := range row {
+				all.rows[prev][sym] += n
+			}
+		}
+		for table, counts := range u.marks {
+			if all.marks[table] == nil {
+				all.marks[table] = make([]int, len(counts))
+			}
+			for i, n := range counts {
+				all.marks[table][i] += n
+			}
+		}
+	}
+	return all
+}
+
+func (m *Model) idealBits() map[int][]float64 {
+	bits := map[int][]float64{}
+	for table, weights := range m.Weights() {
+		total := 0
+		for _, w := range weights {
+			total += w
+		}
+		b := make([]float64, len(weights))
+		for i, w := range weights {
+			b[i] = -math.Log2(float64(w) / float64(total))
+		}
+		bits[table] = b
+	}
+	return bits
+}
+
+// valuable returns the n words that save the most over spelling them out.
+func (t *Trainer) valuable(seen usage, n int) []string {
+	m, bits := t.m, t.m.idealBits()
+	used := make([]int, len(m.Tokens))
+	for _, row := range seen.rows {
+		for sym, c := range row {
+			used[sym] += c
+		}
+	}
+	saves := map[string]float64{}
+	words := slices.Clone(m.Tokens[t.singles:])
+	for i, tok := range words {
+		sym := i + t.singles
+		if used[sym] == 0 {
+			continue
+		}
+		spelled := 0.0
+		for _, s := range m.split([]rune(tok), func(table, other int) float64 {
+			if other == sym && table < MarkTables {
+				return 1e6 // not with itself
+			}
+			return bits[table][other]
+		}) {
+			spelled += bits[s.Table][s.Sym]
+		}
+		saves[tok] = float64(used[sym]) * (spelled - bits[0][sym])
+	}
+	return best(words, func(tok string) float64 { return saves[tok] }, n)
+}
+
+// Finish sorts the preceding characters into classes by what tends to follow
+// them, and returns the model. It can be called again with another number.
+func (t *Trainer) Finish(classes int) *Model {
+	m := *t.m
+	f := &Trainer{m: &m, texts: t.texts, singles: t.singles}
+	for range 2 {
+		seen := f.parse()
+		m.classify(seen.rows, classes)
+		m.Counts = make([][]int, classes)
+		for c := range m.Counts {
 			m.Counts[c] = make([]int, len(m.Tokens))
 		}
-		m.Marks = map[int][]int{}
-		for base, marks := range kanaMarks {
-			for v := range 4 {
-				m.Marks[Classes+int(base-kanaFirst)*4+v] = make([]int, len(marks))
+		for _, prev := range slices.Sorted(maps.Keys(seen.rows)) {
+			for sym, n := range seen.rows[prev] {
+				m.Counts[m.class(prev)][sym] += n
 			}
 		}
-		m.reindex()
+		m.Marks = seen.marks
+		m.fillMarks()
 	}
-	setup(words)
-	for i, tok := range m.Tokens {
-		for c := range Classes {
-			m.Counts[c][i] = int(count[tok])/Classes + 1
-		}
-		if kind == Japanese && kanaMarks[[]rune(tok)[0]] != nil && utf8.RuneCountInString(tok) == 1 {
-			for _, mark := range kanaMarks[[]rune(tok)[0]] {
-				r := joinKana[kana{[]rune(tok)[0], mark}]
-				m.Counts[1][i] += int(count[string(r)])
-			}
-		}
-	}
+	return &m
+}
 
-	for _, n := range []int{size * 4, size * 2, size * 3 / 2, size * 5 / 4, size, size, size} {
-		// Costs from the counts so far.
-		weights := m.Weights()
-		bits := map[int][]float64{}
-		for t, w := range weights {
-			total := 0
-			for _, v := range w {
-				total += v
-			}
-			b := make([]float64, len(w))
-			for i, v := range w {
-				b[i] = -math.Log2(float64(v) / float64(total))
-			}
-			bits[t] = b
+// maxOwnRows is how many characters are considered on their own. The rest go by
+// whether they are letters.
+const maxOwnRows = 96
+
+// classify merges the characters whose followers are most alike until there are
+// n classes.
+func (m *Model) classify(rows map[rune]map[int]int, n int) {
+	type cluster struct {
+		chars   []rune
+		letters bool // has the letters that are not on their own
+		others  bool
+		row     map[int]int
+		total   int
+		cost    float64
+	}
+	xlog := func(v int) float64 {
+		if v == 0 {
+			return 0
 		}
-		used, marks := make([][Classes]int, len(m.Tokens)), map[int][]int{}
-		for _, in := range texts {
-			for _, s := range m.split(in, func(t, sym int) float64 { return bits[t][sym] }) {
-				if s.Table < Classes {
-					used[s.Sym][s.Table]++
-				} else {
-					if marks[s.Table] == nil {
-						marks[s.Table] = make([]int, len(m.Marks[s.Table]))
-					}
-					marks[s.Table][s.Sym]++
+		return float64(v) * math.Log2(float64(v))
+	}
+	costOf := func(row map[int]int, total int) float64 {
+		// In a fixed order: adding floats in another one may break a tie
+		// another way.
+		c := 0.0
+		for _, sym := range slices.Sorted(maps.Keys(row)) {
+			c -= xlog(row[sym])
+		}
+		return c + xlog(total)
+	}
+	size := func(r rune) int {
+		n := 0
+		for _, c := range rows[r] {
+			n += c
+		}
+		return n
+	}
+	sizes := map[rune]int{}
+	for r := range rows {
+		sizes[r] = size(r)
+	}
+	chars := slices.SortedFunc(maps.Keys(rows), func(a, b rune) int {
+		return cmp.Or(cmp.Compare(sizes[b], sizes[a]), cmp.Compare(a, b))
+	})
+	letters := &cluster{letters: true, row: map[int]int{}}
+	others := &cluster{others: true, row: map[int]int{}}
+	clusters := []*cluster{letters, others}
+	own := 0
+	for _, r := range chars {
+		if own < maxOwnRows && sizes[r] >= 50 {
+			own++
+			clusters = append(clusters, &cluster{chars: []rune{r}, row: rows[r], total: sizes[r]})
+			continue
+		}
+		pool := others
+		if isLetter(r) {
+			pool = letters
+		}
+		for sym, c := range rows[r] {
+			pool.row[sym] += c
+			pool.total += c
+		}
+	}
+	for _, c := range clusters {
+		c.cost = costOf(c.row, c.total)
+	}
+	merge := func(a, b *cluster) *cluster {
+		row := maps.Clone(a.row)
+		for sym, c := range b.row {
+			row[sym] += c
+		}
+		return &cluster{
+			chars: append(slices.Clone(a.chars), b.chars...), letters: a.letters || b.letters, others: a.others || b.others,
+			row: row, total: a.total + b.total,
+		}
+	}
+	loss := func(a, b *cluster) float64 {
+		if len(a.row) < len(b.row) {
+			a, b = b, a
+		}
+		// cost(a+b) - cost(a) - cost(b), over the symbols of the smaller row
+		d := xlog(a.total+b.total) - xlog(a.total) - xlog(b.total)
+		for _, sym := range slices.Sorted(maps.Keys(b.row)) {
+			d -= xlog(a.row[sym]+b.row[sym]) - xlog(a.row[sym]) - xlog(b.row[sym])
+		}
+		return d
+	}
+	losses := map[[2]*cluster]float64{}
+	for i, a := range clusters {
+		for _, b := range clusters[:i] {
+			losses[[2]*cluster{b, a}] = loss(b, a)
+		}
+	}
+	for len(clusters) > n {
+		bi, bj, least := 0, 0, math.Inf(1)
+		for j, b := range clusters {
+			for i, a := range clusters[:j] {
+				if l := losses[[2]*cluster{a, b}]; l < least {
+					bi, bj, least = i, j, l
 				}
 			}
 		}
-		// What a word saves over spelling it out.
-		saves, seen := map[string]float64{}, map[string][Classes]int{}
-		words = words[:0]
-		for i, tok := range m.Tokens {
-			seen[tok] = used[i]
-			if i < len(singles) {
-				continue
-			}
-			spelled := 0.0
-			for _, s := range m.split([]rune(tok), func(t, sym int) float64 {
-				if sym == i && t < Classes {
-					return 1e6 // not with itself
-				}
-				return bits[t][sym]
-			}) {
-				spelled += bits[s.Table][s.Sym]
-			}
-			for c, v := range used[i] {
-				saves[tok] += float64(v) * (spelled - bits[c][i])
-			}
-			words = append(words, tok)
+		merged := merge(clusters[bi], clusters[bj])
+		clusters = slices.Delete(clusters, bj, bj+1)
+		clusters = slices.Delete(clusters, bi, bi+1)
+		for _, c := range clusters {
+			losses[[2]*cluster{c, merged}] = loss(c, merged)
 		}
-		words = best(words, func(tok string) float64 { return saves[tok] }, n)
-		setup(words)
-		for i, tok := range m.Tokens {
-			for c := range Classes {
-				m.Counts[c][i] = seen[tok][c]
-			}
+		clusters = append(clusters, merged)
+	}
+	m.classes = map[rune]int{}
+	for i, c := range clusters {
+		for _, r := range c.chars {
+			m.classes[r] = i
 		}
-		for t, v := range marks {
-			m.Marks[t] = v
+		if c.letters {
+			m.letters = i
+		}
+		if c.others {
+			m.others = i
 		}
 	}
+}
 
+// Bytes is the size of lines encoded one by one, if codes had no rounding.
+func (m *Model) Bytes(lines []string) int {
+	bits := m.idealBits()
+	total := 0
+	for _, line := range lines {
+		in, ok := m.prepare(line)
+		if !ok {
+			total += len(line)
+			continue
+		}
+		n := 0.0
+		for _, s := range m.split(in, func(table, sym int) float64 { return bits[table][sym] }) {
+			n += bits[s.Table][s.Sym]
+			if s.Escaped {
+				n += float64(m.RawCost(s.Raw))
+			}
+		}
+		total += int(math.Ceil(n / 8))
+	}
+	return total
+}
+
+// String is the model file.
+func (m *Model) String() string {
 	var b strings.Builder
-	for i, tok := range m.Tokens {
-		for c := range Classes {
-			fmt.Fprintf(&b, "%d ", m.Counts[c][i])
+	fmt.Fprintf(&b, "kc1model %s %d %d %d %x %d\n", kindNames[m.Kind], len(m.Counts), m.letters, m.others, m.RawFirst, m.RawBits)
+	for c := range m.Counts {
+		fmt.Fprintf(&b, "class %d", c)
+		for _, r := range slices.Sorted(maps.Keys(m.classes)) {
+			if m.classes[r] == c {
+				fmt.Fprintf(&b, " %x", r)
+			}
 		}
+		b.WriteByte('\n')
+	}
+	for i, tok := range m.Tokens {
+		var line []string
+		for _, counts := range m.Counts {
+			s := ""
+			if counts[i] > 0 {
+				s = fmt.Sprint(counts[i])
+			}
+			line = append(line, s)
+		}
+		b.WriteString(strings.TrimRight(strings.Join(line, ","), ","))
+		b.WriteByte(' ')
 		b.WriteString(tok)
 		b.WriteByte('\n')
 	}
-	tables := make([]int, 0, len(m.Marks))
-	for t := range m.Marks {
-		tables = append(tables, t)
-	}
-	slices.Sort(tables)
-	for _, t := range tables {
-		if slices.Max(m.Marks[t]) == 0 {
+	for _, table := range slices.Sorted(maps.Keys(m.Marks)) {
+		if slices.Max(m.Marks[table]) == 0 {
 			continue
 		}
-		fmt.Fprintf(&b, "mark %d", t)
-		for _, v := range m.Marks[t] {
+		fmt.Fprintf(&b, "mark %d", table)
+		for _, v := range m.Marks[table] {
 			fmt.Fprintf(&b, " %d", v)
 		}
 		b.WriteByte('\n')

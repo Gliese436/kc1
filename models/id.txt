@@ -1,0 +1,8279 @@
+kc1model letters 8 7 7 0 0
+class 0 20
+class 1 0
+class 2 21 2e 3f
+class 3 1 2 22 2c 2d 65
+class 4 61 75
+class 5 67 68 6b 6d 74
+class 6 69 6e
+class 7 30 31 32 36 38 39 62 63 64 66 6a 6c 6f 70 72 73 76 77 79 7a
+21,,,,,,1,8 
+12,123,,2 
+8,,,4,5,6,2,6 
+,,26645,154,96,71,98,58 
+,,119,18,209,263,241,216  
+2,,5,5,195,209,183,125 !
+50,166,64,7,12,22,18,18 "
+,,,,,,,1 #
+3 $
+,,,,,,,8 %
+1,,,,,,,1 &
+14,,,1,8,5,,9 '
+10,6,,,4,,1,1 (
+,,,,2,4,8,4 )
+,,,,,,,1 *
+2,,,,,1,,4 +
+,,,1,49,42,44,25 ,
+10,,,8,175,260,143,120 -
+3,,41,101,1892,1697,1879,1398 .
+,,1,,3,8,3,5 /
+2,,,,,,,34 0
+40,5,3,3,,1,,29 1
+40,2,,3,,,,27 2
+10,1,1,1,,,,16 3
+11,,,1,,,,26 4
+14,,1,2,,,,17 5
+26,1,,1,,,,34 6
+12,,,,,,,20 7
+17,,1,2,,1,,31 8
+13,,1,,,,,18 9
+,,,,5,3,2,14 :
+,,,,3,4,5,1 ;
+ <
+ =
+1 >
+22,,4,34,716,514,612,363 ?
+ @
+2 [
+ \
+,,,,1,1 ]
+ ^
+ _
+ `
+19,13,,22,14,12,15,16 a
+22,4,,17,24,2,9,11 b
+23,9,,13,3,,15,15 c
+40,7,,9,31,2,11,41 d
+31,3,,10,20,4,43,42 e
+21,13,,17,19,1,6,22 f
+32,12,,26,21,3,27,3 g
+17,2,,16,59,28,6,53 h
+24,19,,26,87,82,29,76 i
+17,8,,3,2,,5,6 j
+60,23,,31,44,7,19,27 k
+17,1,,8,5,,5,16 l
+24,11,,33,38,2,14,29 m
+33,3,,21,26,8,11,21 n
+4,4,,10,15,6,18,26 o
+137,86,,33,43,6,21,29 p
+1,,,11,2,,1,2 q
+32,6,,8,30,7,17,1 r
+61,37,,28,35,18,42,51 s
+58,28,,21,53,9,23,48 t
+11,2,,11,23,13,23,51 u
+4,8,,2,2,1,6,1 v
+11,12,,10,6,2,,17 w
+7,,,14,12,1,6,3 x
+,2,,11,11,22,4,65 y
+6,3,,14,24,1,8,3 z
+ {
+ |
+ }
+,,,,,1 ~
+2,,,,,,,2 °
+,,,,,1,,3 é
+3 “
+,,2,1 ”
+1,,,,1,,1 ！
+249,1014,,18,1,10,1,11 aku
+266,813,,20,1,,9,1 dia
+10,960,,14,2,1,,1 tom
+239,565,,11,,,,2 saya
+15,3,,13,148,161,253,126 nya
+,,,20,253,253,234,189 , 
+38,15,,15,110,209,88,153 an
+140,262 mereka
+104,59,,19,59,82,150,70 ku
+,,,4,134,111,113,80  untuk
+,,1,3,206,194,163,111  di
+241,278,,5,2 kamu
+,,,1,200,87,136,51  yang
+1,,,10,214,214,400,195 nya.
+,,,17,125,103,113,93  
+,,,11,143,81,89,111  adalah 
+,,3,4,138,120,142,117  dengan 
+86,248,,11 kami
+,,6,2,117,103,148,88  itu
+30,12,,18,73,59,114,48 mu
+18,265,,8,,,,1 apakah 
+146,379,,4,,4,,2 aku 
+92,144,,1,,,1,3 kita
+,,,1,72,60,70,33  dari
+,,4,5,109,131,98,26  ber
+156,90,,18,15,1,17,8 ke
+,,,,103,90,37,25  melakukan
+113,284,,7 saya 
+,,4,3,80,80,84,78  dan 
+24,7,,17,54,69,43,78 kan
+,,,,209,19,22,12  tidak bisa
+,,,,66,38,38,38  dengan
+60,233,,7,,10,,7 ini 
+,,,5,98,84,102,46  yang 
+165,30,,4 orang
+,,2,2,82,61,87,48  ini
+,,,1,84,84,65,46  ter
+101,63,,5,,,1,1 bahasa
+,,2,2,90,82,110,35  ke
+,,4,3,120,43,78,29  tidak
+,,,,90,62,33,11  memiliki 
+70,52,,4,1,6,8,7 ada
+2,1,,5,39,130,66,96 kan 
+91,245,,4 dia 
+101,158,,8,1 kamu 
+,,,2,122,64,98,21  tom
+,,,5,59,94,126,54 nya 
+95,77,,,4,7,1 kau
+36,253,,2 aku tidak
+75,122,,1 tidak ada
+23,157,,2 tolong 
+110,43,,11,7,,2,24 per
+,,,2,53,59,43,44  dan
+,,,12,85,124,174,60 ku.
+,,,2,55,57,75,8  menjadi 
+183,25,,1 seorang 
+27,72,,18,25,,17,20 di
+34,169,,3,,,1 jangan 
+,,2,6,50,48,46,43  dalam 
+80,115,,2,,,,1 apa yang 
+,,4,3,86,64,69,24  se
+,,,,53,79,65,44  dari 
+81,27,,10,,,3 rumah
+,,,6,81,9,45,69  bahasa
+39,12,,22,30,28,31,41 si
+1,287,,1,2 tom 
+4,1,,8,48,39,33,28 lah
+,,,1,81,99,165,53  itu.
+16,60,,6,,,,21 terima kasih
+45,44,,1 anak-anak
+48,19,,7 mungkin
+,,2,1,60,47,32,38  pada 
+,,,2,54,40,42,14  pergi ke
+2,,,5,78,64,155,51 mu.
+22,141,,3,,12,,1 apa 
+,,,,45,21,2,2  meninggal
+35,120,,6 bagaimana 
+,,1,,45,52,36,17  meng
+62,18,,8 dokter
+,,,1,74,39,31,4  berbicara
+42,12,,9,1,22,18,40 al
+26,75,,9,,,5,1 selamat
+66,62,,2,,12,5,24 ia
+,,,4,84,85,99,43  ini.
+52,17,,1 wanita
+81 melakukannya
+29,17,,11,24,2,3,23 men
+,,,3,44,13,33,8  juga
+,,,1,54,30,22,11  telah
+20,49,,11,11,5,4,7 ber
+,,2,3,40,40,29,17  belajar
+,,2,,44,28,26,9  tidur
+57,25,,2 mobil
+,,1,3,53,39,12,11  sedang
+33,12,,5,,,5 rencana
+22,8,,14,23,28,15,25 in
+42,78,,8,,3,,7 anda
+33,117,,2,2,,,2 itu 
+54,10,,12,10,5,12,22 sa
+,,,4,64,132,49,81 an.
+66,12,,4,,1,2,15 uang
+38,56,,24,1,,6,11 se
+21,96,,4,1 jangan
+113,2 tidak pernah
+87,32 beberapa 
+,,,2,34,27,48,19  lebih 
+,,,11,50,36,37,8  mary
+,,1,1,42,44,16,6  datang
+20,121,,7 aku akan
+30,101,,1 di mana 
+,,,1,38,20,31,13  bahwa 
+51,11,,16,6,1,3,29 ko
+,,,1,41,42,20,14  menunggu
+89,27,,3,2,2,1,4 hal
+49,17 semua
+,,,2,76,2,5,2  inggris
+,,,,18,15,15,5  menemukan
+39,13,,7,,,1 waktu
+,,,2,46,30,25,10  lagi
+24,17,,1 bagaimana
+,,,,32,19,14,11  saja
+88,13,,8 mulai
+55,16,,1,,6,1 berhenti
+,,1,,26,21,10,3  menulis
+,,,,52,19,15,12  ingin
+,,,1,39,37,7  mendengar
+60,10,,,,,10,3 bangun
+1,89,,1 apakah anda
+87,108,,4,,,5,1 ada 
+,,,2,37,32,18,6  bekerja
+47,25,,1 kereta
+88,9,,1,,,,5 satu
+,,1,3,49,49,36,10  bisa
+30,27,,5,1,3,5,15 lihat
+18,80,,1,6,1,,1 itu
+,,,,46,29,23,13  bermain 
+57,9,,18,3,9,7,13 re
+121,16,,4 banyak 
+53,35,,2 kucing
+54,17,,14,3,,1,11 jam
+,85,,6 mary
+,,,1,21,21,10,2  menikah
+,,,1,29,32,14,7  mengatakan
+14,127,,1 aku ingin
+,,,,41,29,9,9  memberitahu
+,,,,35,28,38,2  bertemu
+48 meninggalkan
+25,5,,28,19,2,2,29 li
+,,,2,31,23,26,21 , tapi 
+,,,,43,57,48,33  di 
+,,,,10,17,3,6  menyelesaik
+134,12 sebuah 
+66,5,,,,,3,1 duduk
+70,19,,10,,,,1 hari
+,,1,3,33,17,31,24  baru
+,,,,42,68,38,19  men
+81,32,,5,3,1,7,7 pe
+,,1,,17,48,22,9  sekali
+,,,1,68,21,14,1  tidak akan
+,,,1,40,19,28,31 , 
+,,,1,14,3,7,5  favorit
+,,,,17,29,3  mengenal
+,,,,36,35,39,9  anda
+15,69,,1,,7,,3 ini
+28,27,,13,,,,2 tidak
+,,1,1,48,14,6  benar-benar
+,,,1,57,10,34,14  tentang 
+60,47,,1,,,,1 kalian
+,,,,71,42,19,2  punya 
+22,18 anak perempu
+3,3,,3,10,28,18,29 el
+37,19,,14,9,9,9,9 ma
+,,,2,38,49,53,34  itu 
+44,21,,3,,1 hujan
+,,,5,59,70,75,27  tom.
+17,6,,12,4,11,2,32 la
+,,1,6,12,8,34,6  sebuah 
+55,80 tidak ada 
+28,3,,,,,3,9 maksud
+,,,1,30,36,18,6  sampai
+64,8,,,1,,4,7 lakukan
+45,11,,4 pertanyaan
+,,4,3,33,30,41,34  ini 
+,,1,,39,34,27,4  makan
+,,,6,41,37,16,10  seperti 
+44,18,,2,,,20 jalan
+,,,3,20,21,31,17  bersama
+29,6,,8,11,6,18,38 ta
+27,4,,5,5,8,7,33 ak
+,,,,39,32,12,1  terlalu
+61,3,,3,3 negara
+,,,,11,13,23,11  atau
+,,,,31,49,29,5  melihat 
+,,,1,73,13,5,8  tidak tahu 
+,,,,81,32,49,15  lagi.
+,,3,1,27,33,21,20  karena 
+27,11,,12,15,1,14,18 to
+37,23,,13 burung
+66,9,,1 pernah
+,,3,1,43,19,18,4  hanya
+,,,1,30,33,32,7  sangat 
+,,,,32,15,4,1  seharusnya
+,,,,69,5,8,1  tidak mau
+,137,,9 tom tidak
+,,,,38,70,27,45 an 
+31,26,,5,,,,6 ayah
+37,8,,6,,,10 percaya
+26,16,,17,8,4,2,13 ga
+,69,,7 sami
+111,5,,,,,,1 dua 
+31,82 apa yang
+11,1,,14,26,9,10,17 ra
+,,1,,26,22,30,8  satu 
+21,55,,1,,,1 kalau 
+22,108,,2 saya tidak
+57 menggunakan 
+50 membaca buku
+32,6,,2,,11,1,1 gambar
+,,,,21,10,13,5  bantuan
+39 menghabiskan
+,,,,37,23,2,5  memakai 
+1,,,2,33,50,35,45 mu?
+18,70,,4 berapa 
+,,,,20,23,15,5  membantu
+,,,1,23,30,10,5  seperti
+31,14,,18,,,,3 cepat
+33,2 satu-satunya
+,,,,38,31,29,4  hidup
+,,,1,46,39,40,21  untuk 
+43,14,,5,12,2,13,20 te
+2,,,1,42,30,31,13 lah 
+17,5,,7,4,8,2,31 lo
+,,,1,14,9,12,5  merupakan 
+17,71,,2 siapa yang
+27,58 semua orang
+69,41 semua 
+33,22 orang-orang
+33,103,,,,,1 dia tidak
+,,,,33,21,15,5  sering
+20,5,,7,,,,2 bintang
+,,,5,34,5,8,1  belum
+46,39,,5 tidak 
+12,56 mari kita 
+31,11,,5,1,10,3,16 le
+83,12,,,,,1,4 tiga 
+,,,,30,23,21,9  memper
+51,5,,2,,,,14 masalah
+50,14,,6,,,6 mau
+37,,,1,,,7,14 dekat
+,,,1,49,25,21,13  sudah
+,,,,18,15,9,2  menelepon
+,,,1,9,44,19,21  daripada 
+,,,2,43,35,59,49 nya?
+,,,1,24,10,19,13  sebagai 
+17,50,,1 mengapa 
+22,30,,11,,1,,7 ibu
+16,13,,13,14,,25,15 na
+,,,,15,41,11,3  melihat
+,,,,33,10,16,9  selalu
+3,83 aku suka 
+55,10,,,,,1,6 teman
+11,13,,8,2,10,18,9 ter
+31,7,,1 kecelakaan
+17,1,,12,20,,20,5 ce
+43,2 mendapatkan 
+59,10,,3,,1,,4 pen
+44,10,,4,1,,1,13 nama
+25,24,,2,2,15,,21 ha
+,,,,16,22,20,18  saat 
+55,1,,,,,4 takut
+,,,,58,28,22,24  di sini.
+,,,1,29,28,23,3  mem
+28,51,,2 sudah 
+26,,,1 khawatir
+7,8,,1,,,4 minum
+43,76,,1 kami 
+25,8,,15,,,,13 tinggi
+,,,,22,8,6,6  biasanya
+,,,,17,26,29,24  per
+,,,1,36,42,62,9  mary.
+30,5,,9 banyak
+56,3,,1,1 cara
+,,,,8,15,7,1  membuat
+8,129,,4,,,,1 apakah kamu
+56,,,2,,,,2 lupa
+,,,3,23,17,21,19 , dan 
+47,8,,1 telepon
+,,,,22,16,18,16 , tetapi 
+21,18,,13,7,,4,14 me
+42,,,6 tertarik
+5,31,,3,,,,2 sudah
+17,62 kenapa 
+30,5,,1,,,,2 sulit
+40,2 selesai
+,,,1,29,34,54,20  saya.
+,,,1,41,40,17,10  membuat 
+,,,1,41,21,28,12  akan
+15,3,,9,,,,3 sungguh
+,,,,11,45,13,3  terjadi
+,,,,20,17,10,4  membutuhkan
+7,6,,5,8,11,10,19 ro
+18,8,,14,6,3,6,17 da
+12,2,,,1,,6,11 minta
+,,,,50,17,6,1  tidak ingin
+,,,,36,18,14,3  tinggal di
+,,1,,22,35,32,21  me
+55,18,,,,,,1 buku
+,,,,38,19,13,11  sangat
+41,13,,1 pria
+5,55,,1 aku pikir 
+16,47,,1 jika 
+,,,,29,36,40,26  ini?
+,,,6,11,12,12,6  "
+1,,,5,48,54,35,24 kan.
+57,14,,2 pem
+,,,1,37,39,12,38 i 
+35,6 kehidupan
+37,13,,9,,,,1 bunga
+,,,,10,28,13,13  daripada
+,,2,1,17,18,9,15  karena
+,,,,28,13,7,10  sama sekali
+47,11,,,,,8,2 tangan
+,,,,24,30,4,6  berpikir
+13,6,,20,1,6,5,9 bo
+27,13,,11,21,2,10,8 ti
+28,4,,1 di atas meja
+34,14,,4 warna
+35,12,,1,,,,3 sepeda
+27,7,,8,3,,7,8 ja
+27,14,,3 kalimat
+41,2,,1,,,,8 enam
+42 memberi tahu
+,,,,20,9,1  memahami
+,,,,59,12,1  tidak suka 
+,,,,25,26,9,3  lebih baik
+32,6,,2,,,1 harus
+36,1,,11,1,6,5,18 su
+26,2,,5,,,1,1 buah
+,,,,20,22,16,4  mengambil 
+,,,,3,19,23,2  pagi
+15,6,,3,18,3,7,11 ya
+18,2,,1,,,8,1 daftar
+39,13,,2 kamar
+18,72,,1 aku tidak 
+47,6,,6,4,,,1 kata
+1,53 apakah kamu 
+,,,,24,18,5,6  kehilangan 
+,,,2,21,17,15,5  dulu
+,,,,22,9,25,4  sesuatu
+20,2,,13,,2,7 besar
+48,,,8 berangkat
+31,5,,14 barang
+36,22,,3,,,,4 air
+,,,1,26,27,16,7  meny
+35,9,,4,3,,3,17 de
+55,3,,3 tempat
+,,,,15,24,15,8  hari ini.
+,,1,,38,25,9,7  dapat
+9,4,,1,,,,2 laki-laki
+,,,3,33,7,6  prancis
+14,3 laba-laba
+,,,,20,7,21,4  sebelum
+,,,1,44,18,9,3  terlihat
+1,,,8,8,28,2,25 ir
+,,,1,11,28,2,1  menyukai
+,,,1,16,18,8,16  atau 
+51,22,,2 hanya 
+49,2 benar-benar 
+,,,12,1,1,14  london
+,,,6,12,19,15,9  dalam
+,,,,25,22,12,2  mencoba
+35,8,,2,1,,2,5 kerja
+32,10,,3,1,2,,1 baik
+28,6 komputer
+11,68 ini adalah 
+,,,,7,3,13,1  binatang
+,,,,22,15,4  butuh 
+,,,,19,10,16,5  tentang
+8,13 akhir-akhir 
+,,,,13,29,5,7  paling 
+26,6,,24,11,,10,9 pi
+11,7,,14,,,3 jauh
+,,,1,34,15,17,8 ?" "
+,,,,15,18,10,4  membeli
+30 terbuat dari
+35,16,,1,,,1 cinta
+,,,,14,9,6,2  mengenakan 
+,,,,,,,20 ika serikat
+14,22 di mana
+41,14,,1 salah satu 
+,,,1,16,20,11,13  di sini
+34,1,,6,6,,2 marah
+29 berasal dari
+,,,20 rakhir kali 
+,,,,38,20,16,10  lebih
+32,7,,2,,,,6 saudara
+,,,2,21,5,9,3  sendiri
+15,14 pesawat
+,,,,24,13,23,3  apa?
+,,14,,15,28,52,15  saya
+25,37 para 
+14,11,,,1,,11,9 tulis
+,,,21 nyelesaikan 
+28,7,,4,,,,12 senang
+29,5,,15,,,,11 tahun
+26,9,,9,,,,3 umur
+,,,,6,10,2,4  lewat
+,,,,4,67,3,2  dan mary
+10,18,,6,,2,1 hidup
+,,,,26,12,6,2  mempunyai 
+,,,,18,11,19,9  turun
+9,24,,,,2,,19 apa
+24,18 anjing
+,,,2,15,2,3,3  kuning
+28,1,,2 pintar
+,,,,10,14,24,8  pertama
+10,5,,13,,,,3 lebih
+21,,,2 sembilan
+24,4,,12,3,,15,8 as
+,,,2,28,11,15,14  pun
+23,6,,3,,,5,10 kunci
+17,48 aku harus
+3,4,,5,6,17,7,20 at
+20,36,,1 besok 
+,,,,34,16,26,4  membeli 
+40,6,,4,1 tahu
+,,,1,27,13,14,4  suka
+29,7,,2,,1,,5 ingat
+47 belum pernah
+,,,2,15,4,2  spanyol
+,,,,17,19,17,5  kembali
+21,5 perpustakaan
+,,,,9,6,3,14  mandi
+25,34 sekarang 
+55,16 makanan
+,,1,1,47,15,8,11  sudah 
+,,,,10,10,4,7  mengemudi
+27,1,,,,,10,2 jatuh
+37,38,,,2 kau 
+,,,,17,21,5,1  mati.
+,,,,23,19,18,10  be
+19,14,,1 sungai
+27,6,,8,,,,5 kurang
+,,,1,15,5,7,2  kesukaan
+3,47,,1 apa kau 
+39,1,,1,,9 bicara
+,,,1,30,20,33,12  mereka.
+,,,,28,29,36,11  kami.
+,,,2,13,13,14,21  tanpa 
+,,,,14,21,5,2  mahal.
+,1,,4,,12,6,37 or
+24,43,,1 mungkin 
+46,8,,1 pasti
+5,46 ini bukan 
+,,,1,15,3,6,1  menangis
+,,,1,23,11,13,4  masih
+,,,,19,11,5,1  mencari
+52,14 pekerjaan
+38,1,,3,,,,2 penting
+,,,,20,17,6,1  menjawab
+51,1 mendengarkan
+,,,,19,15,21,9  ketika 
+39 menyenangkan
+30,13,,1,,,,2 istri
+24,7,,17,13,1,7,1 pas
+,,,,16,16,3,1  memutuskan
+21,14,,2,,,3,4 coba
+,,,,11,24,,1  mengerti 
+,,,1,12,7,17,9  sepanjang 
+35,7,,2,4,,1,5 mati
+,,,1,28,14,25,24  di 
+,,,,25,27,22,4  makan 
+,38,,3,,,2 ziri
+,,,1,23,11,17,13  selama 
+5,3,,9,8,5,16,6 wa
+,,,1,28,9,12,4  secara 
+23,3,,2,,2,1,9 boleh
+,,,,14,15,18,4  jam 
+19,1,,,2,,9 ketahui
+,,,,6,11,6  dibanding
+20,2,,1,,1,1,17 angka
+27,6,,3,,7,,6 kali
+,,,1,41,8,5,2  tidak dapat
+,,,,28,9,4  menggunakan
+,,,1,6,22,17,10  oleh 
+21,,,1,,,,2 planet
+,,6,,20,17,26,8  kita
+23,7,,7,12,,3,3 kar
+6,3,,1,7,17,18,21 us
+,,,,20,26,6,6  membaca 
+11,3,,,26,1,4,9 ng
+22,41,,2 ayahku
+23,2,,6,,,,4 cantik
+,,,,17,17,9,3  menjadi
+,,1,,18,9,12,8  tadi
+9,35 sekarang
+,,,1,6,2,14,1  lalu lintas
+23,17,,1 film
+,,1,,20,11,18,5  terus
+3,4,,2,,,2 cukup
+,,,,7,11,5,1  memilih
+,,,,5,12,8  puluh 
+7,64,,1 saya ingin
+24 dengan tom.
+19,20,,,6,2 kapan
+,,,,32,7,3  tidak punya
+,,4,2,19,16,24,9  apa yang
+8,14,,2,,,,1 perempuan
+32,2,,3,,,,13 siap
+20,25,,9 sampai 
+,,,1,10,20,10,3  makan siang
+,,,,30,3,8,3  masih belum
+10,2,,6,11,3,12,5 vi
+,4,,14 new york
+36,7,,6,3,,7,3 tak
+17,4,,6,1,,11,25 tu
+32,11 kursi
+10,1,,,,,2,9 tambah
+17,,,,,2,,3 bahagia
+12,9,,4,,12,1 harga
+20,5,,,,1,5 ambil
+55,4 dalam bahasa
+14,3 pernikahan
+,,1,,36,6,6,1  tidak perlu
+26,12,,4,2,10,1,6 pa
+18,11 buku-buku
+45,35 kita 
+,,,,39,7,5  akan pergi
+10,1,,,,6,1,7 hitung
+34,53 mereka 
+,,,1,14,9,15,4  berenang
+28,,,,,,,13 kenal
+27,11,,1 sepatu
+12,8,,7 dunia
+19,11,,6 rambut
+21,8,,,1,1,10 bawa
+5,53 aku tahu 
+21 menyukainya.
+9,3,,9,12,6,13 bat
+,,,,18,20,9,4  berlari
+14,7 jembatan
+,,,,31,20,12,3  menemukan 
+3,1,,10,20,3,10,7 gi
+17,17,,,3,,1 tunggu
+22,8 kakak
+3,9 anak laki-la
+,,,,17,6,10,4  membawa
+,,,,5,13,1,1  dewasa
+,,,,23,15,7  menerima 
+,,1,,25,7,14,3  pulang
+30,2,,5,,2,,3 enak
+,,1,,13,22,5,7  begitu
+,,1,,17,26,12,2  tinggal
+,,,,19,10,14  apa-apa
+43,4,,1 surat
+,,,,15,4,,1  penasaran
+,,,,46,7,24,9  sendiri.
+30,2,,,,,1,9 libur
+16,14,,11 meja
+,,,,16,17,6,1  meminta
+,,,3,6,15,5  tanah
+,,,,17,12,8,2  sedikit
+,,,,16,15,11,7  kecil
+,,,,10,10,22,6  pada
+9,1,,,,11,7,6 ganggu
+26,1,,1 sepak bola
+,,,4,17,12,12  jepang
+27,3,,1,7 siswa
+,,,,11,7,,6  kilo
+31,4 belajar baha
+9,5,,15,6,2,1,9 lu
+22,7 teman-teman
+14,1,,,,,,10 truk
+26,3,,6,,,,8 malu
+,,,,20,27,,1  laki-laki
+14,9,,3,5,3,8,6 ka
+8,39 sepertinya 
+21,11,,3,,,12,1 tas
+12,39 kamu harus
+,,,,17,14,13,2  naik 
+17,19,,1 polisi
+26,10,,,3,,5 beli
+19,10,,,1,2,5 baca
+6,33 bisakah 
+,,,,15,7  perbedaan
+35,10,,,,10,,3 anak
+21,6,,,,,,3 pacar
+,,,,20,14,10,7  berwarna
+,,1,,13,18,13,18  kalau 
+,,,1,32,25,11,8  tidak 
+,,,,28,18,10,1  terlalu 
+,,1,1,6,10,6,2  mana yang 
+,,,,,14 adang-kadang
+,,,,9,9,2,1  jatuh cinta
+,,,,4,9,10,27  tahun
+1,,,16,17,,8,3 go
+20,2,,1,10,,15,1 diri
+,,,,11,21,2,3  hitam
+,,,,2,14,4  sengaja
+,,,,22,27,40,18  itu?
+,,,,16,9,23,9  yang sangat
+,,,,24,22,37,8  kita.
+14,40 hari ini 
+26,21 seseorang
+,,,,2,12,1,1  masuk akal
+32,4,,1,,,,1 sakit
+14,3,,10,,,,8 mimpi
+,,,1,14,1,17  indonesia
+12,4,,1,,12,9,8 ho
+,,,,10,13,3,1  mempercayai
+23,11,,1 novel
+5,6,,7,7,5,6 ju
+9,3,,7,,1,,1 bodoh
+,,,1,22,13,8,1  mendapat 
+13,17,,5,1,,,2 bisa
+12,1,,6 wawancara
+10,1,,6,,4,17,11 ar
+25,4,,8,10,,5,11 pu
+21,2,,,,11,,1 hasil
+11,2,,4,6,,13,17 do
+26,3,,2 delapan
+1,,,1,24,15,1,4 ris
+,,,1,7,5,8  italia
+,,,,5,13,40  yang lalu.
+17,1,,1,,,,3 pengalaman
+,,,,6,23,1  menyadari
+,,,,8,15,11  sarapan
+,,,,14,14,16,6  sekarang
+,,,7,19,5,13  tuhan
+29,13,,2,,,,6 peng
+11,67 aku sudah
+10,,,,1,14,,19 ung
+25,14,,7 kotak
+3,32,,3 karena 
+,,,,11,2,6  cokelat
+,,,,8,24,5,3  bagi
+23,6,,6,,5,1,1 obat
+2,2,,7,3,8,1,25 ur
+,,,,13,12,9,4  berubah
+,,,,28,10,2,1  perlu
+,,,,23,17,3,2  bertanya
+,,,13,2,,6 ncang
+4,4,,1,,2,,14 ember
+,,,,4,7,8,4  sepuluh
+19,13,,7,,,4,3 tim
+,,,,4,22,6,1  ke sini
+,,,,15,8,11,7  sekitar 
+,,,,,40  akan pernah
+,,,,18,17,5,5  hampir 
+13,3,,,,7 akibat
+,,,,9,10,1,2  bangga
+30,6,,3,,,,2 pendapat
+,,,,26,12,1  paham
+,,,5,35,43,8,33 i.
+,,,,15,12,3,2  bahagia.
+,,,,15,9,13,4  tahu 
+14,35 hari ini
+,,,1,23,14,3,1  pergi
+19,3,,,,,,2 kata-kata
+14,12,,4,4,5,1,7 ba
+13,4,,13,19,1,10,4 tan
+,,,1,10,11,2,1  terkejut
+12,3,,,,1,5,1 hukum
+5,32,,1 ketika 
+,,,,23,13,2,1  terbang
+,,,,5,10,13,4  dua 
+13,,,7,,3,1 bingung
+46,1,,2,,,1 salah
+20,3,,7,4,,3 cari
+16,2,,,1,3,2,15 sen
+,,,1,10,7,10,3  membunuh
+,,,,19,15,14,4 , kan?
+13,2,,9,,4,1,2 bebas
+15,,6,,,,,13 30
+,,,,19,21,29,9  sekarang.
+27,2 piano
+32,7,,4,2,,1,2 bis
+,,2,,15,8,9,4  di sana
+36 lebih banyak
+,,,,16,22,26,9  ke 
+,,,,16,3,11,2  baik-baik
+,,,,8,3,5,2  es krim
+4,29 setiap 
+20,5,,5,,3,2,2 foto
+,,,,13,2,1,4  menolak
+,,,2,3,22,36,1  mobil.
+20,3,,10 gelas
+1,,,,2,15,13,15 er
+27,5 jeruk
+20,13,,1 manusia
+17,20,,2,,,1 biarkan 
+,,,1,10,10,12,4  terakhir
+19,15,,5 matahari
+27,15,,2,,,,1 toko
+14,14,,9,,6,,2 bulan
+19,13,,5,,,,1 kenapa
+10,20 kakek
+24,3,,5 murid
+6,,,,14,9,2,16 ul
+15,2 pada tanggal
+13,8 pulpen
+12,6 televisi
+14,4,,1 masjid
+4,,,1,,8,3,30 ok
+30,1,,2,,,,1 tujuh
+34,23 bisa 
+5,12 hati-hati
+10,8,,,,,,7 sekolah
+17,6,,3,4,,,4 kira
+14,1,,8,1,,6 dengar
+14,14 suami
+4,56 aku punya 
+35,,,3 sibuk
+11,27 kita harus
+,,1,,9,6,10,12  setiap hari
+28,4,,1 serius
+,,,,6,4,4,1  sm
+23,13,,3 apel
+17,3 bepergian
+,,,,12,10,8,3  agar 
+,,,,7,13,14,2  tersebut
+8,2,,1,,,,9 sama-sama
+4,61 apa kamu
+25,2 berita
+2,,,7,15,,10,4 du
+,,,,18 nggung jawab
+,,,,18,9,8,1  terlambat
+15,9 sebenarnya
+11,7,,3,,,,1 minggu
+,,,,17,6,11,5  tanpa
+43,16 bahasa 
+13,1,,6 ngantuk
+,18,,10 bill
+14,2 cuaca
+22,2,,,,,1 mengerti
+18,3,,1,,,3,16 tahan
+5,46,,3 kenapa kamu
+6,3,,,12,5,6,4 un
+3,44,,3 mengapa kamu
+24,8,,1,6,1,2,2 kota
+8,3,,14,1,,4,6 co
+16,2,,10,6,1,8,5 tin
+,,,3,15,15,19,10  yang di
+12,10,,2,,,9,6 akan
+11,11 ke mana
+,,,4,10,7,13,1  negara
+,,,,,15 embalikan
+,,,,15,7,6,7  selama
+9,28,,1,,,2 saat 
+20,,,11,,,5,3 lahir
+1,1,,1,,14,7,20 ol
+,,,3,12,9,15  john
+14,18,,,,,1,1 guru
+,,1,,15,1,1,1  cuma
+14,1,,,,,,8 jalan-jalan
+,,,1,9,2,6,2  alamat
+19,3,,,,4,3 umum
+18,1,,,,,,1 kesempatan
+,,,,13,13,3  lapar.
+,,,,11,33,2,16 it
+,,,,26,17,19,5  besar.
+,,,,,,37 ak laki-laki
+,,,1,10,7,8,5  segera
+18,2 bercanda
+24,27,,2 semuanya
+8,25 sebaiknya 
+13,6,,13,,1,2 bumi
+,,,,4,24,10  badan
+,,,,,4,9 utup pintu
+37,20 dia akan
+16,34,,3 saya tidak 
+16,3,,3 butuh
+,,,1,11,9,2,4  saling
+27,8,,,1,,2,6 kon
+26,,,7 yakin
+18,5,,7,,1,5,7 tek
+,,,,4,22,7,6  atas 
+24,4 musim dingin
+29,,,,,1 mampu
+,,,,5,10,2,1  mendaki 
+,,,,5,22,10  pukul 
+,,,,19,9,7,7  kemarin
+15,7,,5,,1 gunung
+15,7 bayi
+,,,,21,5,6,2  merasa
+,,,,7,7,3  melindungi
+2,59 apa kau
+,,,,19,18,2  merasa 
+,,,,3,15,5,3  seekor 
+22,4,,2 sejarah
+9,5,,2,,,3,2 temb
+12,4 musim semi
+,,,,8,11,7,2  menolong
+,,,,13,18,15,2  akan 
+3,27,,1 bolehkah 
+,,,1,19,3,13,2  besok
+14,7 kesehatan
+14,4,,1 video
+13,4 setiap pagi
+35,10,,2,,,,3 kuda
+,,,,34,10  tidak suka
+2,5,,4 matematika
+,,,,9,18,4  tahu apa
+14,2,,9,,,4,1 dingin
+34,27 aku bisa
+,,,,8,22  penting.
+6,2,,,9,,14,6 fa
+3,44 apakah ada 
+,,,,,12 ercayai
+,,,,8,25,7,1  harus di
+14,3,,8,,,,9 je
+,,,1,11,13,14,6  kepada 
+5,3,,7,19,2,6,13 ni
+,,,,9,15,3,1  pandai
+,,,,6,11,17,4  terhadap 
+12,2,,17 lari
+,,3,,23,14,22,4  kami
+,,,1,7,17,5,8  kepala
+,,,3,5,10,20,1  ulang tahun
+,,,1,12,13,3,3  mencintai
+,,,,16,7,5,5  kepada
+4,5,,7,2,,3,13 za
+,,,,7,5,6  meminjam
+15,,,,,,,9 lanjut
+,,,,2,5,18,2  ayahnya.
+11,38 siapa 
+,,,,7,3,12,1  memancing
+,,,2,3,3,8,1  korea
+22,14,,1,,,3 jadi
+,,,,9,4,2,1  menyuruh
+18,,,5 miskin
+,,,,12,2,3  resmi
+27,27 kamu sudah
+,,,,19,9,7,1  benar.
+,,,,16,5,21,3  setiap 
+,,,8,2,19,32,19 a.
+17,1,,2,7,3,,7 rak
+,,,,14,23,5,1  menyukai 
+21,9,,1 baju
+,,,,,5,,9 engaruh
+19,3,,1,5,9,2,4 bi
+12,18,,1,1,7,1,7 he
+,,,1,20,14,5,6  berkata
+,,,,8,4,1  alergi
+,,,,5,23,5  pernah 
+1,15,,2 john
+19,,,8 makan daging
+,,,,9,3,5  menurun
+9,23,,4,1 bukan
+12,,,,,,2,11 jumpa
+,,,1,6,15,8,1  perjalanan
+,,,,29,10,4,8  tinggal di 
+6,,,,,,10,5 diskusi
+31,3 sesuatu yang
+,,,1,5,14,14  hati
+11,32 buku ini
+17,13,,1,,,,5 mata
+,,,,21,14,14,5  pergi ke 
+19,2,,1,,3 hadiah
+25 menginginkan
+,,,1,12,21,21,1  anda 
+13,8 kepala
+,,,1,17,12,20,16  kemarin.
+,,,,,20 enonton film
+,,,1,15,6,13,2  lalu
+11,2,,1 terjemahan
+,,,,8,24,7,9  ka
+,,,,11,5,,1  capek
+,,,1,8,12,14,12  dan 
+8,23 setelah
+26,5,,,,,,1 alasan
+12,,,1,,,3 sembuh
+1,,,,11,1,5,2 spor
+11,5 pabrik
+6,46 aku suka
+,,,,5,9,2  menyelamatk
+14,2 memasuki 
+,,,,27,,8,5  di mana?
+14,7,,3 nenek
+20,13,,1,,1 jawaban
+9,3 istirahat
+13,5,,,,,,5 olahraga
+9,10,,2,,1,5,2 buka
+17,9,,,,,,4 adik
+6,12,,1 kelihatannya
+,,,2,9,16,4,2  berusaha
+,,,,23,5,4  tidak tahu
+3,25 silakan 
+,,1,,11,9,8,10  di rumah
+12,,,,,,,3 ekonom
+,,,1,8,10,1,2  tiga 
+,,,,28,7,4  baru saja
+,,,1,13,6,13,1  dirinya
+5,2,,,17,9,6 pun
+2,3,,14,,,,12 baru
+5,1,,,,1,,11 belanja
+5,6,,5,13,1,2,3 bel
+5,25 itu bukan 
+21,3,,,,2,,2 anggur
+20 membersihkan
+10,,,,,,,7 sahabat
+16,8,,4,,,,2 perang
+,,,,7,4,5,1  mengirim
+17,2,,8 beruntung
+,,,,13,21,8,31 annya
+,,,,12,10,6,14  bulan
+,,,,7,6,4  gem
+14,16 hobi
+9,12 pintu
+,,,2,3,2,,9  dolar
+23 dengan baik.
+33,9,,1,,,,1 pergi
+15,3 perasaan
+17,10 gadis
+,,,,3,9,3,2  menanam 
+,,,,8,10,5,5  yang paling
+4,2,,,15,18,26,9 ku 
+,,,,15,7,2,4  mengajar
+9,34 aku melihat
+6,8 kulkas
+,,,,13,2,20  berdua
+2,24,,2 ayo
+,,,,1,11,1,2  menyebabkan
+15,1 pertandingan
+,,,,7,5,1,3  siapa-siapa
+29,6 kamu suka
+14,14 seharusnya 
+13,,,1,12,,,1 ring
+,67,,1 tom adalah 
+,,,,27,3,,1  lebih suka 
+15,14,,1 rapat
+,,,2,11,21,10,2  bisa di
+20,8,,5,1,,1 bus
+,,,,15,17,,2  ingin pergi
+14,3,,,,,,2 minyak
+3,23,,1 dengan 
+20,6,,2,,1 ben
+,,,,12,6,8,5  hingga
+8,3,,2,5,,9,5 ji
+18,1 mempelajari 
+,,,,19,6,5,6  masuk
+,,,13,1,1,15  australia
+8,3,,,,9,,12 buru
+,,,,9,14,5,8 , ya?
+22,2,,7,,,2,2 desa
+18,6,,,,,,3 cerita
+,,,,23,24,7,1  melakukan 
+24,5,,,,,2 habis
+10,35,,1 dia tidak 
+,,,,9,3,15,13 tasi
+4,7,,1 belum 
+,,,,8,5,11,4  pada pukul 
+,,,,11,23,2,1  digunakan
+,,,1,16,8,4,2  hampir
+29,27,,1 kalian 
+16,7,,2 hewan
+13,11 salju
+10,6,,1,,,7 cuci
+,,,,5,10,2  ikut 
+14,3 celana
+13,4,,16,3,,,7 mas
+,,,,8,6,3  sepenuhnya
+,,,,16,12,4,1  bukanlah 
+16,,,4,,9,,2 indah
+7,5,,1,11,,3,6 mar
+5,1,,,10,1,1,13 ikat
+,,,,5,3,7,2  ayam
+12,3 cahaya
+9,9,,7,4,3,3,1 gu
+13,36,,1 kamu tidak
+13,4,,1,,5,1 produk
+,,,,10,4,,1  mengendarai
+,,,,17,19,18,6  besok.
+,,,,16,11,3  tahu bahwa 
+,,,,11,5,2,1  pindah ke
+,20,,4 yanni
+11,4,,13,,,,4 mon
+14,7,,5 sangat
+10,4,,2,,5,6,1 istan
+,,,1,5,8,7,5  melalui 
+13,8 bendera
+,,,,15,5,6,8  keluar
+20,1,,1,1,1,1 hadir
+13,3,,10,,2 berani
+,,1,,10,3,8,6  beberapa 
+,,,5,14,2,5,1  jerman
+,,,,,2,4,25  pertanyaan
+12,29 saya akan
+,,,,13,1,3,1  membayar 
+15,,,8 minta maaf
+15,15 sepertinya
+7,2,,1,,,,6 keinginan
+5,13,,,1,,3,1 dapat
+,,,2,21,11,33,12  anda.
+7,,,5,6,1,5,9 ru
+,,,,9,18,7,3  perempuan
+15,1,,,2,,13 pelajari
+,,,,7,8,4  kesulitan
+14,3,,2,1,,,4 pilih
+,,,,4,9,9,3  mengunjungi
+13,12 keluarga
+1,14,,,7,,10,15 dan
+,,,,25,15,17,15  baru.
+15,14 dari 
+,,,,19,11,11,7  dari 
+,,,,10,6,7,2  menjelaskan
+,,,,10,3,2  memikirkan
+,34,,1 aku harap 
+4,2,,5,3,,13,4 den
+,,,,3,10,2  merindukan
+10 menunjukkan 
+18 hari senin.
+,,,2,1,,2,6  oktober
+,,,,9,7,7,6  lain
+10,10,,1,,,2,4 tentu
+26,2,,4,,,,1 lama
+16,4,,,,,1,17 ker
+21,22 kapan 
+,,,,33,18,4,1  sakit.
+,,,,13,10,7,3  menjual 
+2,,,8,7,3,15,3 tik
+,,,,9,4,14,1  rasanya
+,,,1,20,11,12,7  di sini?
+13 membeli buku
+24,,,,,,1 tiba
+1,4,,11,11,,2,5 ali
+,,,,12,7,17,13  di dalam 
+5,30,,2 maaf, 
+15,4 sedikit
+,,,,10,18,9,10 , dan
+,,,18,6,5,20,4  rumah.
+12,3,,1 museum
+,,,3,5,,13  jumat
+,,,1,7,11,8,4  ketika
+19,3 kacamata
+4,30 ada banyak 
+,,,8,4,6,5,2  amerika
+19,1,,6,,1,,6 rama
+1,,,,13,,6,2 syara
+14,10,,3 benar
+7,23,,1 kemarin 
+,,39 " "
+,,,,18,5,4,3  sebentar
+,,,7,,2,20  boston
+,,,,8,2,7,1  pelajaran
+,,,,28,1,1  tidak boleh
+,,1,,9,11,8,7  saat
+,,,,12,15,1,7  teh
+15,4,,1,,,5,3 gol
+,,,,3,17,2,2  malam
+23,12 rumahku 
+9,4,,,,,4,6 dasar
+,,1,,11,9,9,6  orang
+,,,,1,7,5,2  menghormati
+,,,,4,19,6,2  bermain
+,,4,1,14,4,11,2  jika 
+,,,,10,9,11,4  setelah 
+20,1,,4 lapar
+,,,,14,14,6,1  makan malam
+,,,,12,7,4,1  tiba.
+,,,,25,9,,2  sakit
+,,,1,6,9,16  pintu
+22,16 kamu bisa
+18,,,8,,,,4 belas
+10,5,,7,,,,1 pohon
+5,27 apakah tom
+,,,,,1,,11 erawat
+,,,,14,6,9,5  saat ini
+13,3,,,,,4 panggil
+,,,,,5,2,19 isme
+,,,,13,7,4,2  membuka
+,,,,13,6,5,4  merah
+,,,,4,7,7,2  kosong
+,,,,10,3,2,2  memanggil
+8,1,,12 jujur
+4,29 aku sudah 
+14,10,,,,,,7 tolong
+30 bisa melihat
+13,1 mengunjungi 
+8,1,,5,,1,1,4 balik
+,48 tom sedang
+10,4,,9,4,3,1 gal
+10,1,,3,10,,2,4 kasih
+,,,,21,8,5,4  siapa?
+1,,,1,,,,17 main tenis
+7,2,,4,,,2 potong
+18,,,,17,1,6,1 pun 
+,,,,,5,,16 ompet
+14,,,1,9,1,,8 ham
+3,3,,1,5,,2,13 va
+3,,,1,,,13 curiga
+16,6,,,,,1,4 awal
+,,,,8,8,12,6  setelah
+,23,,11 mari
+22,14 jadi 
+,,,,,6,,6 elihara
+14,4 kematian
+,,,,5,5,6  kebiasaan
+2,1,,,,3,3,18 gerak
+10,23 aku mau 
+,,,,14,3,,1  pilihan
+5 bertemu deng
+,,,,17,5,8,5  besar
+15,4,,3,1,,4,2 ca
+15,1,,9,,,,2 sabar
+,,1,,7,9,6,2  menyerah
+15 ketinggalan 
+,,,,,9,,1 emelihara 
+,,,,7,3,13,6  musim panas
+,,,,2,18,1,1  sebenarnya.
+,,,,12,9,3,1  lebih tua
+12,,,7,,,3 gelap
+,,,1,7,4,13,4  sejak
+10,3 boneka
+,,,,8,10,9,8  seperti ini
+,,,,7,3,5  cerah
+,,,,3,10,2,5  sehat.
+,,1,,3,8,20,4  langit
+10,3 akhir pekan
+,,,,8,3,6,4 , namun 
+,,1,,24,11,10,3  minum
+,,,,9,5,6,1  memperbaiki
+17,1,,8,,,,2 mudah
+1,2,,,1,4,2,14 gantung
+,,,,8,6,1  berniat
+15,4,,1,,,5 tikus
+,,,6,5,,17  kantor
+4,1,,9,,5,1 bohong
+,,,,12,4,6,3  membaca
+4,9,,6,,,2,4 lepas
+7,1,,,,10,3 hancur
+,,,1,24,13,22,8  tom?
+,,,,3,,,13 mpok
+6,17 maaf
+,,,,2,1,12  pr
+,,,,,2,,13 ermin
+3,,,,1,7,5 andalkan
+,,,,6,5,12,8  kaki
+,,,,12,9,3  membenci
+,,,,23,8,8,1  berbahasa
+4,,,,,,8 terjemahkan
+,,,16,,1,6,1  luar negeri
+,,,,20,,3,1  esperanto
+,,,,11,3,7,1  kucing.
+9,36 dia sedang
+,,,,11,3,5  menginap
+1,,,,1,,21,7 kasi
+,,,,12,8,3,1  setuju
+,,,,11,6,3  kecewa
+16,6,,4,1,,4,2 ser
+14,24 ibuku
+7,2,,6,9,,7 dar
+12,2,,2 cucu
+,,,,11,16,25,3  apa-apa.
+14,11 semakin 
+,,,,7,11,25,1  merokok.
+,,,,13,14,4,3  berdiri
+,,,1,9,10,4  menunjukkan
+,,,,5,13,13,9  sebelum 
+22,2,,,3 saran
+9,1,,6,,,8 jahat
+22,1 tidak peduli
+4,6,,5,2,1,10,6 ne
+7,,,6,3,1,3,4 ling
+6,,,,3,1,,17 we
+,,,,10,6,4,33  tahun.
+10,6,,1,6 yang
+,,,,20,30,14,6  tidur.
+11,1,,5 internet
+26,12,,,2,3,,2 ikan
+,,,,13,2,1,13  menit
+19,3,,3,,2,1,4 ab
+17,2,,,11,2,,2 pus
+,,,,,5,,10 endidi
+,,,9,9,2,15,1  kamar
+,,,,7,16,3  percaya 
+,,,,11,4,5,5  tiga tahun
+6,13,,7 singa
+1,,,,13,5,3,8 kah
+11,1,,1,9,,6,1 cat
+13,,,7,,,6 ragu
+1,1,,3,,10,1,13 eng
+10 tidak punya 
+,,,,,,,19 olusi
+,,,,10,16,8,5  ke dalam 
+,,,,9,8,10,2  adalah
+,,,,15,12,8,4  telah di
+,,,3,,4,11,5 ologi
+13,5,,4,,,1 begitu
+,,,,22,2,4,3  tidak ber
+,,1,,4,5,4  sesuai
+7,4 terkadang
+14,7,,1,,,10,1 nasi
+,,,2,38,3,11  prancis.
+,,,,4,11,12,5  mata
+23,13,,,,,,2 kopi
+,,2,,20,5,4,3  bukan
+,,,3,11,3,6,2  po
+12,6,,1 jenis 
+,,1,,13,9,5,8  sampai 
+,,,,2,10,6,3  jam berapa?
+22,3,,,,,,3 pesta
+31,4 seekor 
+7,4,,5,8,,9 dah
+6,21,,2,2,,7,1 ya, 
+17,3,,2,,,,1 murah
+,,,,9,14,9,1  menge
+16 bisa berbaha
+22,,,11 lelah
+,,,,20,19,8,8  kecil.
+,,8,,8,8,19,9  saya 
+,,,,,8,,1 emecah
+16,3 terdapat 
+10,1,,10,4,1,,2 bar
+,,,1,6,14,4,1  pikiran
+10,,,16,,,1 rusak
+11,5,,2,2,,,2 buat
+,,,,16,12,24,6 mu 
+7,1,,14,4,4,3,1 ap
+24 pergi keluar
+,,,,14,5,1,4  agak 
+,,,,12,5,5,1  duduk di 
+,,,,9,8,1,3  memasak
+17 membutuhkan 
+10,12 suhu
+,,,,12,26,17,6  saja.
+,,,4,4,9,6,6  sekolah
+10,3,,6,5,,,5 ge
+,,,,8,1,2,28 il
+28,1 kesalahan
+,,,,24,9,4,11  merah.
+3,3,,7,5,,6,3 ve
+10,11 dari mana
+,,,,14,6,4,5  malam ini
+,,,,22,1,17,2  saja 
+,,,,14,10,13,5  yang kamu 
+31,5,,1 begitu 
+,,,,,,,14 erdas
+29 tinggal di 
+14,3,,2,,,,4 hutan
+7,16,,4 ayah saya
+2,,,3,,2,14,11 en
+17,4,,,,,1 musim panas
+7,6,,4,7,,,4 sus
+25,1 percaya pada
+,,,2,12,9,4,2  bagus
+13,3,,,,,2,2 janji
+10,2,,,,,,1 ingin 
+14,1 selanjutnya
+14,,,,,,1,6 kendara
+,,,,8,5,8,3  menuju
+,,,,3,12,4,3  ketimbang 
+,12,,7 yumi
+,,,,16,7,7,3  seperti itu
+6,1,,14 masing
+3,1,,3,,7,1,6 ulang
+,,1,9,2,2,12  stasiun
+,27,,,,1 apa kamu 
+,,,,7,2,6,5  memeriksa
+4,,,12,,7,2,12 on
+,,,,,4,11,4 aruh 
+,,,1,2,11,6,8  peng
+7,3,,8,,3,1 betul
+5,2,,,15,,3 con
+,,,1,9,17,2  mengetahui 
+11,5,,3,,,,1 tetangga
+5,7,,6,3,2,1,3 gar
+8,9,,1,,3,,3 yo
+,,,,3,4,7  menemui
+17,,,7,,,4 keras
+,,2,2,4,4,1,1  gue
+,,1,,18,5,1,2  nggak 
+8,,,,,,1,6 langsung
+,,,,10,12,4,4  tepat
+,,,12,3,3,20  rumah
+,,,1,9,2,7,1  yunani
+,,,,6,7,7,1  menghubungi
+,,,,11,,7 nggung
+,,,1,4,13,5,1  siang
+3,1,,5,,1,,20 aksi
+2,,,,,2,,13 i
+,,,1,8,4,4,1  tersenyum.
+,,,1,3,9,6,1  memaafkan
+2,,,,,1,,32 ek
+2,2,,1,20,1,2 bur
+9,3,,,,,,4 perilaku
+,,,,12,5,6,1  memakan
+,,,13,9 ngkap
+,,,,,,,12 emeriksa
+36,9 orang 
+8,9,,7 ribu
+26,4,,1,,,,1 ide
+,,1,,20,3,5  tetap
+6,7 alam sem
+26,2,,2 mahal
+14,1 kereta ap
+15,1,,1,,1,1,7 ger
+,,1,,16,9,4,3  bukan 
+19,15,,,,,3 anak 
+16,5 kamera
+2,7,,2 kembali
+12,1,,,3,8,4,1 rasi
+,,,9,5,,10  tokyo
+13,,,,2,,,10 s
+20 yang terbaik
+18,11 kalimat ini
+10,,,,1,,5 tutup
+22 seperti itu.
+,,,1,8,2,7,8  seseorang
+12,12,,,,,,1 angin
+14,1,,,,,,2 artikel
+22,5 kabar
+17,4,,1,3,4 kel
+,,,1,13,16,2,3  datang ke
+33 kamu lakukan
+,,,,3,13,6,1  jack
+,,,,8,6,9,5 tif
+,,,,6,11,1  parah
+,,,,4,8,1,2  nih
+20 tepat waktu.
+16,5 penyanyi
+20,4 pensil
+11,29 rumahku
+10,5,,2 hendak
+14,3,,3 jelas
+15,2 luar biasa
+,,,,3,8,6,2  membiarkan
+10,13 masih ada 
+10,1,,2,,1,7 undang
+,,,,13,8,,1  kaya.
+,,,,3,9,4  tiga puluh
+1,11,,,,7,,2 awas
+,15 saya pikir 
+,,,,11,6,1,1  memeluk
+,31 tom bilang 
+,,,,9,13,6  harus 
+,,,,15,6,5,2  lebih dari 
+,28 aku rasa 
+,,,,12,20,8,4  pergi.
+10,15,,2 kalau
+,,,1,7,,17,2  belakang
+13,1,,1,,,1,3 kecil
+18 menghentikan
+5,1,,2,,7,5,9 am
+5,4,,3,1,,3,6 jo
+19,3,,5 lima
+,,,1,17,7,4,5  bilang
+9,,,7,,1 benci
+,,,,9,6,12,1  memberikan
+,,,2,12,5,8,7  ada
+8,2,,2,,,15 cin
+10,1,,3,2,,3,1 pikir
+19,6 bank
+,,,,6,1,10,1  buatan
+,,,,14,9,11,1  sedikit 
+5,1,,9,,9,2,4 ren
+,,,1,10,10,6,3  memberikan 
+,,,1,5,11,2,2  mengalami 
+9,1,,,6,10,1,2 tur
+,,,,10,7,4,1  menghilang
+,,,2,1,7,7  kanada
+,,,,9,4,7,7  di depan 
+2,17 kemarin
+,,,,10,6,11,3  di atas 
+,,,,3,27,14,16 nya, 
+13,,,1,,,3 milik
+10,,,8,7 mil
+21,1 tahun 19
+17,2,,8,,,1,2 hi
+,,,,10,11,1  10
+14,1,,,,2 bunuh diri
+9,2,,3,4,1,,17 ban
+,,,,10,16,5,6  ya.
+10,4 situasi
+10,5 kejadian
+4,3,,2,7,3,1,12 ad
+,,,1,6,8,7,1  kue
+,,,,9,2,4  kanker
+,,,1,1,2,14,3  tengah
+14,4,,1 gedung
+8,14,,1,1,,2 berikan 
+,,,1,11,1,2,1  kurang 
+10,2,,,6,,7,4 sin
+,,,,12,6,8,1  sama
+,,,,10,11,4,3  mengha
+24 akan kembali
+,,,,,,7,5 bunuh
+10,,,,,2 kriti
+18,,,6,,,,3 buruk
+,,,,10,,13,1  ke mana?
+17,3,,3 gula
+6,30,,1 aku ingin 
+,,,,17,2,3  akan segera
+18,1 lebih tinggi
+2,3,,9,,6,,1 lawan
+,,,5,3,3,11  eropa
+,,,,13,6,4,2  mengingat
+11,8,,1 suara
+12,5 ponsel
+,,1,,10,16,7,1  banyak
+,,,1,5,4,2,1  jant
+,,,7,6,2,8,1  dokter.
+2,3,,11,,,1 lempar
+,,,,4,8,2,1  ketakutan
+6,1,,8,5,,7,2 pis
+23,9 orang tua
+2,2,,7,,,,7 latih
+,,,,8,10,4,1  menonton 
+,,,,9,8,8,2  kembali ke
+,,,1,7,1,8  belanda
+5,14,,1 bukankah 
+19,,,2 ratus
+10,2,,,,,,7 semangat
+,,,2,11,3,7,5 , tetapi
+27,5 masa
+17,8 kamu tahu 
+15,4,,2,6 rasa 
+,,,,22,11,5,2  berbicara 
+,,,12,4 mpit
+14,11,,1 kamu akan
+,,,,2,19,4,27 at.
+10,5 kebanyakan
+,,,,,1,,8 enerjemah
+10,5 astronomi
+,,,,1,6,7,3  telur.
+1,16,,7,,,3 dalam 
+21,7,,1,,,1 katakan
+18,7 ibu kota 
+,,,1,9,9,4,2  di bawah
+,,,,10,1,9,3 kan diri
+9,4,,,,3,2,3 operasi
+7,2 memotong
+6,18,,1 siapa
+10,,,5,10,2,,2 war
+14,2 kebahagiaan
+,,,,11,6,3,2  hijau
+18,,,9,3 kira 
+6,25 aku merasa
+,,,,16,6,3,2  akan datang
+,,,,,,,18 lalu banyak.
+7,,,,14,1,1,12 ket
+9,3,,4,4,,3 jer
+,,,1,4,8,4  menyeberang
+15,10,,1 paman
+17,7,,1,,2 pela
+,,,,13,11,7  meminta 
+14,1 berisik
+,,,1,2,4,14,1  penjara
+,,,,7,6,16,1  akan di
+11,6,,3,,,,3 tujuan
+,,,,12,4,4,1  mencium
+5,1,,1,,,,11 fungsi
+,,2,1,1,6,3,11  kedua
+17,2 setengah 
+5,18 ruangan ini
+4,2,,5,1,,,13 wal
+,,,,16,1,,11 rat
+12,,,3 lulus
+11,3,,6,,,,4 kaya
+,,,2,11,7,16,3  s
+,,,,5,11,4,2  memberi
+21,6 lagu
+11,,,6,,1,,2 tugas
+,,,,8,21,4,21 annya.
+,,,,3,11,2  sempurna.
+,,,,13,25,2,4  cukup
+32,2 cukup 
+3,14,,2 langit
+11,,,7,,2 utara
+,,,,5,14,2,2  terbiasa
+5,,,6,,,,7 damai
+,,,1,5,2,2,20 -
+1,11,,2 di sini
+13,3,,1,,,,1 nampak
+3,21 dia memiliki
+,,,,14,,6,1  jendela
+3,24,,1 bisakah kamu
+11,2,,,2,,2 bilang
+,,,,,,,11 engetahu
+14,2,,3 botol
+7,,,,1,,,14 wis
+22,1,,1,,,3,1 akan 
+,,,,10,7,8,1  guru
+,,,1,18,,2 mpah
+7,7,,1,6,,2 bet
+,,,,10,6,1,2  mengantar
+19,,,7,,3,,1 sama
+12,7,,,1 katakan pada
+9,4,,13 gunung 
+7,1 popul
+,,,,2,4,16,2  antara 
+4,2,,3,,,,8 lumb
+,,,,9,3,6  menyanyi
+1,34 apakah ini 
+,,,,10,11,15,10  anda?
+22,6,,1,,3,1 pro
+17,1,,,,,,2 bahasa asing
+11,,,,,5,3,1 balas
+,,,,15,6,1 kah anda
+13,3,,1 dinding
+10,,,4,4,,9,5 man
+15 membicarakan
+10,2,,,,,1,2 temp
+,,,,6,14,5,6  bagi 
+14,1 turun hujan
+,,,,15,6,5,1  berhasil
+,1,,,1,12,6,3 son
+1,3,,2,6,2,8,3 ch
+17,15 mau 
+23,1 ikut
+,2,,13 afrika
+,,8,,13,6,11,3  kamu
+,,,8,17,6,3 lah yang
+17 tahu di mana
+5,32 mereka tidak
+,,,,,,12 erjemahkan 
+,,,,12,4,3,2  menang.
+8,1,,,,,1,1 jumlah
+,,,,,19 entara
+,,,1,3,10,1,4  bir
+,,,2,2,5,8,8  dunia
+,,,1,11,8,3  berusia 
+6,1,,,,,1,5 kontr
+8,3,,,,,2,2 campur
+,,,,11,9,9,1  kalian
+1,1,,6,4,3,6,7 uk
+9,23 saya sudah
+,,,,,15 omuni
+,1,,1,5,9,,7 urus
+,,,,13,2 ra-pu
+,,,,11,,,1 rangi 
+15 pertama kali
+17,3 minggu depan
+,,,,13,5,3  jarang
+,,,,12,14,2  cantik.
+,,,,4,3,3  memesan
+13,2 lelaki
+,,,1,14,,10  depan
+6,21 saya harus
+,,,,,2,11,1  kesalahan
+,,,,8,6,2,1  fl
+,,,,23,1,1,2  katakan
+,,,,7,7,9,3  pulang ke
+23,9,,1 waktu 
+13,,,5,,,,2 malas
+,,,,13,11,4,1  bodoh.
+,,,,5,13,3  melupakan
+,,,,3,6,5,2  menembak
+,,,,11,11,2,1  bisa meng
+,,,,3,6,1,1  mod
+8,14 berapa harga
+,,,,16,,3,1 mpang
+9,14 berapa lama 
+,,,,,8,,12 andangan
+,,,,16,8,6,2  dingin.
+3,,,,,,15 cipta
+,22 pernahkah 
+,,,1,20,2,7,8  bahwa dia
+11,3,,3,,,,3 ulang tahun
+14,4,,,,,,2 telur
+,,,1,5,1,8,3  rahasia
+,,,,11,3,6,2  tua
+10,15 dulu 
+,,,,12,4,4,1  kehabisan 
+4,1,,4,14,6,5,6 han
+,,,1,11,4,1  hungaria
+,,,,4,15,14,7  dunia.
+,,,,6,3,4,2  belajar bah
+18,5,,1 bagian
+12,2,,1,,,,7 pakaian
+12,22 dia sudah
+6,,,3,6,3,3 sana
+,,,1,,5,11  kayu
+,,,,9,5,7  hari ini?
+,,,,13,4,2  payung
+10,16,,,,,1 tak 
+,,,,9,10,1  berbahaya.
+5,,,,,,,13 jebak
+,,,,,17 asa inggris
+,,,,6,3,9,2  apa pun
+2,3,,10 lompat
+18,4,,1,1,1,1 mer
+,,,,9,3,2,2  mendapatkan
+10,2,,1,,,1,2 empat
+,,,,4,3,7,2  mempelajari
+14,1 segalanya
+10,2,,3,5,,,1 kim
+5,5,,,,,2,6 cium
+6,15 setelah 
+,,,,14,8,1,5  di bawah 
+8,12 mengapa 
+,,,,11,3,8,3  di kelas
+16,4,,1 pisau
+2,27 apa itu 
+11,1,,6 pulau
+2,3,,,,11,3 hindari
+,,,,,2,,13 arkir
+,,,,13,19,9  bagus.
+8,7,,,,,1 tetap
+5,6,,3,,,1 omong
+19 mirip dengan
+,,,,,8 emperhatikan
+6,10,,3,,,1 mohon 
+16,1 pengacara
+,,,,4,7,9,4  lebih cepat
+1,1,,5,5,,2,9 shi
+9,3,,5,,2,,4 bak
+,,,,5,10,1  hilang.
+13,5,,3,,3 aturan
+14,4,,,4,,,1 harap 
+13,3,,,,,,1 tumbuh
+10,2,,,,6,2,10 eks
+,,,,13,8,13,3  sendirian.
+,,,,5,9,1 ," 
+,,,,12,6,2  tertidur
+,,,,7,6,5,2  muncul
+,,,,5,3,1,1  bagai
+14,2 semangka
+9,,,6 sukses
+,,,,3,7,5  mengikuti
+6,,,7,14,,1,1 set
+11,5,,1 apartemen
+,,,,,,,13 rtug
+2,11 tolong beri
+39,6,,1 orang yang
+12,3,,1,,,,1 lubang
+,,,,17,3,6,1  sudah tidak
+1,15,,9 maria
+5,1,,,,1,2,2 anggap
+6,,,4,5,1,4 bul
+2,9,,8,4 pak 
+,,,,2,1,17,1  kaca
+,,,,8,5,1,7  putih
+7,2,,1,,,,3 sembunyi
+12,1,,10 maha
+18,6 akhirnya
+14,,,1,,,1,1 jelek
+,,,,8,8,3  berteriak
+,,,,4,10,4  terbakar
+17,4,,1,1 topi
+11,14 akhirnya 
+,,,,11,12,6  marah.
+11,7 kapal
+23,3 orang tuanya
+,,,,9,4,1,1  mengerjakan
+5,1,,3,10,2,1,2 ci
+12,2,,,,3,5 ular
+,,,,,13 enulis surat
+14,3,,1 lampu
+,34 tom men
+,,,,8,5,4  mengetahui
+6,4,,6,,,1 naik
+,,,,,,,9 enyebab
+9,20,,1 itu adalah 
+,,,3,2,2,12,5  tempat 
+4,,,,,5,3,3 imp
+,,,,7,8,7,4  di depan
+,,,,9,7,11,5  yang ber
+1,10 permisi
+11,7,,3 lukisan
+,,,,,,,9 enulis
+11,1,,4,,,,3 buda
+6,8,,2,,1,2,5 angkat
+,,,,9,7,7,1  mere
+,,,,1,13,20,6  malam.
+7,14 tadi 
+,,,,7,1,3  memainkan
+,,,,12,4,1,4  ini milik
+,,,,7,7,1,1  minum susu
+13,5,,4 raja
+,,8,,12,13,2,1  mereka
+13,,,9,,,3 raya
+,,,,4,10,5,1  mengundang
+2,2,,,1,,8,6 tangkap
+,,,,18,2,3  adalah 
+,,,,7,2,13,2  sejak 
+,,,,19,7,9,3  denganmu.
+2,,,,15,6,2,1 kah 
+,,,,,2,,4 enderita
+5,,,14 ekor anjing
+7,1,,2,12,4,,1 iri
+,,,,6,6,2,1  teman.
+,,,,7,5,7,4  atau tidak
+,,,,7,4,6,1  hal yang 
+3,10 di luar
+4,1,,,,,2,8 tinggal
+,,,,7,7,3,1  membuang
+,,,,5,2,8,3 , maka 
+,,,,2,4,1  anggota
+2,9,,2,,,3,5 jaga
+,,,7,4,,7  pasar
+3,,,12 cukai
+,,,1,3,10,8,2  kelas
+,,,,5,13,8,3  hujan.
+12,3,,2,,,,3 luas
+2,32,,1 dia meng
+,,,,,3,10  tombol
+,,,,10,14,7,2  padamu.
+5,19 seberapa 
+15,1,,1,,,,7 tel
+2,15,,,1,1,,1 beri 
+,,,,13,12,,1  bisa bahasa
+,,,,9,2,2,5  menghadap
+11,3,,13 kupu
+11,22,,3 aku juga
+17,2 berhati-hati
+18,3,,1 sop
+17,1 catur
+2,,,,1,14,2 gong
+,,,,,6,11 erbang
+16,,,,,,,2 gugu
+,,,2,1,1,11  malaysia
+8,,,8 selatan
+,,,,6,5,4,4  jus 
+,,,,8,3,8  uang.
+7,4,,1,,3,1,2 bukti
+27 membosankan.
+13,,,,,,5,1 dong
+9,,,,,1,6,4 gen
+,,,,16,3,5  punya dua 
+,,,,4,3,9  ibunya.
+,,,,16,16,4,1  untuk di
+19,6,,2 ibumu
+,,,,19,23,7,4  datang.
+,1,,1,,,13,1 dorong
+,,,,14,16  sulit.
+,,,6 nyembunyikan
+,,,,10,13,13,2  menangis.
+2,34 aku sedang
+14,,,,1,,8 butuhkan
+1,21 bisakah kau
+16 hari minggu
+14,1,,1 ahli
+1,,,,,,,13 upaya 
+,,,1,10,5,4,2  bilang 
+,,,,10,16,5,5  lama.
+,,,,7,6,5,3  membangun
+,,,,,10,5,3 uhi 
+,,,,8,4,,4 ari
+11,,,8,2,,2 tuk
+,,,,16,13,8  berada
+,,,,5,5,6,2  tanggal 
+,,1,,6,3,8,7  minggu
+,,,,,5,6,4 ampil
+5,5,,3,2,,,4 presi
+9,,,8,,1,,2 abu
+6,,,,3,,4,3 hak 
+,,,,7,7,5  banyak uang
+7,10 menurutmu
+4,,,4,,,3,1 hormat
+,,,,8,1,6,7  yang harus 
+4,15,,1 jam berapa 
+,,,3,7,3,5,1  bawah
+,,,,7,4,5,3  dua puluh 
+4,7,,,1,4,3,9 es
+3,21 jangan lupa
+23,,,2,,,,2 empat 
+,,,10,,,,9 nyataan
+11,,,1,,,,4 hubungan
+2,3,,3,9,2 lon
+,,,,8,2,2,1  kelihatan
+3,5,,1 sesuatu
+,,,6,3,3,10  kebun
+,,,3,,2,10  bandara.
+22,,,,,,1 buta
+32,,,11,9 jam.
+,,,6,14,6,12,3  jepang.
+,,,,5,3,10  cina
+,5,,6,7,,1,9 lin
+3,2,,,,12,2 izinkan
+,,,,12,7,2  mele
+5,1,,6,6 but
+,,,,4,10,6,2  keluar dari
+11,2 kemampuan
+,,,1,14,6,6,2  membuatku
+,,,1,5,3,10,1  layla
+,,,,1,4  diterjemahk
+7,4 tiap 
+,,,2,3,4,5  benar?
+,,,,10,4,,1  takut.
+14,1,,1 puisi
+20,2,,1 kata 
+9 mengeluarkan
+,,,,3,11,9,2  lama
+16 sedang makan
+13,,,1,,,,1 motor
+,21 sayangnya
+13,6 tiket
+20,2,,,4 cara 
+6,4,,,,,3,1 pakai
+10,2,,1,,,,3 agama
+15,1,,3,,,2 mana
+,,,19,5,6,1 lat
+,,,1,7,11,7  memakan 
+5,,,,,5,1,7 ganti
+16,1 membayar
+,,,,11,4,2,1  menangkap 
+14,10 adikku
+,,,10,,,6  mana-mana
+,,,1,,,14,6 ting
+5,,,14,2,,,8 temu
+17,5 banyak orang
+,4 kadang-kada
+3,8,,6,4 lagi
+,,,,2,4,14,2  apel.
+,,,,3,2,9  tv
+2,9,,,7,,1,4 be
+,,,,2,7,9  menarik
+,,,,11,6,2  berencana
+,,,,11,10,9,2  belajar 
+14,3,,2 hotel
+,,,,9,7,4,4  hingga 
+14,2,,,,,1,1 singkat
+,,,1,7,10,8,8  yang baik.
+7,,,4,1,1,,5 c
+,,,1,7,11,5,2  menye
+11,3 kemacetan
+7,1,,1,7,,3,4 sur
+,,,,12,4,7,5  dengan tom
+,3,,6,,,4,13 sial
+,,,5,9,5,5,2 ran
+,,,,11,25,5,2  terjadi.
+,,,,5,3,6,2  meningkat
+13,,,,,,,11 urusan
+,,,,7,10,1  tahu cara
+10,4 ternyata
+11,7,,1 roti
+6,11,,2 dimana 
+5,1,,,,1,,10 uju
+14,2 serangga
+10,15,,2 namaku
+,,,,7,4,4,2  akan ber
+3,,,1,16 bung
+8,,,3,4,,,5 fo
+,,,,5,3,4,3  polisi.
+13,2,,3 tenang
+,,,,3,2,8,1  halaman
+15,2,,,,1,1 informasi
+,,,,7,11,7 , bukan?
+7,2 senyum
+2,,,12,,4,2,3 ori
+,,,,4,4,3,2  mati 
+2,,,5,1,,12 jak
+1,1,,4,8,2,4,4 tar
+,,,,12,5,5,2  seorang 
+,,,,2,5,12,1  sangat baik
+,,,,7,28,7,8  sekali.
+2,1,,,2,,2,10 graf
+11,6,,,,,1 tepat
+,,,15 nakut
+,,,,7,2,1,1  menyembunyi
+9,3,,1,2 siste
+41,1 salah.
+,,,,9,5,1  jujur.
+,,,,3,1,17,1  pekerjaan
+17,5 keputusan
+,,,1,5,3,5  bau
+,,,,3,2,2,1  menambah
+9,22,,1 aku akan 
+,,,,2,2,8,3  tatoeba
+,,,,13,13,4,3  panas.
+,,2,,16,3,2,1  mau 
+7,23,,1,,,1 pada 
+,,,,2,14,7,3 , jadi 
+15,,,,,,,1 lucu
+,,5,,1,4,3,8  tapi 
+3,8 di sana 
+5,,,4,,,,2 nilai
+,,,,13,,4,2  yang bisa 
+3,,,,4,,9,3 duga
+,,,,7,1,4,5  huruf
+,,,,5,8,3,2  sore
+5,4 restoran
+,,,2,6,4,12,3  me
+,,,,7,6,2  rusak.
+,,,,13,10,9,1  jauh
+,,,,11,5,5,3  keluarga
+,,,1,1,,8,12  cerita
+8,4,,,,,1,3 darah
+,28 dia mem
+20 seorang guru
+,,,,16,,,1  sukai?
+10,2,,,,,,7 alam
+12,10 itulah 
+4,10,,2,1,,,3 wah
+,,,,10,5,2  dalam keada
+,,,,18,13,10,2  dip
+,,,,10,8,3,1  berada di 
+,,,,6,2,8,2  menca
+,,,1,30,,2,5 ng.
+15,5,,,,,,3 rok
+,,,,12,4,3,3  milik
+14,4,,1 mau pergi
+10,,,,,5 biasa
+,,,,,7,11,2  surat
+,11,,6,,2,1 oh
+,,,1,,,7  negeri
+,,,,22,15,2  menulis 
+11,6 permainan 
+,,,,22,11,6,2  kembali.
+,3,,5 tatoeba
+,,,,12,4,3,4  pergi ber
+,,,,2,14,3  berguna
+4,3,,5 universitas
+,,,,18,7,12,2  di rumah.
+22,5,,,1,,,2 punya
+,,,,16,12,6  keras.
+,,,,4,4,8,2  sehari
+17,3,,2 panas
+,,,5,41,3,7,6 h.
+15,1 suatu 
+,,,,25,14,4  suka 
+1,,,,,7,1,10 uji
+,,,,10,4,2  menanyakan 
+,,,,8,10,11,1  ke sekolah.
+,,,1,6,18,,3  bisa ber
+,,,,1,4,3,6  pajak
+,,,13,,1 osaka
+,29,,1 tom ingin
+,,,,12,8,8  pergi ke 
+,,,,2,2,5,5  tahun 20
+7,2,,,,,3,4 simpan
+,,,,5,12,2,3  hangat
+15,1 seorang
+,,,4,32,3,8  inggris.
+,,,,9,6,2  menutup 
+,,2,4,2,4,1,5  lantai
+,,,,13,4,4,1  bisa 
+9,6,,2 kaki
+12,4 pisang
+5,1 suka 
+3,,,,,7,7,1 gigit
+14,4,,3 jumlah 
+,,,,4,13,14,9  pagi.
+4,5,,1 perusahaan
+9,1,,5,1,,4,4 tes
+,,,,5,12,2,6  buku.
+,,,1,,3,3,19 asi
+7,19 boleh 
+7,,,,,,3,10 meter
+,,,1,3,,9,2  orang tua
+12,,,2,,,1 lapor
+13,,,,,,,2 norma
+16,6 cuacanya
+,,,,7,10,5,1  ada di 
+,,,,6,2,7  laya
+,,,,3,7,6  garam
+,,,,10,8,2,1  terkenal
+13 hilang
+,,,,16,3  keras
+,,,,,8,9,4  pesawat
+,,,,4,5,14,2 nya sendiri.
+,,,,14,5,3  bekerja di 
+4,3,,10,,,3 lanjutkan
+,,,,8,6,3  makan nasi
+6,,,3,2,1,1,13 ri
+14,,,,,,1 berlaku
+,,,,6,2,6  daging
+13,3 konser
+,,,,4,16  bisa pergi
+,,,,,1,13  televisi.
+,,,2,2,4,8,1  masa
+,,,,5,3,1  takut 
+10,2 bandara
+8,,,1,1,1,3,10 ten
+,,,,3,13,,1  punya pacar
+7,1,,9 layang
+,,,,1,4,9  banyak 
+26 setiap hari.
+,,,,8,1,11,6  untuk men
+,,,,,,,16 omba
+3,7,,,,,,1 kulit
+4,13 menurutku
+,,,,12,21,5,3  mencari 
+9,2,,7 menang
+,,1,,1,2,9,2  komputer
+7,4,,2,,,,4 santai
+,,,,8,12,11,3  itu di
+3,13 makan
+21,5,,1 hal ini
+11,5 sedang 
+,,,,11,9,3  indah.
+7,10 menurut 
+3,1,,,1,12 ucapkan 
+18,15 kamu mau
+3,1,,11,5,,3,1 sir
+,,,,7,7,,2  mematikan
+18,2 tempat tidur
+15,3,,1,3 rasa
+,,,,8,10,4,3  mudah
+17,,,,1 gitar
+,,,,5,19,3  berbeda.
+,,,,7,11,9  enak.
+10,4,,,,1,2,1 gor
+,,,,6,10,7,5  yang ter
+,,,2,10,1,7  mulut
+,,,2,,2,6,13 landia
+6,,,1,,,2 gemb
+,,,,8,3,3,2  berharap
+3,,,2,2,,2,3 t
+3,,,1,,1,,17 batasan
+11,1,,1,,,1,1 komentar
+8,,,10 giat
+,,,,10,15,,3  berjalan
+,,,,,3,,12 rogram
+,,,2,9,2,3,1  lahir di
+14,,,1,1 belas tahun
+,,,,14,10,5,3  putih.
+,,,,10,4,2 , kok.
+,,,,3,19,1,1  dilakukan
+,,,,5,3,13,2  mobil
+2,4,,4,5,1,1 non
+,6,,10 jane
+,,,,,8 engunjungi 
+,,,,10,5,14,2  dia.
+21 bahkan tidak
+8,2,,,1,1,,6 gunakan
+3,15 bila 
+,,,1,4,3,9,4  be
+,,,,10,5,6  dibuat
+,,,,7,,4  kekurangan
+,,,,7,6,3,1  lebih muda
+,,,,13,1,2,2  harus pergi
+,,,1,1,6,,7  kopi
+,,,,7,7,6  mengajari
+10,6 gajah
+6,2,,,,3,1 akhir
+,,,,12,2,16  nanti.
+,,,1,2,2,13  ke sana
+,,2,,11,10,8,7  p
+,,,2,6,4,17  depan.
+2,3,,3,,,,7 masuk
+7,6,,2,3,,,1 jari
+,,,,3,13,1  punya waktu
+,,,,,14 umpul
+,,,1,10,4,4  yang mana
+,,,,12,2,8  padaku
+,,,,11,4,2,3  langsung
+,,,2,9,8,9,1  rusia.
+,,,6,5,1,,9 pon
+2,4,,,,,8 cuci tangan
+14 pelajar
+,,,8,3,,3 sional
+8,,,,,1 peduli
+14,1,,,,,2 tawar
+6,,,2,8,,2,1 ngga
+,,,,8,3  terkena
+8,,,2,,6,8 aman
+,,,,10,14,27,2 ku?
+,,,,3,3,4,4  pada tahun 
+,19 sekarang jam
+,,,,1,5,9,5  darah
+,,,,3,7,3  pelan
+,,,,,,,8 encuri
+,,,,7,,8,1  apa saja
+,,,,13,,3  arti
+,,,,5,8,3  tampak
+10,7 kemungkinan 
+,,,,1,4,5,7  19
+,,,,14,5  ingin tahu 
+,,,,2,3,13  waktu
+17,8,,,,1 bangunan
+3,4,,7,3,,,8 kura
+,,,,21,14,2  ingin 
+,27 tom terlihat
+13,1,,,,,1,2 sentuh
+,,,,4,9,16,6 mu!
+14,3 seratus
+,,,,,8,,9 isah
+7,4 menunggu
+,,,,12,6,3,3  ada di
+8,,,,,,,6 50
+3,,,,,14,1 khawatirkan
+,,,,8,16,9,12  bekerja.
+,,,1,9,8,5,2  ya?
+8,3 binatang 
+,,,1,11,5,2,1  berbohong
+12,3,,,,,,1 hebat
+9,,,,8 buk
+,,,,5,5,2,1  mencapai
+3,1,,3,4,1,,6 kala
+8,8,,1 biasanya 
+,,,,7,7,2,2  di situ
+23,4,,,,1,,2 ujian
+7,5,,,1,,5 ceritakan
+,,,,8,9,1  tahu kalau 
+9,9 kita semua
+11,5,,,,,,1 emas
+,,,,16,2,3  yang bisa
+,,,,,1,,8 erintah
+,,,1,2,4,4,5  tiongkok
+1,16 maukah 
+,,,,7,4,7,8  l
+18,1 punya uang
+8,7 bibi
+,,,,16,6,8,5  di sana.
+14,,,1 dijual
+15,3,,2 dua
+9,4,,2 danau
+,,,,4,5,,14 nis
+5,5,,2 gak 
+,,,,3,7,1,4  banget
+,,,2,4,,5,3  kolam
+,,,,4,6,3,2  meletakkan 
+10,,,2,,1,2,3 kiri
+2,,,,,,,13 o
+,,,4,5,10,12,3  sekolah.
+1,3,,12 rima
+,,,,12,10,1  sibuk.
+,,,,,9 enonton tv
+7,6,,7,2,,1,1 bu
+,,,,5,,7  semua yang 
+,,,,7,5,3,5  menolak 
+15,8 buku 
+3,,,6,,,4,3 dalam
+,,,8 partemen
+8,7 kemudian 
+,,,3,2,2,10,1  radio
+3,21 aku bukan 
+9,1,,6 minum air
+2,5,,1,11,,1,3 tra
+9,16 dia tinggal
+,,,,7,5,1,3  bernyanyi
+12,,,,,,,4 20
+,,,,3,15  mencuri 
+,,,1,6,4,2,5 , bukan 
+3,1,,7,,,3 nikmati
+,29 tom meng
+5,18 dia ingin
+15,,,,,,1 yen
+13 amer
+1,7 semoga
+,,,,9,1,2  harus mem
+13 tahu kalau 
+,,,,11,6  akan mati
+1,3,,,,,1,2 belakang
+,,,,14,2,4  tiba di
+1,,,,,3,10,6 um
+,,,,4,10,9  tahu.
+17 akan menjadi
+,,1,,8,8,1  berjanji
+,,,,8,5,9  membantumu
+,,,,5,4,7,2  di toko
+1,1,,1,12,,4 jah
+,,,1,6,,3  kont
+1,,,,7,4,6,4 teri
+,,,,8,6,1  menganggap
+8,7 suatu hari
+14,10 kucing itu
+,,,1,10,2,1  lahir 
+,,,,8,5,3,1  masih hidup
+13,1,,1,,,,2 ukuran
+,,,,10,5,4,4  c
+,10,,,,2 belajar
+7,1,,2 peca
+6,5,,9,1 pak
+,,,,,6,,2 entang
+,,,,1,3,26  ke sana.
+,,,,2,7,9  di kota
+2,1,,6,,,1 cand
+,,,,9,16,10,2 nya di
+,,,,8,3,1,6  terbesar di
+,,,,3,1,10,3  terbit
+,4,,11 samudra 
+,,,,19,3,3  denganmu
+20,,,,,,,2 10
+17,,,2 seorang yang
+8,2,,,1 pinjam
+,,,,10,9,6,3 lah!
+6,10,,5 ken
+11,,,20 minggu.
+,,,,16,9,2,2  berbohong.
+2,1,,,9,,5,1 jin
+17 beristirahat
+,,,1,6,1,,1  terletak 
+13,7 kakakku
+19,,,1 luar negeri.
+11,1,,,2,,,1 bantu
+,,,,6,6,4,4  di dunia
+,,,,,,2,13 ifik
+4,,,3,,2,,5 adil
+5,,,,,,,4 kuliah
+,,,1,5,8,5,8  yang sama.
+6,3,,6 bangsa
+,,,,2,6,7,4  di jalan
+,,,,1,4,3,5  batu
+7,1,,,,,1,8 lalu
+,,,,10,2,8,3 nya sangat
+,,,1,4,5,5,2  disebut
+5,2,,1 cangk
+1,16 aku selalu 
+,,,,9,10,9,3  padaku.
+,,,,3,5,3,1  tiba 
+,,,,,10,,6 egang 
+3,31,,1,,,1 dia adalah 
+,,,,5,11  ke pesta
+,,,,,11,3,2 atur
+17,10,,1,,,,2 satu 
+,,,,11,17,13,5  makan.
+3,1,,,7,4,2,2 no
+6,16 aku tahu
+,,,,1,11,1,1  ke arah
+,,,,3,7,4,1  kelapa
+,,,,8,7  mengangkat 
+,,,,8,3,3,1  perbuat
+10,4 biaya 
+13,1,,1 kartu 
+,,,,8,17,3  panjang.
+,,,,7,7,1,2  ditemukan
+13,3 anak kecil
+,,,,5,7,2,2  di dapur.
+10,2,,5,,2,,1 rem
+,,,2,14,4,3,3  lagi 
+,,,,6,6,6,2  menyi
+9,1,,5,1,,,1 rum
+11,,,1 cocok
+,,,,1,6,7,2  rambutnya
+12,3,,1 putri
+,,,,2,1,9,2  selain
+,,,,1,6,2,4  jas
+,,,,8,4,,1  enam 
+10,5,,1 piza
+,25,,1 tom me
+,,,,7,6,7,2  untuk me
+11,1,,3 warga
+4,,,4,1,6,,1 rab
+,,,,9,7,6,2  al
+13,5,,1 peraturan
+,,,5,23,2,13,18 s.
+,,,,8,3,7,1  terbaik
+14,1 mawar
+,,,,5,7,9,10  ini tidak
+13,3 lelu
+8,14 kita akan
+8,,,3,1,,4,7 ny
+5,9,,5,,1,3 nan
+9,3,,3 rahasia
+30 ruangan ini.
+,,,2,,1,11  sab
+,,,,20,4,2,1  tidak akan 
+1,18 ada berapa 
+3,,,4,,,4,11 mula
+,,,,1,5,8,1  natal
+,,,,5,1,5,1  a
+4,24 saya punya 
+21,,,1 nyaman
+,,,11,1,,1,5 ngkar
+22,3 minum 
+16,2,,1 ilmu
+,,,,2,12,,1  tersisa
+,,,,1,5,5,13  bersama 
+,,,3,,2,11,1  danau
+,,,,5,4,3,1  melewati 
+10,1,,3 macam 
+5,,,9,,,2 robo
+10,2,,1 gimana
+,,,,6,3,6,3  selama se
+,,,,4,2,,12  di hotel
+,,,,1,1,8,9 angan
+,,,2,13,1,,1 ransi
+13,2 siapa pun
+,,,,,,,15 umput
+,,,,9,2,2,3  menyalakan 
+,,,5,4,4,2,3  atas
+,12,,1 untuk 
+,,,,,15 elilingi
+,,,,9,8,,1  suka ber
+,,,1,13,,,1  arab
+,,,,2,2,10  kebenaran
+,,,3,2,3,5,1  stroberi
+,,,5,1,2,6  paris
+,,,,3,3,4,3  posi
+2,17,,2 kapan kamu
+4,5,,1 jam berapa
+3,4,,5 piring
+,,,,10,7,5,5 , tom.
+,,,,6,8,4,3 , ya.
+10,1,,,,2,1 ampun
+,,,,6,3,6,4  dengan baik
+,,,,5,4,2  pesan
+,,,,4,4,3,3  di samping
+,,,1,6,6,5,2  berada di
+,,,,8,7,4,2  di dalam
+,,,,,15,6,2  meja.
+,,,1,2,,14  seluruh
+,,,1,,2,7,3  br
+6,1,,2,,,,1 pukul 
+6,6,,,3 sang 
+6,14 pria itu
+,,,1,8,3,8,1  mengu
+3,24 saya sedang
+,,,,9,2,4,2  sedang ber
+,,,,5,11  tangan
+10,1,,,,,1,1 putus
+11,13 buku itu
+,,,,10,4,11,1  padanya.
+,,,1,5,4,4,1  mana?
+,,,,4,17  ingin kamu 
+,,,7,,3,7  kiri
+13,1,,3,1,,,4 kal
+,,,,6,2,5  semua.
+,,,1,20,1,4  tidak bisa 
+5,3,,,,,,2 samb
+,,1,,10,6,2,2  mungkin
+8,7,,,,,1,1 tanyakan
+4,1,,,,2,7 atap
+1,3 aku baru saj
+,,,,9,3,2,1  biru
+3,9 pada akhir
+4,,,4,1,,,6 gram
+,,,,15,1,3,3 , tom?
+19,,,5 puluh tahun.
+,,,,12,7,6,1  dimulai
+14 mencintainya
+2,3,,6,7,2 rut
+,,,,,3,,13 ukur 
+,,,,4,2,5,8  air
+,,,,3,1,7,2  selama tiga
+,,,,5,3,5  malam hari
+,,,,8,3,2,1  menyet
+10,1,,3,1,,7,6 ki
+3,,,1,,11,,14 aksa
+,,,1,6,1,6,3  minuman
+18,1 bos
+8,,,11 muda
+1,,,,,,12 curi.
+10,,,2,2,,1,1 sadar
+,,,2,9,1,2,3  lahir di 
+,,,,,7,7 ampung
+,,,,9,1,2,5  yang ingin 
+30,4,,,,1 apa?
+8,6,,1 walaupun 
+,26 tom mungkin
+,,1,,5,2,2,2  bahkan
+,,,2,,,8,6 fer
+,,,1,3,13,7  jalan.
+,,,,2,4,7  dari sini
+,,,,,3,5 urunkan
+7,9,,3,,,,1 umur 
+,1,,1,10,5,1,1 tor
+,,,7,1,1,22  australia.
+12,7,,1 malam
+3,,,10,,,3,4 so
+,,,1,2,1,4,7  semacam i
+10,4,,6,,,1,8 diam
+6,5,,5,,,,1 pulang
+,,,,3,9,9  merokok
+,,,,,,8 aiki 
+12,5 istri saya
+4,,,1,,,1,9 kumpul
+,,,5,6,,2 lest
+,,,2,5,4,5,5  ini sangat
+,,,,4,7,5,2  hari
+1,12 sejak 
+13,3,,1 mainan
+,,,,8,3,3,3  tidak se
+9,,,10,1,,1 gas
+15,,,1 hal tersebut
+9,4,,,,,1 hentikan
+17,4 orang yang 
+,,,,3,8,4,1  gagal
+1,14,,1 semoga 
+,,,,9,11,2,1  tinggi.
+,,,,12,3,6,2  yang indah.
+,,,,5,9,2  kebera
+7,1 kebakaran
+7,10 ibu saya
+,,,,6,5,13,4  apa pun.
+5,,,,9,1 bun
+18,9 saya bisa
+13,1 kesep
+,,,,,3,2,17 ida
+6,8 tidak perlu 
+5,6 udara
+14,2 pohon 
+,,,,5,1,4,3  mengenai 
+,,,,4,3,2,5  tetapi 
+13,1,,,,,,1 gaji
+10,,,3 patah
+,,,,1,6,5  telepon
+14,2,,,,1 harapan
+,,,,6,6,10,10 nya dengan 
+,,,,13,,2,1  orang yang 
+10,16 kita tidak
+,,,,6,2,9,2  suami
+,,,,4,2,1,8  sebuah buku
+9,4,,,,,,5 api
+,,,,10,11,1,1  muda.
+,,,1,12,3,5,5  tertawa.
+,,,,1,,15,1  kesehatan
+7,,,2,1,2,2,1 n
+8,9 musik
+,,,,7,4,5,2  kepada tom
+10,8,,7,2,,,1 mi
+3,22 aku sangat
+3,9 jepang
+2,18 saya suka 
+,,,,8,8,,14  menit.
+5,,,,5,,2 beritahukan
+,,,2,8,4,7,3  juga 
+3,4,,,,5,,2 berkat
+,,,,,3,11,1 unda
+2,25,,,,,,1 kami tidak
+,,,,11,2,,1  tidak ingat
+,,,,9,1,5,1  mi
+,24,,2 tom akan
+4,1,,,,,,8 kembang
+7,6,,3,1,,,1 mo
+10 bekerja di 
+,,,1,5,5,,4  masuk ke
+,,,,14,,,1 brak
+4,22 dia punya 
+5,1 pada tahun 1
+,,,,19,2,4,1  biru.
+9,,,,,,,8 ada di rumah
+,,1,,8,2,10,1  yang lebih 
+,,,,6,3,1  bakal
+,,,,15 rung
+,,,,7,15,7,2  terlambat.
+,,,,7,4,2  mengelu
+,,,1,7,3,2,2  enggak
+1,13 meskipun 
+,,,,3,3,4,1  biasa.
+11 akan memberi
+,,,2,1,5,6,10  hari.
+4,,,1,,1,4,2 p
+9,9 orang tuaku
+,,,,2,2,8,6  dera
+,8 di dekat 
+3,8 besok
+,,,2,6,3,4  kemudian
+9,7 berapa lama
+,,,,1,,3,4  bahwa
+,,,,1,7,6,1  lebih awal
+,2,,13 alj
+15,3 nggak
+13,1,,2,,,3 kre
+6,4,,4 nanti
+,,,,7,6,,4  berge
+1,3,,7,,1,1,1 bud
+,,,,,9,6  pohon
+4,1,,1,,5,1 harap
+1,,,2,,,11,1 cak
+,,,,15,6,3,2  sedang 
+,,,2,4,1,8  allah
+9,,,1,,,1,6 tun
+,,,1,7,2,2,1  rusia
+,,,,5,5,3  berarti 
+1,4,,7 kelas
+,,,,,2,1,8 erang
+,1,,,15 jar
+13,,,1 guna
+6,5,,6 leba
+3,13 jika 
+,,,,,9,4,14 is.
+9,7 dengarkan
+,22 mari kita
+3,,,,,,,12 puasa
+12,1 sepuluh 
+,,,,,,,11 erhan
+1,14,,1 siapa nama 
+,,,,2,1,6,2  kok.
+,,,,,1,,11 ayangkan 
+,,,,4,1,10,1  musik
+,,,,7,1,6  terasa
+,,,,8,4,4,1  berumur 
+,,,,10,7,6  membuatnya
+,,,8,4,1,5  ch
+,,,1,2,2,9,1  daerah
+,,,,,4,,15 ut.
+,,,,,,,13 entuh
+11,2,,1 para
+,,,1,10 pura
+,,,,5,8,5,5 kan ke
+,,,,8,1,7,1  milikku.
+,,,,8,1,,1  menahan
+1,,,,9,1,4,1 , "
+12 sebaiknya
+,,1,1,,3,8,1  wajah
+,,,1,3,9,13,1  kota.
+,,,,1,1,4,11  ju
+,,,1,2,4,6,1  segala
+,,,,3,4,6,1  terhadap
+,,,,4,2,6  orang lain
+,,,,5,,5,2  yang ia 
+,,,,15,9,7  hitam.
+,,,1,13,3,8,6  tersebut.
+1,14 kau harus
+,,,,8,10,1  lelah.
+,,,,2,2,7,3  pla
+4,,,3,,,10,4 tah
+,20 saya suka
+,,,17 lakukan itu.
+8,10 menurutmu 
+6,27 dia ber
+10,3 pelayan
+9,6 masih 
+,,,1,4,4,3,2 lek
+2,,,4,,5,,4 bal
+,,,,4,2,1  khawatir 
+12,14 dia datang
+,,,,12,1,1,1  tertutup
+8,1,,6,,3 mah
+5,,,,,1,1,11 buat 
+,,,,1,11,3,1  setengah 
+,,,2,14 duh
+,,,3,4,4,4,2  yang bagus
+15,1 tau 
+3,9,,,,,4 tambahkan
+,,,,10,2,4,3  membelikan
+,,,,9,5,6  tidak ter
+11,9 di sini 
+1,,,,11,18,8,7 lah.
+4,17 kami akan
+,,,,6,2,6,3  sama 
+13,,,1,,,,2 ski
+12,2,,,1,1 har
+,,,,3,5,1,1  pukul
+,,,1,9,,2,5  di lantai 
+13,2 penduduk
+,,,,4,4,2  lulus 
+11,14 ada yang 
+3,1,,3,,1,,3 gila
+,,,,4,2,8,3  yang baik
+13,,,2 haus
+,,,,6,3,7,3  sendirian
+,4,,11 bob
+,,,,,,5,2  ujian
+,,,9,,,7  rumah sakit
+5,14 silakan
+7,2 berikutnya
+7 tom dan
+,,,,5,,4,2  semalam
+,,,,3,5,4,2  ketiga
+9,1,,,,,,2 bahan 
+11,10,,1,,,,1 nama 
+,11,,1 apakah
+7 melihat tom
+4,10 tuhan
+,,1,,7,1,5,2  nanti
+,,,6,12,1 baikan
+3,21 aku mau
+12 punya banyak
+6,2 apa yang kam
+5,4 makan malam
+6,2,,,,3,,4 bentuk 
+,,,9,,,8 datangan
+,,,,2,2,6,1  dua kali
+8,16,,1 kalau kamu
+13 orang anak
+,,1,,6,6,6,2  pe
+,,1,,8,3,,1  ngomong
+,,,6,3,2,15  boston.
+12,3 jendelanya
+2,1,,1,,3,1 hangat
+,,,,3,2,5,2  utama
+,,10,1,,,,3 000 
+,,,,,,,9 edih
+16,2 taksi
+1,14 aku benci 
+4,,,6,,,,1 lancar
+10,,,,,,1 rindu
+2,12 datanglah
+9,5,,,1,,3 berikan
+3,5,,,,,5 terjemahkan 
+7,,,1 izin
+,,1,,3,7,4,5  2
+1,23 kemarin aku
+12,3 apapun yang 
+,,,2,,1,,12 hol
+,,,,5,4,1,1  panas
+,,,,,14 elam
+,,,,3,9,5,5 ing
+2,,,,,,,12 inci
+14,7 apa yang kau
+,,,3,7,,2 ngkal
+15,9,,,,3,,1 anda 
+9,21 aku melihat 
+14,,,,,,1 inginkan
+12,1,,,,3 pekerja
+13,10 lihat 
+,,,1,2,20,,9 it.
+1,,,,,,9,2 dengar suara
+5,,,,,,3,8 tol
+,,,,1,1,14,2  bintang
+,,,,8,3,3  teman-teman
+16 seorang diri
+,,,,,,,5 engemudi
+1,17 kenapa kau
+2,,,9,,,,2 bab
+,,,,9,2  harus tetap
+3,2,,2,,,3 manakah 
+,,,,3,8,2,4  aneh
+,,,4,3,6,,6 lik
+,,,1,5,5,9,5  bahasa
+,,1,1,6,,5,1  itu tidak 
+,,,,,8,,1 ah kata
+,,,,8,2,,3  mencuci 
+,,,,2,4,13  roti.
+3,16 saya bukan 
+,,1,,3,4,9,1  anak
+,,,,5,8,2  mengirimkan
+,1,,,,1,,6 embar
+,,,10,,1,6  bioskop.
+,,,,17 sa prancis.
+,,,,2,7,4,1  disini
+8,2,,3,3 len
+,,,,6,8,4  bisa men
+12,,,,,,,3 ada di dalam
+,,,1,5,2,9,1  ka
+10,6,,1 suaranya
+9,6 saat itu
+,,,5,1,4,4,3  kota
+10,8,,,,,1 mata 
+,,,,8,1,2  lakukan?
+2,4,,1,,,1,6 oleh
+5,,,4,,,6 dur
+,,,,,7,2,2  lima 
+5,3,,1 kedua
+17,6,,1 namanya
+,,,,3,3,8,4  semuanya.
+12,,,1,,,,5 hantu.
+,,,,,9,1  menerima
+,,,5,,,1,4 tunjuk
+7,8 lebih baik 
+8,,,,4 nye
+,2,,3,1,,2,2 sampai
+10,2,,1 luka
+,,,,4,2,4,4  panjang
+,,,,7,2,5,1  soal
+,,,1,10,8,3  membantu 
+,,,,10,2,,1  sangat suka
+11,1 perhati
+2,12,,1 boleh saya 
+,,,,7,5,11,1  untuk tidak
+,,,,7,1,3,4  berapa?
+,20,,1 tom melihat
+,,,,,7,,1 enulis buku
+5,2 di situ
+1,4,,1 mangk
+,,,,8,4,4,3  mengikuti 
+,,,,,15 uasa
+,,,3,2,2,9  rapat
+,,,,,,,13 aksana
+,,,,9,4,1  tertawa
+,,,,8,16,11,3  juga.
+,,,,,,10 eraka
+8,1,,4 mela
+,,,,1,3,8,2  oleh
+2,,,,,9,,1 ukul
+10,4,,,,,,2 hid
+,,,,,6,3,13 et.
+3,11,,,,,,2 pada
+14,3 penyakit
+,,,,9,5,1  lumayan
+7,6 nomor 
+,,,7 rlalu banyak
+,,,,,,,10 uruh 
+12,1 yang paling 
+,21,,1 tom punya 
+14,7 ibunya
+1,,,,,,,14 aza
+8,,,1,2,,1,2 jang
+7,3,,1,1,,1,3 kor
+7,2,,,,,,3 aula
+7,9,,2 itu tidak 
+7,2,,,,,3,3 jad
+10,1,,2 bij
+,,,,,9,7,1  gunung
+,,,,,4,1,17 ang.
+,16 tom berkata 
+,,,,,10 ecewa
+10,1,,,,2,,2 oto
+,,,,12,6  terlihat 
+,,,,5,2,6,2  menda
+,,,,13,10,2,5 an itu
+3,,,,,,1 mabuk
+16,2 buku yang 
+,,,4,3,3,,11 iran
+11,1 ibu kota
+,,,,3,5,3  mengund
+,,,,12,7,3,2  telah 
+12,1,,,,,,2 kering
+,,,,7,5,1,1  mengira 
+3,,,8 ping
+,,,,,5 erakhir kali
+,,,,,4,3,2  penu
+,,,,8,,4  diriku
+6 dengan mary
+,,,,6,10,2,19 u.
+4,7 stasiun
+4,7 dilarang 
+,,,1,4,,8,1  kota ini
+,,,,,6,,5 erai
+10,7 kau akan
+,,,,4,5,3,2  nomor 
+2,,,6,2,2,2,4 wi
+7,1,,4,,,1 langka
+,11,,1 di depan 
+,,,2,2,3,4,6  adalah kota
+,,,1,7,1,6,1  yang lain
+2,17,,1 aku butuh 
+2,,,2,,,10,2 au
+,,,,13,4,9  jerman.
+1,1,,4,1,11,1,8 is
+,,,,3,7,8,1  re
+6,3,,1,,,,3 soal
+12,1,,,,,2 gay
+5,,,,1,,,3 usah
+1,11,,1,,,,1 terus
+,18,,2 tom tidak 
+3,,,,6,,,3 tu
+,,,,12,14,19,1  tom 
+,,,,12,3,3,1  gila.
+,,,7,,,4 rawat 
+,,,1,17,,2 wan
+5,,,,,,10 tega
+,,,,,,3,12 eksi 
+,,,,3,2,7,5  yang anda 
+,,5,1,22,13,11,7 ."
+1,5,,,,1,1,2 jawab
+,,,,,10 enyakit
+,,1,,4,2,8,1  keluarganya
+9,1,,1 berbeda
+13,1,,,,,3,3 po
+1,,,8 bersih
+22 caranya
+,,,,7,12,4,2  banyak.
+,,,,,1,,9 ender
+8,13 aku pergi
+,,,,2,3,4,1  teb
+8,6,,1 rasanya 
+6,5,,,,,,1 pemerintah
+,,,,,1,1,6 ode 
+2,,,6 nonton film 
+,,,,,9,3 enangkan
+12,1 menjaga
+,,,,4,4,2,2  peta
+,,,,5,2,2,1  tubuh
+3,1,,9 laut
+5,3,,4,,,2 masukkan
+14,5 temanku
+,,,,8,4,3,1  sih
+,,,,6,3,2  pisau
+,,,,9,3,19,2  sesuatu.
+1,,,1,,,,11 ril
+1,12 kapan te
+,,,,,,9,3 asional
+,,,,7,6,13  berhasil.
+10,1 tubuh
+1,20 dia terlihat
+5,,,,4,,4 cur
+3,17 aku perlu
+,,,1,11,11,6,1 nya untuk
+9,,,,,,2,2 batas
+14 sedang kamu 
+,,,1,1,2,8,3  mar
+7,2,,3 pagi 
+22,4,,2,2,1,1 pan
+8,9 kamu bisa 
+,,,,5,6,9,3  musik.
+1,7 ketika
+,,,,3,2,5,5  di tempat
+4,2,,,1,,2 bayar
+10,17 aku men
+4,17 dia masih
+,,,,18,3,3,5  berenang.
+6,17,,,,,,1 aku telah
+,,,,12,4,2  perlu 
+,,,,1,1,9,3  di hutan
+,,,,5,2,3,2  kecuali 
+11,,,1 musim 
+6,2 perkataan
+1,3,,3 bagus
+,,,,8,,1 nggang
+,,,,7,9,,1  bosan.
+10,11 dia pergi
+,,,,5,3,4,3  tahun ini
+4,1,,,,4,3,8 op
+11,4 dikatakan
+13,3,,1 seni
+,,,,6,3,6,1  tengg
+,,,,,1,3,18 at 
+,,,,2,,7,1  sekitar
+20 rumah sakit.
+,,,,2,9,1,1  memiliki
+,,,,10,4,1,1  memesan 
+,,,,6,8,9,2  mudah.
+,,,,4,6,1  isla
+21,,,,,3,,1 buruk.
+,,,,10,1,4  di kamar
+,,,1,5,1,7,3  ini terlalu
+,,,,7,7,,1  punya mobil
+2,11 nama saya 
+,,,,,,,4 ahasa turki
+6,7,,1 teh
+1,,,1,8,1,3 tri
+11,,,2 puas
+,,,1,9,12,9,14 an?
+4,,,8,,,1 paru
+,,,,4,6,2,4  yang ada di
+,,,11,,,2,1 a dan 
+1,12 kapan kamu 
+10,,,2 seharian
+14,4,,1 hidupku
+,,,7,2,6,3,4 ." "
+,,,,5,7,2,8  dari sini.
+,,,,3,8,1,9  gigi.
+4,3,,2,,2 usia
+,22 aku belum
+,,,,6,4,15,2  indonesia.
+,,,,1,10,4,3 an anda.
+,,,,,5,1  panta
+9,2,,4,,,,2 bas
+3,14 semua orang 
+2,15 dia bilang 
+4,7,,,,1 beri tahu 
+,,,,9,7,1  meminjam 
+,,,1,5,7,4  perlu di
+2,20 aku hanya
+,,,3,9,,,2 get
+14,2 usia 
+,11,,2 tapi 
+3,,,4 nonton tv
+1,22,,,3 di 
+10,4 yang ini
+,,,,7,1,3  mengubah
+,,1,1,8,4,10,4  k
+16,1 datang?
+10,1,,1,,,1 tanda
+3,28,,2 dia di
+,,,,,6 erdeka
+,,,2,3,3,1  hutan.
+13,2,,1,,,,1 batu
+,11,,1 kenapa kamu 
+5,12,,1 dia suka
+,,,,,1,6 ebak 
+13,1 banyak waktu
+9,1,,,,,5 masak
+,12 tahukah 
+,,,,4,3,3  tanggal 2
+10,4 seri
+,,,2,,1,9,1  laut
+7,4,,,1 lilin
+7,,,2 lambat
+7,,,5 sedih
+,,,11 bagian besar
+14,,,7 lancar.
+,,,,4,2,6,7  apapun.
+3,,,,,9,,2 ob
+8,1,,,,2 usaha
+,,,,8,9,3,2  bersi
+,,,,,11,,2 andung 
+2,8,,2 bahkan 
+13,1 ekor 
+8,8,,,,,2 tutup 
+,19 aku membeli
+,,,1,4,2,8,2  baik
+,,,,11,4,7  di luar.
+,,,1,2,2,6,2  berikut
+3,,,2,,,7,1 cam
+,,,,5,3,3,8  k
+7,1,,,,,1,1 apapun
+7,4,,3,,1,4 tanya
+,,,,11,5,5  melihatnya
+,,,8,,,,2 agus
+10,1,,,,,,1 ekor
+8,,,1 lemba
+,,,,6,7,3,1  dikenal
+,,,,,6 eluarkan 
+8,4,,3 beruang
+7,4 tahun depan
+,,,,1,12,1,1 i oleh 
+,,,,,11 esta
+8,8,,,2 sup
+,,,,6,5,8,1  penuh.
+14,1,,2 ayahmu
+,,,,1,2,4,5  semua 
+,13,,1 pesawat itu
+,,,,1,7,3,2  di sungai
+,,,,13,3  baru saja 
+,,,,12,4,1,1  membantuku
+,,,,2,5,3  saya adalah
+,,,,2,,2,5  susu
+33 air.
+,,,,,,10,1  lampu
+11,7,,2 pintunya
+,,,,12,3,3,1  kotor.
+,,,,1,6,,1  kaya 
+7,,,11 ekor kucing
+18,3,,2 bahasa 
+2,13 aku yakin 
+,,,,1,5,3,4  di boston
+8,4,,1 tradi
+6,6,,1 di rumah
+,,,,7,4,1,2  aja
+15,3,,2 orang 
+10,3 mungkin akan
+,,,5,,1,2,5 ver
+6,1 udah 
+,,1,,,4,6,2  manusia
+,,,,6,5,6  tahu apa 
+,,,,8,8,,1  berga
+,,,,3,4,1  dicuri
+6,3,,,1,,1 beri tahu
+,,,1,,1,12 gala
+,,,,,13 ejar
+,,,2,3,11,5,1  kanada.
+1,17 bolehkah aku
+9,,,,,,,7 ada di sini
+4,1,,1,1,,3,11 ik
+,,,,10,9,,13 ir.
+,,,,,1,,5 engec
+,,,,4,4,,1  memperhatik
+13,1,,,4 sisi
+,,,,4,5,3,2  pem
+,,,,13,1  yang tahu 
+,,,1,5,6,4,5  ke 
+2,12 pulau itu
+4,1,,10 fin
+,,,,19,1,,2  dengannya
+,,,,4,1,9  di luar
+5,8,,1 kamu masih 
+,20 tom membeli 
+,9,,4 jim
+18,7 buah 
+,16 kita harus 
+9,6,,,,,1 susu
+1,21,,2 tom sudah
+8,3 keadaan
+12,5 pasti 
+11 tahu apakah 
+5,2,,1,1,,4 pat
+5,9,,1,1 oke
+,,,,6,3,2  seorang pe
+,,,,,8,2,4 ica
+,,,,4,5,5,1  membe
+2,8 memang
+,,,,2,5,4,3  tentang hal
+,,,1,2,10,2  berharga
+4,6,,4 may
+,,,1,3,,11,2 nya kepada
+,,,,8,,6  yang tom 
+,,,5,5,,,3  bus
+,,,,1,2,7  hal ini.
+9,5,,1,,,1,1 tamu
+1,18 dia selalu
+4,16 mereka ber
+6,3,,2,,,1,1 org
+,,,,7,13,2,1  menarik.
+,,,,5,11  akan me
+,,,,5,5,2,2  buruk
+,,,,9,9,3  berhenti.
+6,16 aku meng
+,,,,16,3,3,1  kosong.
+13,1,,1 fak
+,,,,2,1,1,6 id
+,,,1,13,15,9,8 , aku
+,,,2,8,1,4  turki.
+,19 tom dan 
+6,10 anjing itu
+12 sangat suka 
+6,4,,2 beg
+11,4,,2 berat
+,,,,4,6,1,1  jauh lebih 
+8,,,,,,2,1 a
+4,3,,5,3 mam
+1,,,2,,5,,7 lim
+17,,,1,,2,1 kali 
+3,6,,,,,,1 gue 
+,,,8,,,,3 fek
+,,,,1,,12  ke boston
+,,,1,5,6,7 , apa
+6,,,,,,,5 isti
+,,,,9,5,6,2  sebelumnya.
+8,,,1 sayur
+,,,1,13,,5,3 ng 
+,,,,7,7,6,3  di dunia.
+3,,,1,,2,4,4 ton
+,,,,3,2,10  fa
+3,1,,,6,,2 mis
+,,,,7,5,8,4 nya ber
+ sudahkah ka
+,,,,2,2,1  menggant
+1,17 tidak semua 
+7,3 makin 
+,1,,,,1,,11 bol
+,,,,,15 an pekerjaan
+7,5,,1 tinggalkan 
+7,,,,,2,1,2 ev
+6,,,,,2,1,2 amat
+,,,,4,6,3,2  pagi ini.
+1,1,,13 nor
+1,2,,,,,5,4 mark
+,,,,10,2,2,4  matematika.
+,,,1,5,4,10,6  lagi?
+,,,,11,6,5  dengannya.
+,,,,,2,13,1  tangannya
+3,2,,2,,,2,4 for
+7,2 masih belum 
+,,,,5,2,4,2  berjalan 
+8,1 pukul berapa
+,,,,4,4,3  memerlukan 
+1,2,,,,,,1 muncul
+5,,,2,,,,6 panjang
+,,,,5,7,8,4  itu tidak
+,,,1,4,,2,1  dalam bahas
+12,10 kedua 
+8,6 kamu tidak 
+8,,,12,,,,2 kuat
+9,,,,1 profe
+8,4,,,,1 gigi
+1,12,,1 permisi, 
+,,,,3,6,2,4  yang pernah
+,,,,3,10,3,1  mengatakan 
+1,,,2,8,5,,1 lan
+,,,,12,1  hanya ingin
+2,9 malam ini 
+2,20 dia pergi ke
+,,,,3,3,8,1  keju
+3,15 mereka meng
+3,,,,,,2,7 d
+,,,,9,3,3,2 , karena 
+,,,,9,2,1,1  terbuka
+,,,,,5,,10 alahkan
+7,,,,,,,2 hadap
+4,,,,,1,7,2 lot
+,,,,8,3,1  tidak takut
+,,,,4,5,6  anjing.
+,,,3,1,6,7,3  laut.
+18,5,,,,,1 kamus
+,,,,,4,4,3  kakak
+,19 tom selalu
+,,,,,4,,5 antung
+,,,1,4,,5  sebuah
+2,19 kami sudah
+,,,,14,1,5,1  sekarang?
+,,,,13,5,1,1  tidur di
+,,,,,,,12 arankan
+9,3 otak
+,,,,,13,6,1  dapat di
+,,,,,1,,10 urung
+5,2,,,,3,1,1 isi 
+,1,,,,1,13,2 hat
+10,3 tiga hari
+,,,,1,9,1,2  gigi
+,,,2,,,11  universitas
+,,,1,,3,1,2  ruang 
+,,,,5,5,8,3  dengan ke
+,,,2,,,3,3 engah
+3,1,,,,,,1 daerah
+,,,,5,2,,1  bisa berbah
+,,,,5,4,3,1  mencuci
+,,,,,3,5,4  barang
+1,,,,,1,,9 rol
+4,3,,5,,,,1 gawa
+4,3,,,1,,5,1 selesaikan
+1,,,7,8 des
+,,,2,8,,3,2 sil
+2,10 kamu boleh 
+2,3,,,,,4 datang
+,14,,1 aku belajar 
+,25 aku ber
+,,,,5,5,3,2  di sekolah
+,,,,9,2,2  tidak meng
+,,,1,2,2,8,14 us.
+8 krim
+,,,,13,2,8,1  lain.
+,,,,,1,1,8 osis
+,,,,1,1,3,2 nya masi
+,,,,,13  dan mary 
+,,,,2,14,2,1  jika
+,,,,4,4,6,2  yang besar.
+,,,,4,4,4  tanganmu
+,,,,8,3,9  orang lain.
+,,,,10,4,2  pendek.
+6,,,,,,,10 jalan kaki.
+,,,2,2,,9,2 ati
+,,,,4,1,1,4  membu
+11 tamp
+9,1,,3 maja
+5,6 biar
+,,,,2,3,4  sayur
+,10 layla
+6,18 saya ber
+,4,,2,3,1,1 bri
+,,,,10,1,2,1  selama ber
+,,,,,6 eliling
+1,,,,2,6,10,9 kan?
+7,,,4 segera 
+13,2 saat
+,,,,4,7,1  dapat meng
+,,,,8,3,5,1  sebelumnya
+,,,,6,14,2,4  harus
+7,4,,1,,,2 gra
+,,,,9,10,7,2  itu, 
+,,,,17,3,5,1  mendengar 
+,,,,3,2,7,5  untuk meng
+,,,,4,4,8,2  di taman.
+,,,1,4,1,1  berbagai 
+,,,,,,9  sofa
+,,,,8,1,2  penuh
+,,1,,4,5,2  senang 
+3,5,,1,,,,1 susah
+,,,,3,6,7,2  dengan 
+,,,,,,10 awar
+,,,,6,5,2,4  basah.
+14 sama dengan
+,18 kamu harus 
+,12,,1 ada apa
+,,,,2,9,4,5 anku.
+4,1 pergi ke man
+,,,,13,4,6  kamu.
+,,,,8,1,2,1  di sebelah 
+,,,,,,1  keputusan
+8,11 mobil 
+4,3,,1,2,,,1 yuk
+15,,,,,,1 pesan
+2,11 aku belum 
+11,4 kamu pergi
+,,,,2,4,1,3  manis
+5,14,,1 dia me
+,,,2,6,3,8,2  saya?
+7,1,,2,1 sang
+,,,,3,2,6,2  harganya
+,,,,3,9,1,3  selesai.
+5,10 saya tahu
+,,,,5,13,1  bersalah.
+21 temanku.
+3,1,,,1,,8 duk
+3,3,,4 turun
+8,5 pekerjaan 
+,5 sebelum
+11,3 mesin
+,,,,,,1,5 enang
+,,,,11,2,1,1  sangat ber
+2,,,7,2,,,2 rom
+4,5,,1 tiba-tiba 
+,,,,,6,11,4 ik.
+,,,,5,7,1,3  bersih
+,,,,1,,4,2  menjual
+6,3,,2 sebut
+12,1,,1,1,,2 ya!
+2,2,,2,1,,2,3 don
+8,,,,,4,2,8 es.
+,,1,,3,6,5  usia
+1,,,,8,,6 jat
+,7 tom memiliki
+5,,,2,2 bang
+19,1 dirimu
+1,8,,1 kamu sedang 
+,,,,2,4,6  melihat 
+,15 saya senang
+,,,,1,4,7  istrinya
+6,2,,1,1,,,3 pang
+,,1,,6,2,4  pintunya
+10,1,,1 ngapa
+,,,2,8 langi
+,,,,12 sa inggris.
+,,,,8,4,2,1  membuka 
+,,,2,7,,3 dang
+,,,,,7,1,3  demi
+1,,,,7,1,3 dul
+12 kita lakukan
+,,,,7,10,6  kalian.
+8,1,,,,,,2 bulu
+1,,,7,8,2,,6 i, 
+,,,,1,5,17  stasiun.
+,,,11 jutkan
+,,,,7,5,4  berba
+,,,,6,,4  masakan
+,,,,11,3,9,3 nya adalah 
+6,10,,2 kau tidak
+,,,,,18,,6 uk.
+,,,1,2,5,,6 kan oleh 
+3,2,,4,1,,3,1 mal
+1,,,2,3,,4 jeng
+3,4,,5 bapa
+,,,,2,,,6 kan radio
+1,1,,11 cap
+,,,,1,,4,6  udara
+,,,5,3 ngkok
+,,,,7 mber 
+2,2,,1,8,9 si 
+,,,,2,,2,3  cepat.
+,,5,,6,2,3,1  ada 
+,,,2,1,2,10,1  rumahku.
+,,,,5,6,2  sedang me
+4,2,,8 lepas 
+10 bisa membaca
+7,,,,,,,1 pendek
+,,,3,15 kat
+,,,,20,,,2  esperanto.
+,,,,7,4,3  tidak pergi
+,,,,4,1,6,2  bagian
+4,7,,,3,,1,1 ya 
+13,,,,,,,7 ada di sini.
+6,10 coba 
+,,,,8,13,5,2  diper
+11,,,,3,,1 sih
+,,1,,4,4,2,1  tiba-tiba
+9,1,,,,,1 bio
+,,,,1,4,7,5  te
+4,10 mereka akan
+3,,,,5,,,3 lem
+,,,,8,4,4,1  yang tidak 
+6,1 anggota 
+4,12 yang 
+8,1 pada bulan 
+3,1,,,1,2,1,3 fi
+,,,,,,,6 lebih da
+5,,,1,,1,1,2 bentuk
+,,,,7,4,3  waktu yang
+5,4,,2 siapa nama
+7,2,,1 sudah makan
+,,,,10,2  lihat.
+,,,,4,5,3  waktu untuk
+,,,,5,,1,2  kabar
+14,1 sambil
+,,,,2,,8  makanan 
+9,4 ruang
+8,1 gandu
+,,,1,2,2,5,1  pemerintah
+10,1,,1 mesin 
+8,5,,,,,,2 tekan
+,,,,3,9,1,18 ak.
+5,9 dia harus
+10,4 suara 
+18,,,1 kesalahan.
+10 sedang sakit
+,5 merokok
+,,,,1,12,1,1 atan
+13,1 pernah ke
+,,,,10,9,4,1  tidur?
+7,,,,,,,2 v
+,,,10,,,,1 untungan
+6,,,,,,,2 kecuali
+7,5 yang kamu 
+,28,,,1 tom di
+3,5,,1,,,,5 muka
+,,,,5,5,2  bisa datang
+,,,,1,4,4,4  di lantai
+,,,,,7,3,3  atas ke
+8,,,,,,3,1 aut
+,,,,,,,11 nyet
+6,3,,,,,1 antara
+,,,,6,3,6  kepadanya
+5,10 kau bisa
+1,12 saya merasa 
+,,,6,3,4,4,3  yang bagus.
+,,,,2,3,1,7  di dekat
+6,11 aku harus 
+,,,,8 sa inggris 
+,,,,6,4,2  merasakan 
+,,,,4,2,1,2  kemungkinan
+,,,3,,1,4,8 par
+4,17 dia men
+9,4 toko 
+2,1,,1,,5,,9 ang
+12 banyak teman
+1,15 saya ingin 
+4 adalah negar
+1,15 dia berkata
+17,1 lima 
+,,,,11,4  masih muda.
+9,8 masalahnya
+,,,,6 mbang 
+,7,,1 pertama
+,,,,2,2,9,2  makanan
+4,,,1,,1,1,5 tua
+3,,,4 putih
+13 bosan
+3,3,,3,,,12 tas 
+15,,,4 mabuk.
+,13 jangan me
+22,,,,2 ikan.
+6,4,,2 pelajaran 
+,,,,13,6,2  setuju.
+,15,,1 tom berkata
+,9,,5 mary tidak
+1,5 namun
+,,,4,3,2,3,1  rumah 
+7,3 air m
+,,,,,11,1,6 ang 
+,,,,2,13,1  berakhir.
+,,,,3,7,4,4  anggur.
+2,4,,2,,,1 seluruh
+6,12 saya akan 
+,,,,6,5  pinjam 
+1,,,3,,4,2 bungk
+3,10 ke mana 
+,,,,,9 urut
+,,,,2,,6,6 sik
+,,5,,4,1,6,2  anda
+,,,1,6,8,6,7 n.
+,,,,5,4,3,1  susah
+11,2,,1 masalah ini
+2,,,2,,,,7 lay
+9,,,4,,2 tua.
+11,2 matamu
+,,,,6,7,3,2  kalau dia
+,,,,5,7,2,3 kanku
+,,,2,1,8,3,2  waktu.
+,,,,2,6,15,4 nya!
+,,1,,,3,,8  kalau
+,,1,,3,5,,1  namanya
+,,,,2,7,1,1  menghi
+,,,3,6,,1  taman
+10,6 kita bisa
+9,,,,,,7 balik 
+,,,,1,3,5  pri
+,,,,10,3,2  terse
+,,,,2,7,3,2  membuatmu
+12,2 temanmu
+,5 sebentar
+2,15 di mana kamu
+9,,,,,,,1 18
+14,2 kaus
+,,,,,4,2  penc
+,,,,9,7,7  masuk.
+,,,,4,5  mengira
+,,,,4,4,2,1  mengubah 
+,2,,2,,4,,3 mos
+,,,,1,3,11,3  dan ke
+5,12 aku masih
+,,,,3,1,3  mengant
+,,,,,4,1,1  sampa
+,,,,11,6,1,3  berhenti
+,,,,4,4,2  menonton
+,,,,,5,7  ke sekolah
+13,4 mobilku
+,,,,1,5,11  makanan.
+,,,3,2,3,4,2 ster
+4,11 aku tinggal
+,,,,,9,9,17 ia.
+,,,,9,4,4  membunuh 
+,3,,,,,5 keluar
+,,,,1,2,3,2  pro
+,,,,,10 okka
+,,,,1,7  asing
+,,,,1,2,1,5  bola
+,,,,4,,3,3  kuliah
+,,,,2,1,7,1  musuh
+,,,,2,1,,8  pos
+3,12 kamu punya 
+,,,,8,1,13,1  lalu.
+,3,,8 kyo
+,,,,3,6,5,6  ini di
+2,,,,1,,,4 tawan
+6,2,,1 rokok
+4,1,,1 sempurna
+13,,,2 terge
+2,,,,,3,,5 amin
+9,1 penuh dengan
+,,,,11,3,3,4  siapa
+,,,,,2,5,1  terdapat 
+,,,,,,,8 engguna
+1,13 dia memberi
+1,2,,1,1,,1,2 bayang
+12,2,,,,,1 bada
+,,,,3,1,,2  memeca
+,,,,14,8,1,2  pulang.
+3,,,,1,,12 nga
+,,,,,3,,7 acu
+,,,,,4,,13 ecat
+2,1,,2 celaka
+,,,1,6,1,4,2 tis
+,,,,1,,3,4  lagu
+3,3,,4,1,,1 mana 
+,,,,5,2,10,2  yang lain.
+,,,,3,3,3,2  seminggu
+,,,,4,1,9,2  itu sangat
+,1,,,,6,,3 ajak
+,,,,,,,9 ongan
+5 dan mary be
+,,,,4,6,1,5  di jepang.
+,,,2,3,2,2  dapur
+1,,,,9,,,1 gum
+,,,10 puluh tahun
+,,,,,1,6,11 ar.
+,,,1,3,1,,2  min
+1,1,,,,1,,8 ora
+8,4 lusa
+3,11 dia suka 
+7,,,,,,,4 jatuh dari 
+3,3,,1 seperti apa
+9,5 pacarku
+,,,,6,5,3,1  murah.
+,,,2,6,3,3,4 tis.
+6,1,,,,,,4 konse
+,,,1,,,12  dalam mobil
+2,,,,5,,7 tut
+2,10 saya belum 
+2,12 apakah tom 
+7,,,2 minum kopi
+,,,,2,8,4,1 nya akan 
+,,,5,,,,6 gia.
+,,,,6,2,2,3  untuk mem
+,,,,8,,1,1  semakin 
+,,,,,,,7 erkembang
+9 adalah orang
+,,,,9,6,1,1  aneh.
+,,,,8,4,6  terbuka.
+5,,,1,,,6,4 gan
+7,,,,,,1 runtu
+,,,1,10,7,,1  tidak di
+6,13 dia bisa
+,,,,9,8,4 tif.
+,,,,12,2,3  manis.
+,,,,5,2,1,1  terletak d
+,,,,5,2,4,2  mulai
+,,,5 rkata bahwa 
+,,,,2,4,2,1 , atau 
+,,,,3,4,7,3  b
+,,,,3,2,1,3  di dekat s
+,,,,3,1,5  waktu l
+5,10 ini tidak
+,,,,6,1,1,1  sudah ber
+2,4,,,,,,2 lantai
+9,,,,,,2 sewa
+,,,,,7,,2 rika
+,,,3,,,5,2  suara
+,,,,7 ngkir
+,,,,3,8,3  berta
+10,3 pene
+10,7,,,,,,1 ayahnya
+,,,,,10 ecat 
+12,,,1 menit
+,,,,4,11,2,3 an 
+3,4,,,2,3 bawakan 
+,,,,7,2,10,1  untuk ber
+4,5 mulut
+,,,,3,,7  bunga 
+,,,,4,1,4,1  itu benar
+2,7,,1 sudah lama 
+,,,,1,1,6,2  kata
+,,,,8,2,4  berharap 
+,,,3,2,,3,7 sis
+,,,1,8 ngkuk
+8,1 nggak 
+,,,,6,7,8,2  berke
+8,1 berbahaya
+11,1 terdengar
+,,,,1,3,2,2  aku lakukan
+,,1,,3,5,2,3  lima
+,1,,5,2,3,1 pung
+,,,,9 nduk
+8,3 merokok di
+,,,,,1,,8 atang 
+,,,,,6,,3 utar
+2,11 aku rasa
+1,,,,9,,4,2 stik.
+,,,,9,1 ki itu
+3,,,3,,2 ubur
+,,,,7,4,7  mary 
+,,,,5,5,7,3  untukmu.
+,,,1,9,,2,2 ng, 
+2,,,,,7,1,2 rup
+,,,,5,4,3  menarik 
+,14,,1 tom suka
+10 baik untuk 
+,,,,5,,2,4  yang sama
+6,10 anak itu
+,,,,7,6,2,2  berat.
+11,3 pekerjaannya
+,,,,7,,7  perancis.
+,,,,3,4,5,2  menari.
+,,,7,,,1 nov
+4,8,,5 tidak, 
+,,,,4,2  basah
+7,6 buka 
+5,7,,1,,,,1 sungguh 
+,12,,4,,,,1 andai
+,,,,11,5,6,1  yang aku 
+7,4 stasiun 
+5,10 aku mem
+5,1,,2,,1,2 arah
+,5,,1 australia
+5 memperbaiki 
+9,2 sudah lama
+,,,5,4,4,2  loh.
+,,,1,2,2,3,7  tahun lalu.
+13,,,,1 pikirkan.
+9,7 hal itu
+5,1,,2 volu
+,,,,1,4,,6 is 
+,,,,3,7,2,1  yang tak
+11,,,1,,,,1 tiga
+,,,2,2,2,2,1  gak
+2,9,,1 apa nama
+9,1,,,,,1 tau
+1,13 aku senang
+,,,,,1,7  ke bioskop
+9,1,,2,,,2 kelo
+,,,,,8,4,3 eran
+,,,,,12,5,2  pohon.
+,,,,3,3,,2  tepat waktu
+,,,,9,9,1,2  sebentar.
+,,,,,4,6  ke paris
+1,12 kemarin, 
+7,4 acara
+,,,,1,9,5,3  lebih awal.
+,,,8 gesa
+,,,,11,6,1,1  membawa 
+,,,,4,4,5,3 nya ada
+5,,,,1,,1,5 log
+,1,,1,,2,7 let
+15,1 seorang p
+8,,,5,,,,2 mak
+,,,1,10,,1 juk
+,,,,9,1,3  kepadaku
+10,3 mataku
+,,1,,1,4,2,1  kertas
+9,1,,3,,,,1 anti
+2,13 dia bukan 
+11,7 katanya
+1,4,,5,,,1 nikmati 
+9,,,2 main
+12,1 berbagai 
+,,,,2,6,4  kulit
+11 sering 
+,,,,,6,,1 ingkat
+,,,,5,,4,3  bahwa tom
+,,,,,7  akan meng
+9 yang sedang 
+1,3 sebagian bes
+8 seperti ini.
+7,4 mau makan
+,,,,,,,14 top
+2,6,,3 anda ingin
+1,14 apakah itu 
+6,1 tepu
+,,,,4,8,3,1  terluka.
+14,,,2 minum kopi.
+9,1 yang terjadi
+3,13 airnya
+,,,10,,,1 lukis
+,,,,4,6,1,1  memilih 
+9,2 itu benar
+,,,6,,9 siko
+3,6,,1 itu sangat 
+,,,,2,,,1  univers
+7,3 pakai 
+,,,,3,,6,3 ck
+,,,,6,1,5  yang perlu 
+8,,,1,,,2 mala
+,,,,10,4,3,1  bernyanyi.
+,,,,6,7,5  manusia.
+,,,1,4,2,7,2  adalah ke
+,,,2,,2,3,2  suatu 
+3 pergi ke san
+,,,,,9,2 asti
+,,,,3,9  akan bisa
+,,,,7,3,2  kuat
+8,9 hujannya
+,,,1,,5,3,1  li
+5,5,,1 lalu 
+8,2,,1 kok
+,,,,,9 etik 
+1,8 hampir 
+,,,,,3,10,2  itu terjadi
+6,1,,2 rusa
+1,6 walaupun
+,,,,6,8,2,1  menya
+2,12,,1 dia meny
+,,,,6,2,3  agak
+4,1,,,,,,3 opera
+,,,1,5,4,6,4 nya ke
+,,,,2,2,3,6  lainnya
+2,7 secara 
+1,2,,,5,,3,10 ih
+6,4 berjalan
+,,,,3,14,,1  tangan.
+,,,,4,6,5,4  terkenal.
+,15 tom masih
+7,2 diberi
+,,,,2,1,2,7 ala
+,,,,4,4,3,1 : 
+,,,,6,3,2,1  saling 
+,,,,,4,4,8 isa
+,,,,1,4,10  anak-anak.
+,,,,5,1,9  kepadamu.
+,,,,,1,,8 okok
+,,,,4,6,1,1  mirip
+,,,,4,2,4  bersembunyi
+,,,,2,3,5  memikirkan 
+,24 tom ber
+1,6 untung
+,,,,,1,14,2  hal itu.
+,,,,,11  datang di 
+,,,,8,9,9,4  belajar.
+,,,,5,,1  lemb
+,,,,10,,1  cuma 
+9,2 sofa
+5,4,,,,,1 beritahu 
+,,,,2,17,4,1  menikah.
+8,3 bant
+,,,,3,9,,4 , se
+,,,,11,2,2,4  kopi.
+,,,,3,3  tahu bahwa
+5,7 itu tidak
+2,1,,,,,,6 sembunyi di 
+,,,,2,4,2  cok
+11,1 asal
+2,,,,,5,,1 elit
+,,,,,2,11,1  piring
+,5 tiba-tiba
+1,6,,2 aneh
+,,,,2,9,1 kah kamu
+7,2,,2 bahasa s
+7,1 karang
+,4,,,,2,,3 bagi
+,,,,10 nggan
+2,,,,6,1 gang
+,,,,1,1,7,1  perkataan
+7,12 rumah itu
+,,,,4,2,3,1  v
+6,1,,1,,,,2 letak
+2,1,,1,,,4,1 penuh
+,,,,,6 irimkan
+1,2,,1,9,,7,3 ya.
+,,,,,2,8  hari 
+,,,,3,1,4  segalanya
+11 suka dengan 
+,13,,1 mary adalah 
+11,,,,,,1 asu
+6,3,,1 piz
+3,,,,,6 emis
+2,10 apa anda
+,,,,1,1,4,3 rus
+,,,1,,2,4,11 o.
+,,1,,7,2,3  pakai 
+12,4 matanya
+,,,,1,1,7,2  yang benar
+,,,,4,4,1 ara
+9,3 waktunya 
+1,7,,1 kalau kamu 
+,,,,,4,1,3 umpu
+,,,1,2,4,1,3  yo
+,,,,6,3  tidak yakin
+7,3 gun
+,,,,1,3,6,1  umum
+2,,,,,,,10 diri dari 
+,,,2,7,3,3,8  begitu.
+7,2 jendela
+,,,,12,4,5  perempuan.
+7 harus tetap 
+,,2,,1,7,10,4  s
+,,,,,2,,4 unjung
+,,,,,,,10 ern
+,,,,4,6,7,3 nya tidak
+,,1,,7,,2  cinta 
+2,7 selalu 
+,,,7 ndah.
+10,10 rumahnya
+,,,,3,1,8  padamu
+7,,,,,,1,1 pindah
+,,,2,7,6,2,1  tidur 
+,,,1,7,1,,2  punya se
+,,,,5,8,3,2  melihatnya.
+,,,,,3,3,12 landia.
+,,,,2,6,1  babi
+,,,,,2,6,2  ruangan
+,3,,,,,6 antara 
+1,,,1,,,12 disi
+,15 tom mem
+,,,,,3,,1  menunjuk
+,,,,,2,1,16 ing.
+1,,,,,4,4,1 ajak 
+8 yang pernah 
+,1,,,,3 ilan
+,,,,1,9,3,4  banget.
+,,,,7,2,2  terbesar
+,5,,6 mary sedang
+ elakukan hal
+3,5 entah
+9,,,1,,,2 keda
+11,5 mobilnya
+,,,7,,,,1 lintas
+2,2 mencari 
+7,,,,,,1,5 atas.
+10,,,,2,,,1 dengar 
+,,,,,,9 kin 
+10,1,,,,,9,1 baca.
+9 yang mereka 
+8,6 meng
+,,,,2,2,7,8 kan diri.
+7,5 kamu akan 
+,,,,4,3,1,1  sedang m
+18,,,,,1 gelap.
+5,12 dia telah
+,,,,7,7,3  berte
+,,,,8,3,4,6 kannya.
+6,1,,1 manapun
+,,,,,4,2  kemacetan
+5,1,,,,,1,2 serang
+3,,,,,,1 hubungi
+,,,,3,3,2,1  ini tidak 
+4,1,,3 musuh
+4,3,,,,,2 biarkan
+5,1 sebagian 
+5,3,,2 jus
+13,,,3 bersih.
+,,,,9,2,3  kan?
+,,,5,,3,7  pantai.
+,,,,7,3,2,2  yang salah.
+3,,,1,,7,1,3 awan.
+,,,,1,,6 stru
+,,,12 mbus
+,,,,7,1,4  yang akan 
+5,,,3 prib
+,,,,4,5,4,7 an dan 
+,,,4,1,1,2,1  pantai
+,,2,,2,1,3,1  tanda 
+,,,,2,8,4  bisa me
+,,,,2,4,6 ku sakit.
+,8 dia m
+,,,2,1,,3,3  temb
+10,5 tulisan
+1,5 jika
+2,1,,1 negeri 
+1,1,,,,8 khi
+,,,,5,2,4  bumi
+,,,1,4,2,6,2  h
+4,1 huruf
+,,,,4,3,2  pah
+4,3 kadang 
+,,,,,,7 ambahkan 
+,,,,10,2  sering 
+,,,2,4,1,7,1  t
+,,,,,9,3,1  mereka?
+,,,,,1,6  mesin
+5,,,,,,,5 panjang 
+,,,,2,1,5,1  temp
+,,,,4,5,3,2 , yang 
+,,,,12 -buru
+11,2,,1 anjingnya
+9 mist
+3,3,,,1,,,2 tunjukkan
+,2,,1,,,,7 pag
+,,,5,3 ndang
+,,,,5,1,4,7  di boston.
+6,8 anakku
+21,1 benar.
+,,,,5,1,4,5  di sebuah 
+,,,,,,,6 iapkan
+1,,,,1,,,10 sok
+,,,,4,5  terluka
+9,5 bisa saya 
+,,,,4,5,7,2  memasak.
+,,,,4,5,3,4  semalam.
+,,,,,6,2 ewas
+,,,1,1,14,4  hati.
+,,,2,5,1,1,4  adalah pe
+,,,5,19,1,3,5 m.
+8,3 juta
+,,,2,3,2,2,1  - 
+1,1,,1,7,,1,1 fe
+,,,,,3,3  kanto
+,,,,6,2,4,1  memanggil 
+,,,,1,4,3  hari se
+,,,,2,,5  penyakit
+5,6,,1 apa ini
+,,,1,12,8,8,6 , dia
+,,,,,,5  ilm
+,,,1,2,1,8,3  kertas.
+,,,1,1,,10,2 tal.
+,,,,,,,9 esal
+,,,,,6 ah l
+,,,1,5,3,8,3  ini, 
+7,,,1 har
+,,,,,,,11 ikar
+,,,,2,2,2,1  menyala
+6,1,,,,,,1 201
+,,,,2,2,5,1  berat
+,,,1,1,2,1,6  co
+,,,,10,,6  tom tidak
+,,,,6,4,,3  mau
+1,7,,,,,1 apakah 
+,,,,,5,1,2  peraturan
+2,4 apapun 
+,,,,8,,1  bicarakan
+,,,1,2,,5 tus 
+4,8 saya tinggal
+,,,,2,8,3,6 anmu.
+,,,1,2,3,4  bra
+5,7,,,,,,1 air 
+1,,,3,,,,1 tengg
+3,7 apa lagi
+8,2,,,,1,1,1 sel
+1,,,,,7 indak
+,18 tom ter
+,,,2,,,9 lahkan
+7,1,,,,,,1 gil
+,,,,9,6,7,4 , saya
+,,,,3,8,3,2 an dari 
+,,,,2,13,2,3 il.
+4,2,,,,,3 jal
+,,,,2,9,1  memahami 
+7,2 banyak hal
+5,2,,1,,1,,2 ras
+6,4,,,,,,2 sekolah 
+4,6 ada banyak
+1,9 saya yakin 
+2,4 buah ap
+,,,,4,1,1  hari senin
+3,1,,,,,,5 mainkan
+,,,1,4,3,,1  is
+,,,,7,2,1  yang telah 
+17,,,,3,,3 lakukan.
+,,,3,3,2,,4 hu
+,,,,3,2,3,3  mengal
+,,,,,1,,5 atuh
+,3,,1 apa-apa
+,,,,1,,7  anggur
+,,,,3,,,7  hewan
+,,,,5,5,1  mengingat 
+,,,,,,1,9 eksi
+5,1,,1 tersenyum
+,,,,,,,10 istrik
+3,11 aku tak
+3,3 para pen
+6,1,,1 sehat
+7,2,,1 berapa
+7,,,,,,,1 200
+,,,,3,1,4,2  sesuai 
+7,,,2 potong 
+,,,,3,2,4  pal
+1,,,3,1,,4,1 dak
+3,3 membe
+,,,,5,4,1,1  bersalah
+,,,,,1,9,5  oktober.
+7,2,,2,,,,1 namamu
+2,6 badan
+1,,,1,4,,3 kam
+10,2 kita akan 
+9,1,,,,,2 matikan
+,,,,1,1,13  kamarnya.
+,,2,,2,2,1,1  memang
+,,,,4,3,1,2 , tapi
+2,,,,,,,5 antik.
+,,,,2,6,,10 an itu.
+,,,,1,1,4,1  di ruang
+9 pemain 
+,,,1,5,,,2 nggar
+,,,,3,7  ingin ber
+,,,1,4,2,3,3  tak 
+5,5,,1,,,2 tuan
+,,,,,4,3,7 ia adalah 
+4,10 dia orang
+,,,,,7 empa
+15,1 kulakukan
+,,,,3,,6  gara
+,,,,1,4,1,1  sebelah 
+,7 meskipun
+3,4 lebih baik
+4 nonton 
+,,,,3,4,1,1  membuatku 
+,,,3,,,7  pesta
+,,,,,,,3 engendara
+,,,6,4 rang 
+5,6,,3 saya pergi
+,,,,,7 ampir
+,,,10,2,,,1 puk
+2,12 kami telah
+3,3 sama sekali 
+10,6 anjing 
+8,,,1 lingk
+,,,7 mput
+5,,,,1 pikir dia 
+,,,1,6,3,3,1  ya
+,,,,4,4,4,2  mene
+5,5 akan ku
+,,,,9,3,3  berse
+,,,1,6,7,5,3 , aku 
+1,1,,5,,3,,4 uni
+9,,,,,1,,2 gel
+6,5 kata ini
+6,1 tidak boleh 
+,1,,3 hijau
+,,,,,,4,3 imb
+,1,,4,,,2 jen
+,,,,4,1,,4  nama 
+,,,6,1 mandang
+,,,,,,7,4 ium
+,,,,7,1,3,2  pakaian
+,,,,3,14,5,1  ku
+6,3,,1 babi
+,,,,1,1,1,7  20
+,,,,,3,4,7  air.
+,,,,4,1,1,1  setengah
+1,,,1,2,,,4 hil
+,,,2,2,4,4,1  d
+2,,,,1,,5 bilang 
+,,,,,12,,1 ungan
+2,,,1,4,,6 dal
+2,12 saya selalu
+,,,,1,,,13 eb
+2,2,,,,,4,2 sika
+9,2,,2,,,1 mulai 
+2,5,,1 geo
+,,,,,,12 ipu
+,1,,2,1,,2,4 ye
+,,,,,,,9 adi.
+2,3,,,,,2,1 kenda
+,,,3,4,7,2,2  cukup.
+,,,,4,2,3,4  yang baru
+7,3 keru
+,,,,1,7,2 ai 
+,,,2,1,,5,1  tempat
+,,2,,,6,3  kapan
+1,,,,1,,8 dung
+23,,,,,,,1 masalah.
+,,,,,,,5 adian 
+,,,,,,,7 erubah
+3,12 dia sangat 
+,,,5,,,,5 asia
+3,11 ayo 
+,,,4,8,2,2,1 ran.
+,14 jika kamu
+,,,1,4,4,4,1  yang men
+,,,,9,8,,1  mabuk
+,,,2,,,,14 main tenis.
+1,1,,,,3,3,1 ole
+2,2,,4,,,1,2 yah
+2,6,,1 ayo kita
+,,,7,1 ntra
+,,,,5,1,,1 s
+,,,5,1,3,7,6 a 
+,,,,4,4,1,4 utan
+3,4,,,1,1 bola
+3,1,,,,1,3 ajar
+,,,,,,15 derita
+,,,,9,1,1  benda
+,,,2,1,,6  restoran
+,,,,5,3,1  pemain 
+,,,,3,6  yakin 
+9 memotong 
+,,,,2,1,4  kamera
+,,11,,3,2,6,4  dia
+,,,,10,2,3  kepadaku.
+,,,,,,,6 buk s
+12,3 waktunya
+,,,,1,3,1  kau suka
+,,,,1,4,4,2  pa
+10,2 koran
+7,,,1,,1 zam
+,2 lumayan
+,,,,1,3,5  tempat yang
+,,,,2,1  setuju deng
+,,,8,,,4 dakan 
+,,,,,1,,7 embunuh
+,,,,4,2,,1  lupa 
+,,,,6,2,,2  mena
+6,,,,,,,2 13
+,,,,,,,6 eriksa
+5,3 wajah
+3,6 keju
+5,3,,2 taman
+,,,,3  menutup
+,,,,,1,,6 b
+,,,,,2,6,2  naik
+,,,2,4,4,5,2  amerika.
+,7 kamu mau 
+7,2,,,,,4 jalan yang 
+3,9 kami ingin
+7,1 sepat
+6,3,,1 kantor
+,,,,,2,,4 esti
+12,1 beli 
+2,,,,3,,,3 f
+,,,,8,3,1,4  belum 
+3,7,,1 kota itu
+,,,,2,,7 cy
+,,,,,,,3 oskop
+,,,,,1,,8 inggi
+6,4 data
+5 ingin pergi 
+,,,,2,1,3,4  di tokyo
+,,1,,5,,2,2  pergi 
+4,,,,,4,,2 p
+7,2 tempat p
+1,,,9 lasa
+,,,,,5 ang benar
+,14 tom pergi
+,,,,4,4  bayi
+,,,4,,,,5 pati
+9,,,1 tatoeba
+4,1,,,4 mor
+5,9 aku mencoba
+15 makan malam.
+,1,,2,,,6 ram
+7,1,,8,1 mus
+3,11 rumah ini
+,,,,,,,8 iapkan 
+5,,,,1 polit
+,,,,4,6,2,1 kanmu
+1,1,,1,,,1,4 ubah
+9,2,,1 dia akan 
+6,1,,,,,3 amp
+,,,,,4,2,3  ji
+,,,,,2,1,7 ses
+3,,,,,,6 perlu
+,,,,1,5,,4 ina.
+4,,,9 ribu 
+,,,,,,8 erus
+7,1,,1 bro
+,,,4 lajar bahasa
+,,,,3,1,6  ken
+,2,,5 santa
+17,1,,2,,,1 hal yang
+1,11 dia membeli
+,,,,2,3,2,1  paling
+,,,,3,7  berkata 
+,,,,,1,6,3 nya enak
+,,,,,,4 a-sia
+,,,4,1,1  luar.
+,,,,,1,5 erasi 
+,,,,,,1,10 og
+5,5 tata
+,,,,,,6 ertawa
+10 pernah makan
+,,,,5,2,1,1  bisa mem
+11,,,,,,2 mant
+1,7,,1,,,1,1 dan 
+,,,,,3,4,3  18
+1,1,,,,,5 perbaiki
+1,,,8 jala
+4,4 tanpa
+8,1,,2 jauh dari
+,,,,4,3,1  mendapat
+,,,,3,1,,1  menungg
+1,,,7 serb
+,,,,1,1,10  adalah hari
+,,,,4,4,,6 unan
+4,,,2,,1,,1 kaw
+2,,,1 esperant
+,7,,,,1,1 bagi 
+ bisa melakuk
+3,,,1,,,,5 bon
+,,,,,,,5 00
+,,,2 rbicara baha
+1,9 kami tidak 
+8,,,2,,,,2 cepat 
+,,,,5,1,1,1  waj
+,,,,3,1,4  fi
+,,,,,2,3  awal 
+,,,,5,2,3,5  di sekolah.
+,2,,1,,,,1 emang
+,,,,,6 osong
+,14 tom sangat
+,,,,5,4,1  sedang meng
+1,1,,7,,1 fu
+,,,,2,6  sapi
+1,,,,,,,6 lok
+,,,,,1,6 ebang
+,,,1,12,,4,4 l.
+1,,,7 gagal
+7 daya 
+,,,,6,3,1  tahu siapa
+,,,,1,1,7,1  kereta
+,,,,,,,7 enjelas
+2,7 aku tak 
+,,,,4,,,2 rga.
+,,,,8,2,2  yang sedang
+,,,,,,6,4 rek
+1,10 apa ada 
+,,,,,3,2,5 au 
+,,,,2,7 !" 
+5,5,,1 panggil 
+5 tahu mary
+,5 austr
+1,,,,,,1,7 eja
+,,,,1,6,4,9 ian
+,,,1,,,5  pema
+,,,,7,6,3,1  membaca.
+,,,,,,,5 emiki
+2,1 menemukan se
+,,,,5,8,3,9 i?
+,,,,,1,,8 anjang
+6,3 ruangan
+,15,,1 tom itu 
+,,,,3,2,1  pensi
+,,,3,,6,2 gali
+,,,8,,,,1 lera
+,,,,9,2,5  kami?
+3,1,,,1,2 peringat
+1,1,,2,,5,,1 res
+,,,,3,3,4,1  sampai ke
+,2,,3,1 suka
+,,,,1,7,7,1  pesawat.
+9,,,1,,,,1 sw
+,,,,3,2  mengenai
+10,1,,,,,1 kap
+12,2 hari 
+7,1,,1,,,2,1 sayang
+5 ia lakukan
+,7 seperti 
+,,,,,3,,8 angku
+,,,,6,3,,6  dolar.
+,,,,4,5,4,4 nya ter
+,,,,3,,6 dang 
+,,,,1,2,3,4  matahari
+,,,8,,2 mat 
+1,13 kami ber
+,,,,,5,4,6 am.
+,,,,3,6,3,7 kan aku
+6,1,,,,,,2 akan ada
+1,2,,5 hawa
+,1,,6 linc
+,,,,,7 ajar bahasa
+14,1 sedih.
+6,1,,2 rapi
+7,5 kamu makan
+27,,,2 cepat.
+4,6 dia sedang 
+,,,,2,6  bisa menga
+2,,,,,7 rans
+,,,,4,1,,3  pada hari 
+5,1,,1 pemain
+,,,,,7 unci
+,5 tom mungkin 
+,,,,13,1,,1  katakan.
+,,,,1,1,3,2  jan
+,,,1,6,,2,2  seperti 
+2,,,2,,1,4,4 et
+7,1,,2 sua
+6,2,,,,,1 jelaskan
+11,,,9 senang.
+5,3 rumah sakit
+,,,,3,2,1  ayahnya 
+,5,,,,,2 karena
+,,,,2,4,4,1  ketimbang
+,,,,5,6  berpu
+4,9 saya melihat
+,,,,2,2,4,1  di taman
+5,5 terus 
+7,2,,,,,,1 sta
+,4,,1,,,5 bra
+9,,,2,,,8 minum.
+11,1 bicara 
+,,,,3,,6 stik
+,,,,1,,1,3  mul
+5,,,1,6 hal 
+1,6 dia punya
+3,5,,4 harga 
+,8,,3 sami 
+3,,,,1,,,1 mohon
+2,,,,,,1,5 awan
+,,,,3,,4  pengg
+4,,,1 puluh
+,,,,7,6,1,2 , ada 
+,2,,1 perancis
+,,,,,,,2 enyelesai
+3,,,2,,,,3 kons
+,,,,,,,7 asil.
+,,,,2,1,,5 ensi
+5,,,,,2,1 imi
+,,,,16,,2,11 t.
+1,1,,2 rangk
+4,8 saya belum
+,,,,,4,,1  bua
+,,,,6,,1  harus ber
+2,4,,1 aku gak 
+,,,,1,2,4,1  pada bulan
+2,,,,,,,2 kencan
+,,,,,,,7 ukur
+12 kamu melihat
+ bisa memaham
+,,,,3,1,5,1  musik 
+,,1,,,1,5,1  salju
+,,,,4,2,4,1  pada tom
+11 tangga.
+1,2 terlalu bany
+,,,3,,3,,2 hen
+,10 tom harus
+2,1,,,,,1 empu
+,,,,2,2,6,2  sek
+,,,1,3,3,,1  berasal
+6,5 perse
+,,,1,,,,8 cor
+,,,,,3,2  kursi 
+5,,,2 ceri
+1,8 siapa yang 
+4,2,,1 tertawa
+9,2,,2,,,,1 lap
+1,,,3,,2,,1 gul
+6,1,,,1 temukan
+,,,,4,8,6,5  hidup.
+,12 tom meny
+,4,,1,,7 adam
+2,1 sebagai
+4,,,1,,,,12 3.
+1,4,,,,1,3 ikuti
+2,1,,3,,,4 buang
+10 menu
+,1,,10 liti
+,1,,1 port
+4,5 apa itu
+5,,,2 benda
+9 tidak datang
+,,,,6,5,5,1  terp
+1,8,,1 mari 
+,,,,2,2,3,7  itu meng
+,,,,1,3,3,3  di atas
+2,,,,1,,2,3 zi
+19,,,5 tahun.
+,,,,1,9,1,1  popul
+2,2 belajar ba
+,,,,6,2,2  sudah di
+,,,,1,,10,1  hal itu
+,,,1,3,2,3  halaman 
+2,6,,1 dengarkan 
+1,,,2,,,,5 pos
+,,,,4,14,,1 inya.
+,2,,1 membosankan
+,,,,3,1,4,1 kah tom
+,,,,3,4,2,1  mencintai 
+,,,2,2,,2  min
+,,,,,4,3 bandingkan 
+,,,,,4,4  kebakaran
+,,,,1,2,6  sepeda 
+5 akan tinggal
+,14 tom sangat 
+,11 aku hanya 
+,,,,3,4,,3  mera
+2,11 siapakah 
+,,,,,3,10,2  sesuatu?
+,,,,,,8,2  mobilnya
+5,,,3,,,2,1 dik
+,,,,7,2,1  padanya
+4,6 mereka pergi
+,,,,2,2,5  bukanlah
+,,,,6,1 tion
+,,11,,9,3,9  aku
+,,,,1,1,5,5  yang tidak
+7,2,,1 sapi
+,,,10 karang sudah
+,,,,3,2,1,1  di sebelah
+,,,,,,5 ngkat ke
+,,1,,2,1,2,4  3
+1,11 aku menulis 
+,,,,1,5,,1  jauh dari 
+1,8 jangan ber
+,,,1,3,5 lir
+,,,,5,1,2  tahu, 
+,,,,3,3,2,1  sur
+3,1,,,,,,3 pelu
+,,,1,,,5 depan
+,11 tom tahu 
+1,2,,,5,1 yu
+,,,,,,,6 nyol
+,,,,,,7 a katakan.
+2,1,,4 wang
+3,,,2,3,,3 sar
+,,,1,4,2,6  selalu 
+,,,,5,,2  mengambil
+,2,,1,2,,,1 alang
+9 teman se
+14,1 jelas.
+3,,,,,,,5 napa
+1,3,,1,1,,1 bir 
+3,2,,,,,4 sum
+,,,,2,9,1,2 an ke
+12,1,,,,,3 mengerti.
+,,,,,2,8 kan mobil
+,,,4,1,2,7  paris.
+,,1,,4,2,3  jawaban
+3,1,,,,,,4 akar
+,,,,,2,3,3  emas
+,,,,,5,,1 u beli
+,,,,2,5,1,4  dalam ke
+,,,,,1,,2 enerima 
+,,,,,,1,4  juta
+,,,,2,,3,1  koran
+,,,,3,,5 cy 
+,,,,,2,,2 ont
+,,,,5,9,2,2  tinggal.
+,,,,2,4  mun
+,,,,,,1,7 cera
+,,,,2,,4,2  intern
+,,,,2,2,6  itu me
+,,,,,,,5 udah.
+,,,2,1,5,3  sungai.
+,,,,3,2,4  telah me
+,,,,1,3,4,3 ilah 
+5,,,1,,,2,1 are
+1,,,8 olah
+,,,,,2,2,6 asinya
+1,3,,5 tugas 
+,,,,2,4,6  kepada saya
+6,3 bagiku
+,,,,6,,4  ibuku
+2,11 ambil 
+6 emo
+,,,1,4,2,1  menyu
+,1,,3,,1,3,2 af
+,,,,8,1,2  juga tidak
+12,,,,,,,2 api.
+14 dua.
+,,,,2,3,1,1  ingin me
+3,,,1,1,,1,1 vo
+2,1,,4,,3,1 kur
+,,,,1,,2  itu bu
+,,,1,3,,2,1  nama
+,,,2,,,,5 main dengan
+,,,6,1,1,5,1 lah dengan 
+,,,,2,8,2  asing.
+,7,,1 maafkan 
+,,,,6,3,4  denganku.
+,,,,1,,,9 end
+1,,,,,,,6 bum
+,,,1,14,,,1  inggris?
+,,,,2,1,5  kuda
+,,,,5,2,3,3 , tidak
+3,,,,,,,3 utang
+,,,,4,3,1,1  memberi 
+3,6 anda sudah
+,,,,,3,,4 eles
+6,2 perusahaan 
+,,,,,1  memak
+2,,,,,,4 terbit
+,,,,1,2,4,2 , dan 
+,,,,1,6,3  melihatmu
+,,,,,7 unjungi
+5,,,,1,,1 nyanyi
+,,,1,,2,3,4 a, 
+,,,1,1,3,2  dapat men
+8,6 orang itu
+,,,,4,1,,1  kotor
+2,1,,4 buang 
+,,,,2,4,7,1  lo
+,,,1,1,7,3,3 kan dengan 
+1,4 kamu harus m
+,,,,,7,,1 ulu
+1,12 saya men
+,11,,2 tom belum
+,,,,3,2,2,2 , semua
+5,2,,1,1,,1 din
+,,,,3,,,2  mengenda
+,,,,,,,5 enjual
+,,,,,,,6 enyak
+7,2 kita tidak 
+1,1,,,5,,1 stra
+2,4 profes
+6,,,,,,1 apo
+,,,,,,,11 eter
+1,4,,2,,3 eh
+,4 di bawah 
+9 kepada mary
+,,,,2,10,4,1 , kamu 
+,,,,1,2,1  di sebe
+,,,,6,2  berbeda
+2,3 lain 
+,15 saya sudah 
+,,,,,,,4 u keti
+,,,,10,2,2,7 sa.
+,,,,,7,,10 ur.
+,,,,,3 elakukan apa
+13,,,5,,,,1 kali.
+5 mengerjakan 
+7,1 dimakan
+6 nark
+,,,2,11,,,1 hkan
+7,3 ada sesuatu
+1,6 ini sangat 
+,,,,2,4,,4  dan ber
+,,,,2,,4,1  berju
+,,5,,5,2,5,1  aku 
+12 teli
+6,5 busnya
+,,,,1,3,4  harus me
+,,,,3,1,3,1  menggo
+6,2 kita bisa 
+6 selai
+4,3 kalau tom
+7,1 saw
+2,3 tombol 
+4,7,,1 saya juga
+,,,1,,2,3,12 er.
+1,4 tiongkok
+,,,,5,6  muda
+1,7 aku mulai 
+2,,,,,5,,3 aja.
+1,8 terkadang 
+,,1,1,3,2,,1  meskipun 
+,,,,2,3,2,4 , bukan
+,,,,2,1,2,4 nya sudah 
+,,,5,2 nahan 
+7,1 pesawat 
+,,,1,,6 oba
+,,,,,,,4 embuat
+3,,,1 peda
+,,,,1,1,1,4  delapan
+,10,,1 tom tinggal
+,,,,5,,4  telah ter
+,6,,,,4 inilah 
+,,,,,1,3,8 ar 
+11,1,,1 jas
+5,3,,1,,,1 sem
+,,,1,6,3,3,2  keluar.
+,,,2,1,4,1,8  sepuluh.
+,,,6 hingga 
+,,,,,,1,5 agam
+3,,,,,,7,3 up
+,,1,,4,2,3  kita akan
+7,1,,1 spe
+1,,,,,,,2 lewat 
+,,,,5,1,,2 uri
+,,,,5,1,,1  buku ini.
+3,5 dia orang 
+1,8 kakak 
+1,5 selain 
+,,,1,4,,2  di hari 
+1,,,,,,6 siny
+1,10 kami sedang
+6,5 anaknya
+,,,,10,4,3,1  sedikit.
+4,4 kata s
+,,,,,2,6  akhir pekan
+,,,,2,1,4  pacarku
+,,,,7,2,1 an orang
+,,,,1,7,3,2 , ia
+2,4 kami punya
+12,,,,3,1,1 pun.
+6,,,1,,,,2 belas 
+4,,,,,,,12 5.
+5,2,,,1 asa
+1,,,1,,,2,4 der
+3,,,,,2 geli
+,,,,1,2,1,4 ?" 
+,,,,2,3,4 lah se
+,,,,10  yang akan
+9 permainan
+,,,,1,4,2,1  berada di 
+3,11 aku ter
+,,,,3,,,6  pada hari
+3,4 kamp
+7,,,2 landa
+1,1,,3,,3,,2 lak
+,,,,3,2,1  harus men
+3,6 nama saya
+,,,,3,1,2,2  telah ber
+,,,,5 k-ba
+,,,,7,2,6,2 , aku akan
+,,,1,1,3,2,3  ini akan
+,,,,2,2,1,1  menyera
+8,,,,1 main 
+,,,,6,1  mencoba mem
+4,1 paling 
+,,,,5,,3  masalah 
+,,,,,1,6  kamus
+,,,,5,2,5,2  berk
+9 seorang pe
+2,2,,2,,,1 pel
+,6 tokyo
+,,,,5,,4,3  bert
+,,,,1,,5,3  muka
+6,,,4,,,,1 nilai 
+,,,,,2,3,2  dan tidak 
+9 akan terjadi
+,,,,7 i kesalahan
+1,,,,,,6,1 cip
+1,5 dulu
+,,,,14,,1,1  tidak tahu.
+,,,1,1,1,2,2  hotel
+,,,,2,4,1  komp
+3,3 nol
+,,,,6,,2  yang salah
+5,1,,,,,,4 dil
+6,,,,,8 bohong.
+1,5,,3 anda akan
+5,2 kamu punya
+,1,,,,,1,11 ata
+,,,,4 antum
+,,2,1,,,3,1  antar
+6,1 enggak 
+,9 untuk
+,,,,,,,7 ow
+,4,,2 tidur
+,1 punya 
+,,,,,4,6,1 nya mulai
+,6 yang mana
+20,,,,1 mau.
+,,,,5,6,2  bertemu 
+,,,,,2,5,2  akhir
+,,,,3,6,5,2 kannya
+,,,,2,4,1,3  mencoba 
+,,,,,,,7 antai
+,,,,4,1,,1  yakin
+2,2,,,,,1,2 ah!
+,3 bagai 
+4,5 kami pergi
+,,,,,4,1,4 am 
+,,,2,1,1,3,1  pulau
+,,,1,3,4,2  yang sudah 
+,,,1,,7 luk
+3,2 di sekolah 
+7 sama sekali.
+,,,,4,1,3  seja
+3,2,,,,1 perhatikan
+,3 yang harus k
+3,2,,,2 bila
+,,,,,3,5,1  wanita
+3,5,,,,,,2 itu ada
+,,,,4,,2  akan mem
+1,7,,2 bunga 
+2,2,,,,2 ambi
+,,,1,,,,5 timbang
+2,8 aku gak
+1,,,1,3,7,,2 lah, 
+2,,,5,,1,,1 lar
+,1,,7 atl
+7,2 ini sudah
+,,,1,1,3,3  meminum
+,,,,5,3,1,1  berj
+,,,,11,,1 ku bahwa 
+,,,,1,3,1,6  satu
+,,,,3,5,2  r
+10,,,,6 katakan.
+,,,,1,,,7 ingan
+,,,,,9 dir
+2,,,1,,,3,1 kara
+,,,,,3,,1  dapat memb
+,,,,,,,4 embayar
+,,,,5,2,,1  pikirkan
+,,,,2,1,3  tujuh 
+2,1,,,,,6 atas 
+,,,,7 ng sekali 
+2,3,,3 berli
+4,1,,,,,,2 tingk
+3,2,,1 cum
+,,,,4,2,,1  dapat ber
+4,1,,1,,,,1 kabu
+,,,,1,13,2  berubah.
+,1,,1,,,,5 yok
+,,,,1,2,3,4  su
+2,,,11 sat
+,,1,,5  kemba
+,,,3,8,,1 bu.
+,,,,3,,,5 iban
+,,,,2,,5,3  apapun
+,,,,,7  pernah ber
+12 warna 
+2,,,1,,,,7 pek
+,,,,5,1,1,2  tiga puluh 
+4,,,1,,4 ganti 
+,,,,,5 ama, 
+7,2 kamarmu
+5,1,,1 kec
+4,1 disebut 
+,,,,,,6 entu
+,,,,1,3,7,2 , tom
+1,7 kau harus 
+,,,,,6 asa jepang.
+,,,,6,5,3  ini!
+,,,,,1,,6 egang
+3,2 baca buku
+6,1 dem
+3,,,2,,,,2 pres
+,,,,6,6,,3 an yang 
+,,,,,,9 ng-
+,,,,4,,4,2  tom akan
+,,,,4,1,2,3  itu telah
+,,,,,5 ak ada yang
+3,,,4,1,2,,4 kas
+,,,,2,5,4,13 al.
+,,,1,5 langan 
+,,,,3,,5  perang
+1,2 bolehkah say
+,,,,3,,2,1  loh
+1,,,2,3,,,2 lut
+,,,,3,1,3,1  ke dokter
+,,,,1,,2,1  kau akan 
+,,,,,4  unt
+2,10,,,,,,1 aku sering
+,,,,5,3,1  selalu me
+,,,,,,,7 emari
+6,3 pera
+,,,,,6,2  perasaan
+3,5 mau pergi 
+,,,,7,,,1 ng sekali
+,,,,,,,5 bek
+6 dengan cepat
+1,11,,1 aku sangat 
+,,,1,5,1,1,3  e
+,,,,1,2,,5  dingin
+,2,,1,,2,2 ah, 
+,,,1,,9,2 san.
+,,,,6,,,2  sudah meng
+,,,,1,3,1,4  di ka
+,,,,4,1,1,1  demi 
+,,,,1,,2,3  maka
+,,,,3,6,6  pintu.
+,,,,,7,1,5 isi
+1,1,,1,,,3,2 ros
+,,,,7,1,,1 an baik.
+,,,,,,,3 emerl
+,,,,,8  cocok
+,,,,,,6,2 kap 
+,,,,,,3 penjara
+,,,,3,1,7  mary untuk
+1,1,,7 tahun 
+,,,,,,6 antikan
+,,,,12,5,1 , dia 
+,,,,3,4,3 lah ke
+1,,,,,,,2 w
+,,,1,1,,1  anggota 
+,8 mereka men
+,,,,2,1,3  pasi
+,,,,,3,,4 an tangan
+,,5,,,3,4,2  kamu 
+1,3,,1 aya
+,,,,4,3  seca
+,12 dia seorang 
+5 berarti
+,,,,,,,5 ada tahun 19
+3,2 bahasa turk
+,,,,1,1,1,6 at di
+3 informa
+,,,,4 ntah
+,,,,,1,,1 enyelamat
+,,,,5,1,1  mulai ber
+1,5 bahkan
+,,,,3,1,3,2  sulit
+1,7 ketika aku 
+,,,,,1,9,1  sepeda
+,,,,3,7,1,2 an pada 
+1,8 aku sedang 
+4,,,,,,,1 semakin
+5,1 beda
+4,3 menarik
+6,4 peman
+,,,,,,7 sitif
+2,3,,1 siapa yang m
+7 padaku 
+4,,,4,,,,1 dos
+7,,,,,,,6 empat.
+,,1,1,,2,4,1  sepatu
+3,8 saya masih
+,8,,1 aku bukan
+11,1 jalan 
+4 str
+1,6 berapa kali
+,,,1,1,6,1,6 in 
+1,,,10 pot
+1,4,,1 meny
+3,1,,2 enggak
+,,,,,1,,3 ampai
+1,,,2,,4 az
+,,1,,1,2,2,6  pa
+,2,,,,2,3,2 ot
+2,,,1 mangg
+,,,1,2,,5  amerika 
+2,4 ayo kita 
+,,,2,,3,3,1  hotel.
+,,,,,,4  putr
+,,,,,,,7 ambut 
+4,3 tunjukkan 
+,,,1,5,3,5,1  i
+1,,,,3,1,2 sun
+,6,,1 tom menga
+,,,,1,2,4  sej
+,,,,3,4,3  tidak lagi
+,,,,,7,,7 eng.
+,,,,2,3,4,1  cuaca
+,,,,6,2,2  ping
+,,,,7,,6,1  yang ku
+,9 tom sedang 
+3,1,,,3 pai 
+,,,,,,3,2 i eropa
+4,,,2,,,1 naiki
+6,1 pernah ke 
+4,3 itu akan 
+,,,,4,3,1  menghe
+,,1,,2,1,3,2  semen
+3,,,,,,,1 bunyi
+2 tidak akan m
+3,7 di dalam 
+1,14 dia ter
+5,,,,2,,1,1 pir
+,,,,,,2,1  tiong
+,8 maaf 
+,,,,4,1,1  harus meng
+,,,,4,5,,1  ju
+2,5 selama
+3,,,,1,,4 cu
+,,,,5,,1  tidak terb
+,,1,,5,3  kalau kamu
+,,,1,3,,3 mu sendiri
+,,,,1,3,5,1  dalam se
+,,,,1,1,1,3  tahun lalu
+12 ingat 
+2,8 kami me
+,8 tom bukan
+3,1 dia pasti 
+,,,,3,2,7  susu.
+3,,,3 berka
+4,3 kertas
+5,6 dia melihat
+,,,,6 rita
+,,,,1,,5,1  perusahaan
+,,1,,4,1  pinjam
+,,,,,,,5 amping
+4,3 dilarang
+,,,,2 hasa jepang
+,,,,2,1,3  di tempat 
+5,4 sisa
+2,,,1 ngerti
+,,,,3,,2  kencan
+,,,,5  akan menel
+,,,,,,,4 enjela
+5,4 orang-orang 
+,,,,,3,2,1  hadiah
+4,3 menga
+1,,,2,1,1,3,3 a, 
+,,,2,3,2,5  jepang?
+,,,1,6,,,1 bot
+,1,,2 malaysia
+7,,,,,,,1 sama dengan 
+1,4,,1,,,,1 senin
+8 gitu
+,,,,4,4,2  pergi?
+,,1,,9,2  benci 
+,,,,9,,3,1  menga
+,,,2,,1  bandar
+,,,,,3,3  situasi
+,,,,3,5,2,2  dekat
+,,,1,2,,2  awal.
+,,,,2,2,4  menuju 
+,6 berbicara
+1,1 stroberi
+,,,,5,4,3  denganku
+,,,,,,,7 egan
+,,,1,4,1,2  memb
+,,,,,4,5,1 , atau
+,,,,3,1,4,1  diri
+5,2,,,,,1 kebi
+,,,1,,1,2,4  sana?
+,,,5,15,2,4 si.
+1,1,,3,,,,1 hingga
+7 keluar dari 
+,,,,,4,,5 anji
+,,,,,1,5,4 a adalah 
+,,,,1,1,1  seekor
+4,4 semuanya 
+4,2,,,,,,1 upa
+,,,,,2,,4 r
+5,,,,,,2 tele
+,,,1,4,2  kekurangan 
+,,,,,1,1  seorang pem
+3,4 kami sedang 
+,,,,,,,3 emberitahu
+,,,,3,1,1,3 nya ada di 
+,,,,1,,6  belakang 
+4,5 semalam
+,,,,4,2  menci
+,,,,,,,2 ahu d
+3,,,,,,,3 ranc
+,10 saya membeli
+,,,,1,3,2,5 kan p
+,,1,,2,5  enak
+,,,,,3,2  kri
+10,1 bahasa yang
+,,,,4,2,1 lah pada
+1,,,,1,1,,5 ib
+,,,,,3,2,1  gaga
+,6 apa tom 
+3,1,,,,2 bakar 
+2,3,,,,1 hubungi 
+,,,,,,,6 impan 
+1,,,2,1,,1,3 lis
+6,,,,,,,1 bent
+,,,3,,,,2 aja
+1,,,,,1,2,7 o, 
+,10 hanya
+1,4 jack
+,,,,,,,5 elindung
+7,,,,1,,2 dirinya.
+4,,,,3 mili
+1 meluk
+,,,,1,9  bisa ku
+,,,,6,5,5,2  membantu.
+3,1,,2,,,1 tro
+,,,,5,2,1,1  bakal 
+,,,3 nggot
+,,,6,4 ntah.
+3,,,1,,2,,3 inter
+5 rubah
+3,2 menjela
+,,,,,,,3 ebabkan 
+,,,,,3,1,4 ual
+,4,,1 indonesia 
+4,2 natal
+,,,,1,2,2,1  gra
+,,,,,3 utih.
+,,,,2,5,,1  berja
+9,,,1 hal itu.
+,,1,,1,,4,2  gula
+,,,2,,,,2 imbang
+2,,,1,,,3 luar
+1,7 kepada
+,,,,,7,3 adakan 
+,,,,1,1  pangg
+,,,,1,1,4,2  w
+1,,,,,,,6 akti
+,,,1,9,,1,1  prancis?
+5,5 anak-anak 
+,,,,,,,7 rge
+,,,4,1 ncing
+,,,,7,,,1  dulunya 
+,,,,,,2,6  utama 
+,7 jim 
+,,,,2,,,4 eno
+1,6 dari
+,,,,2,3,2,1  terus ber
+,,,,3 ntuk.
+,,,,1,4,1,2  waktu 
+,,,,2,1,,2 atan 
+7 fil
+,,,,3,2,4  ta
+4,2,,,2,,1 sif
+,,,,4,13,4,3  berbicara.
+,,,,,,2,3 ola.
+3,,,,,1,,3 of
+8,4 ada yang
+,,,,2,2,3,2  karena ke
+,2,,1 eropa
+,,1,,1,4  ia 
+,,,,2,,1  poli
+,,,,,2,,4 ecah
+1,,,1,1,2,,1 bah
+,,,3,,,,4 ong.
+,,,,4  cara meng
+,,1,1,3,1,5,2  sa
+2,,,1,,,,2 henti
+,,,,3,3,,2 ret
+,1,,,1,1,3 sing
+,,,,5,,3  bertem
+,5,,1 apa saja 
+3,1 menari
+5,2 payung
+,,,,,,2,4  ulang 
+,,,9,1,,,1 dit
+,,,,2,2,1  dirimu
+3,,,,,,4 sukai
+3,4,,,1 semen
+,,,,,,2,5  na
+,,,,2,,4 cing
+5 niat 
+,2,,,,,,8 ingatkan
+,,,,3,1,6,1  salju.
+,,,,,2,,3 eraja
+8 alasan 
+,,,1,1,1,5,3  ini ber
+,,1,,2,2,,2  anjing
+4,1,,1 bangk
+,,,,,,,4 lindung
+6,,,,1 salah dengan
+1,2,,,1,,,2 ulat
+,,,,1,5,1,6  itu dengan 
+7,2 masakan
+,1 mirip
+,,,,9,,1 lah yang 
+,,,,3,1,2,1  ini adalah
+2,5 inilah
+,,,,5,1,2,3 , ter
+,,,,6,,,3 ari.
+3,4,,1 mem
+8,1 istrinya
+,,,1,,,4 etn
+,,,,,,,6 ayakan
+,,,,4,3,1,1  to
+,,,,2,1,1,4  diam
+3,1,,1,,,,3 5 
+,,,,1,5,3,1  dengan ber
+,,2,,,3,,2  lu
+,,,,2,2,2  menje
+,5 terlalu 
+2,2,,1 masih
+,,,,6,1,3,4 r.
+2,10 aku bekerja
+,,,1,5,2,1,1  yang meng
+,,,,4,,2,2  untuk pergi
+,1,,2 new 
+,,,,1,3,6,1  f
+,,,,,1,1  informasi
+1,2,,1,2 saki
+,,,1,,,2,6 tus
+3,1,,,,,5,1 tari
+,,,,4,2,1,2  pada p
+,,,,,1,4,1 kan sebuah 
+5 hampir tidak
+1,9,,1 saya sangat
+4 dengan orang
+,,,,4,1,1,1  menel
+,9 tolong per
+,,,,6,4,2 tor.
+,,,1,3,7,2,5 an!
+,,,,6 yung
+4,2,,7 milik 
+5,3 lebih dari 
+1,18 aku di
+1,5,,5 anda tidak
+,,,8,1,,,4 sa-
+,,,,10,1  sedang di
+1,,,,2,,1,1 om
+3,2,,,,,,2 sala
+,,,4,1,,3 alis
+,,,,,,6,1 nya adalah
+,,,,,,,5 embeli
+,,,,,,,5 erbelanja
+2,4 setiap hari
+,,,,3,,3,1  barang 
+,,,,,,9  kulkas
+,,,,6,5  dimakan
+,,,,3,,,1  duduk 
+,,,,1,1,7,5  anda.
+,3 ke arah
+1,,,3,7,1,,1 san
+4,,,1,,,1 mewa
+,,,,4,2  bisa tidur 
+3,3 daerah 
+,,,,,,,4 uh 
+,,,,,,,4 eberang
+,1,,,,,,6 menda
+,,,,1,,2,9  orang.
+,,,,,,,3 apan t
+,,,,1,2,4  buku
+5,3,,1 surat 
+1,,,,,,6 nad
+,,,,4,3  padam
+9,,,,,6,,5 ini.
+,,,,1,2,4,1 nya bagus
+,,,,2,1,4  mengge
+,,,,2,1  mengalami
+1,3,,,,,4 tasnya
+,,,,5,4,1  mengenal 
+,,,,,2,,2 enuh
+,,,1,1,2,,4  sebaik
+,,,1,,,,5 baha
+6,,,,,,,2 jatuh dari
+,,,,,1,4  gedung
+6,1,,,,,,1 masuk 
+,,,,1,,1,3 nya terlalu 
+6,,,2 berapa?
+,3,,4 was
+,,,,4,2  perlu men
+,,,,1,5,,1  seorang p
+,,,1,2,2,2  yang mem
+,,,,1,5,1,3  meman
+1,1,,,,,1 tangk
+,,,,4,1  lakukan di 
+,1,,,3,,1,2 nah
+2,4 kamu bisa me
+,,,,,,3 emuan
+2,11 hari ini aku
+3,8 dia mencoba
+,,,,1,,,6 ry
+,,,,2,,1,3 nia.
+,,,,3,1,,1  ingin tahu
+3,5 para p
+7,2,,1 jalanan
+,,,,3,3,1,1  di s
+,,,,5,1  alergi 
+,,,,3,2,,3  itu bukan 
+,,,,2,3,,5 i mereka
+5,4 mana yang
+5,,,,,,,1 mik
+5,1,,1,,1,,1 ia ber
+,1 tengk
+,,,1,3,1,,1 i! 
+4,6 dia sudah 
+,,,,1,,4  pendapat
+12 malam.
+,,,,1,6 tor 
+,,,,2,4,1,1  itu mem
+,,,,6,2  ingin aku 
+2,,,,,1 purna
+,,,,2,1,4,2  jika kamu
+5,,,4 hari 
+2,2,,1,,,,1 akar 
+,1,,7,1 sep
+2,1,,1,,1 ag
+,11 aku me
+1,5 saat ini 
+1,10 dia bekerja
+,,,4,,3 luk 
+8,1 film 
+,,,,1,1,3,4  ta
+,,,,,6,1  terjadi di 
+,,,,,,,3 emahan
+,,,,2,2,2  bulan 
+,,,,3,4  membaca k
+,,,,4,2,3  hal
+,,,,3,2,1  makan apa
+,,,,3,1,2 kan apa yang
+,,,,4,3,2,1  belajar di
+,,,,2,,5  yang indah
+3 macet
+,,,,3,3,4  lain?
+,,,,3,,2,1  berakhir
+4,,,,,,2 pula
+,,,,5,,2  kesempatan
+6,2 sebuah ke
+4,,,4,,1 tanya 
+5,3 kita makan
+,8 tom merasa
+,,,2,7 sar.
+,,,,1,,5,1  tr
+1,2,,2 kaca
+,,,,,,,2 aca buku ini
+,,,2,,1,1,8 a-
+3,1 samudra
+2,,,2,,1,,1 tawa
+3,,,,4 jut
+,,,,,,4,1  tenis
+9,1 delapan 
+13,,,,,,,3 sepeda.
+,,,1,1,4,3,2 a?
+5 enggan
+1,9,,1 dia lebih 
+,,,,1,3  mencoba men
+,,,,7,,1  membiarkan 
+3,3,,1 jelas 
+,,,,,4,1,1  tiga.
+,4,,,,2 asta
+1,,,1,,1,1,4 uran
+1,,,,,,1,6 tal
+,,,,5,,3,1  pernah
+,,,,3,,3,2  itu men
+2,1,,,,1,,1 ener
+4,,,,3 jur
+,,,,2,1,4,2  yang se
+,,,,6,1  membeli se
+12,1 minta 
+4,7 saya meng
+,,,,1,,3  samp
+,,,,,,6 angani
+1,6 kami mem
+6,,,,,,,11 2.
+,,,,,6,1  memerlukan
+,,,,,4,1,3 ut 
+,,,,4,,,4  juta 
+,,,,1,2,5,3 kan pada 
+,,,,1,1,1,4  memat
+,,,,,,3,3  oleh 
+,,,,3,2,2,3  dan me
+,,4,,2,1,4,1  apakah 
+,,,,1,4,3  mela
+,,,5 waj
+2,4 nyalakan 
+,,,,2,6,7,1  dulu.
+7,,,,,,,3 uang untuk
+1 akan melakuk
+,,,,,,,6 angla
+4,,,3 renang
+,8,,1 ziri 
+,,,7 njat
+,,,,3,1,3  terka
+4 di antara
+,4 esperanto
+9,,,,5 siswa.
+6,2 peny
+17,,,5 hari.
+,4 bahasa apa
+,,,,,1,,3 hindar
+,,,,,2,3  maj
+,,,,,3 en in
+,,,,1,8,2,3 an dengan
+,,,,,,,5 icar
+,,,,3 rtinya 
+,2,,1 di kota 
+,,,,5,2,5,1 , jangan 
+,,,,2,3,,2 i per
+8,,,3,1,,,1 lima.
+,,,,,8 alkan
+4,2 ia tidak
+,,,,1,4,1,2 an dari 
+,,,,3 mpur
+,6,,1 dia selalu 
+,6 saat ini
+,,,,3,1  ingin men
+5 akan pernah 
+,,,,4,1,2  kepadamu
+,,,,,3,,1 elang
+,,,1,,1,,2 emin
+4,1 nomor
+,,,1,3,4,7,1  itu!
+5,,,,,1,,6 ini?
+,,1,,2,1,2  meskipun
+,,,,,,1,4 ahmu
+,,,,,,,3 a selesai
+,,1,,,2,2  data
+,,,,,6,,2  ribu 
+,,1,,3,,2  sat
+,,,,,4,,3 an s
+3,,,2,,,1 lun
+7,4 bukunya
+,,,,,1,4 paham
+,,,,1,1,,1  semb
+7 seb
+1,1,,,,1,4,1 ste
+,,,,6,2,2,1 kanku.
+,,,,,,8 ceritakan 
+,,,,3,2,5,2 nya dan
+,,,,4,1,3  ayah
+,,,,1,5,,7 an adalah 
+,,8,2  
+,,,1,,1,2,2 rik
+1,,,4,1,,2 tuju
+,,,,6 sa prancis?
+,,,,4,2,7,1  bulan.
+5 dalam l
+,,,,2,7,4 -ke
+,,,,,,6,2 takan.
+,,,1,3,1 kat 
+3,,,,,,,3 oleh 
+4 di mal
+,,,,1,1,4,1  yang kau 
+,,,,,,2,4  201
+,,,2,3,1  ag
+,,,2,,,,3 bangan 
+8,7 apa yang dia
+,,,,1,4,3 ku masih
+,,,,1,1,1,8 ian.
+5,2,,2,,,1 sini
+4,1,,1 radio
+4,2 sebenarnya 
+,,,,,5 iasan
+3,3 nanti 
+,14 sudahkah 
+5,,,1 tuli
+,,3,,1,,4  saya akan
+,,,,3,4,6 kan saya
+2,,,,1,,,3 jual
+,,,,,1,5,1  yang lalu
+,,,,3,4,1,4 kan untuk
+ elakukan itu
+,,,,,1,4 i tangga
+,,,,4,2,3,1  itu se
+ telah melaku
+,,,,2,,1,1  nega
+2,,,,3,4,1,3 kan!
+,,,,4,1,,1  tidak me
+3,3,,1,,4 ini, 
+1,,,,,1,4 atas
+,6 tetapi
+5,2 ini meng
+,,,,1,4,3,4 e 
+,,,,2,,4,2  bahwa dia 
+1,8 aku makan 
+,,,,,,,2 erawat 
+2,,,,,,3 terima
+,3,,,,,3 hati
+,2,,3,1,,2 jan
+,,2,,3,1  kamu akan
+5,3 keluarga 
+,,,1,1,,2  tuka
+,,,,,3,,5 alkan 
+,,,,2,1  mencuri
+,,,,5,,,1 cuk
+,,,,,3,2  peny
+,,,,1,1,2,1  apapun yang
+,,,,2,2,,1  inf
+,,,1,,,,8 angko
+,,,6,5,,,4 k 
+1,,,1,,2 empe
+7,1,,,,,,2 uangnya
+,,1,,,2,5,2  ti
+,,,2,4,5,,10 in.
+,,,,3,1,,1 hur
+,,,,2,,,3 at daripada 
+,,,,1,2,1  nyam
+3,,,,1 pikir kamu 
+,,,,,,,6 a prancis.
+3,2,,2 leh
+3,2,,,,,1 pola
+,,,2,7,6,6,11 ".
+3,3 asal 
+4,,,,,,,4 lambat 
+,,,,,,,3 000
+2,,,,,2 bahaya
+1,,,3 dali
+,,,1,3,3,3,5 ta.
+1,4,,,,1,,1 antar
+,,,,,,3 a pun yang 
+,,,,,1,3,1  waktunya
+1,,,4 teriak
+,8 ini tidak 
+4,4,,1 karena aku
+,,,9 lintas.
+,,,,2,2,,2  nasi
+2 tidak ingin 
+,,,,3,,4,2  saya di
+3,9 sekarang aku
+,2,,,,,1,1 sebelah
+2,,,2,,,,2 red
+,,,1,4,,1  perancis
+,,,,,,,3 engant
+,,,,2,,,1 mpet
+1,6 aku yakin
+5,1,,1,,,,2 pr
+2,,,,1,,4,1 lip
+,,,1,1,1,3,1  bi
+3,2,,,,,1 maafkan
+,,,,3,1,1  mengec
+,,,,3,1  masih muda
+5,,,,,2,2,1 aman.
+4,4 dia tahu 
+,,,,1,,2  mamp
+3,6 ini yang
+,,,,,,,5 est
+,,,,,,,2 engeluar
+,,,,3,3,2 an dalam
+,,,,3,2  sama dengan
+3,,,2,1 raga
+1,4,,1 tapi
+,1,,1,,1,,3 iv
+1,,,,,,1 bandingkan
+,,,,,,5 a lakukan.
+,,,,,2,,4 i jalan
+,,,,3,3,3,2  itu ter
+4,,,,2,2 pun yang
+3,,,1 lanca
+2,3,,,,,,2 gin
+2,4,,,,,1 pasi
+3,1,,2 layan
+3,2,,1,,,,1 ac
+2,3,,,,,,2 baru 
+1,2,,,,,3 tinggalkan
+,,,,5,6,2 an yang
+1,,,1,,,2 larang
+,,,,,1,,2 atakan bahwa
+,,,1,2,5,6,2 ter.
+,,,,,3,,1 olong
+,,,,,3,1,1  musim
+1,,,,,,2,2 trik
+,,,1,4,,1 nda.
+2,,,,,,3 akal.
+,,,,6,5,6,2  menunggu.
+1,10 aku bertemu
+,,,,3,2  berusaha me
+,,,,,,4,1 mbol
+1,,,,,2,1,1 bakar
+5 ada waktu
+,,,,3 at seperti 
+5,1 kamu benar
+,,,,3,3,6 kan itu
+,,,,,3,,2 iburan
+,,,,,1,1  kehabisan
+,,,,,,1,5 ler
+,,,,,4 ocok
+,,,1,,1,2,1  bahwa 
+3,4 ada satu 
+,,,,,,,4 engang
+1,6 tadi
+,,,1,,2,7,2 land
+,,,,6,,2  berangkat
+,,,,4,,1  leb
+,,,,1,4  tangga
+4 jarang 
+,,,,1,2,,3  dari in
+,,,,,3 asa prancis
+4,1,,,,,1,4 ima
+,,,,,2,4,1 kan masalah
+,,,,10 ak dengan 
+1,6 itu sangat
+2,,,4,1,,,1 kai
+,,,,1,2,7,1 nya se
+,,,,,1,5,2  ja
+,,,,1,,,3 asi k
+,5 itu terjadi
+,,,3,,,1,1 av
+,1,,1 siapa ka
+,,,,1,,2  ketinggalan
+,,,,,2,2,2  untuk mengu
+,,,,7,,,1  memang 
+,1,,3 lamba
+,,,,1,2,5  ma
+,,,,6,8,1,1  meninggal.
+,,,,4,1,,1  lepas 
+,4,,1 tuhan 
+5 kamu memberi
+4,,,1,1,,,1 tes 
+1,2,,2 pantai
+,,,,,4,,2 rip
+3,4 saya harus 
+,,,1,2,,2,1  milik 
+,,,,,4,5,1  lain 
+,,,2,2,3,1,1  b
+,,,,4,2,3,3  yang saya 
+,,,,,,,4 ombo
+2 pernah m
+,,,,2,1,4 kan anda
+4,,,2,,,1,1 pindah 
+4 belajar b
+,,1,,,2,1,1  orang-orang
+,4,,,,,,1 amer
+3,8 dia pasti
+,,,,,,,3 ubungan
+,,,,2,1,2  lema
+,,,3 mberitahuku 
+,,,2,2 nyu
+,,,,1,3,4,2 kan saya 
+1,2,,,,2,,1 rod
+,,,,2,,4 badi
+,,,,1,,1  menghubung
+,,,,1,4,,1 uknya
+2,3,,,1 bantu 
+,,,,1,2,2,1  as
+3,,,2,,,3,1 stan
+,,,1,,,5  ini akan 
+,,,,2,,,6 kan per
+,,,,,1,4  senin
+,,,,,1,,5 uki
+,,,,,5 aya akan 
+,,,,,6 an masalah
+5,,,,,1 akan kamu 
+,,,,,9 emar
+,,,,3 sa perancis
+1,,,2,,,,2 19
+5,,,,,,,2 lab
+5,,,2 renang.
+,,1,1,1,2  pelayan
+1,6 ia meng
+,,,,5,2  berenang 
+,,,8,,1 asia.
+4 dua orang 
+1,7 kami meng
+,,,,1,4,2  menak
+,,,2,1 merah
+2,1,,1,,,1 letakkan 
+2,1,,2 ngomong
+,,,,2,5,1,1  de
+,,,,,,3  cuaca 
+,,,,,2,1  tahu siapa 
+1,,,,,,3 luar 
+,,,,,1,3  gitar
+,,,,,4,,1  video
+,,,,,,,3 ement
+,,,,,,,9 anjang.
+,,,,3,1,1,2 , maka
+,2 apa yang sed
+,,,,,5  mau men
+,2 prancis
+,,,,1,,4,2  siswa
+,3 tom memberi
+,,,,2,2  tidak mem
+6,6,,1 kuku
+,,,2 ri tahu tom
+3,1 bebe
+,2,,,,,,1 cuma 
+,,,,,,,4 ebut 
+1,,,,,,,2 0 d
+,,,,,4 erius
+,6 di jepang
+,,,,1,4,2,7 an di
+,,,1,4,,,1  jo
+,,,,,,,6 a hidup
+,10 tom telah
+3,3 aku masih 
+,,,,,2,1,1  sara
+,1,,1,,,1,1 awak
+,,,,,1,,4 ata-
+,,,,3,1,1,1  na
+,,,,,,,5 lom
+6 ia katakan
+,,,,,1,2  pensil
+,6,,1 tom suka 
+,,,,1,3,2 , aku akan 
+3,2 biaya
+,,,,,,,9  jam
+,,,,,,,4 ang lain
+,,,2,3,1,3,2 m 
+,,,,,,2,3 i
+,1 makan i
+,,,,,1,1,1  denga
+,,,,1,3,2,1  daripada 
+2,2 pada hari 
+3,,,1,,,,2 les
+5 fik
+,,,,3,2  beberapa
+,,,,2,4,4  buruk.
+,,,,5  ibu kota
+,,,,2,1,1  tiba di 
+,3,,3 adalah 
+,,,,4,2  masuk ke 
+1,1 aku pikir
+9 lambat.
+,,,3,3,,1 tat
+,1,,1,,4 eti
+,,,1,1,1,2  di da
+,,,,,4 pulan
+,,,,,1,3,1 i do
+1,,,,,3,1,1 ece
+,,4,,1,,,1  namun
+,,,5,,,,1 kas 
+1,,,4 manapun 
+3,2 setiap hari 
+,2,,1,,,,2 wo
+,,,,,,1,4 garia
+5,,,,,1,,3 ile
+3,,,,1 pikir aku 
+,,,,,,5  kam
+,,,,4,,2 had
+,,,,1,1,,4 ar ke
+,,,,3,3,2,2  yang dia 
+,5 aku m
+,,,,2,2,2  berisi
+6,1 makanan yang
+8 anak yang 
+,,,,1,3,3  berda
+,,,1,5,6,1,3 ! 
+,,,,7,1,2  gila
+,,,,4,2,,1  adalah c
+,,,,4,3,1,1  apa.
+1,,,6 kas.
+ kemudian
+,,,,2,1  pernah memb
+5,,,,,,1 dapatkan
+,,,,1,3,,2  4
+,,,,1,,6  apa
+,,,,,4,4  di per
+,,,,1,3,2,1  di jepang
+,,,,,3,3,1 kan uang
+,,,1,2,1,1  istri
+,,,,2,4,2  berd
+,,,,,,1,4 engan 
+8,,,5 bulan.
+3 menyebabkan 
+2,5 saya tahu 
+,,,,4,,,2  kelas 
+4 uang t
+2,3 sebelumnya
+2,,,5,,1 sim
+,,,1,5,4,,3 ku di
+,,,,,1,6,1 aga
+,,,,1,4  seki
+,,,,,1,3 epal
+,,,,4,,2  suka me
+7,1 salah 
+,,,,,3 an mend
+,1,,,,,,9 andi
+,,,,1,1,1,3  fi
+6,,,,,,4 tutup.
+1,2 kemungkinan
+1,8 kucing 
+,,,,,3,,2  menyak
+,,,,,6  bisa tidur
+2,3 ia m
+7,1 tali
+6 sini?
+,,,,3,2,1  dua orang
+,,,,,2,3,2  o
+2,5,,1 tempat 
+6,1 kamu ingin
+,,,1,,1,7  sana
+,,,,,,8 jak 
+,,,,4 buh.
+,,,,,1,2,2  mili
+,,,,,,,7 idik
+,,,,,1,2,1  akan mema
+4 vol
+,4 sudah berapa
+3,,,,,,,4 vis
+,1,,2,,,,1 nut
+5,1,,,,,3 tulis 
+4,5 minuman
+,2 amerika
+7,,,1 hewan 
+,,,,,1  akan menem
+,,,1,1,,2,1  lok
+2,,,,,,,1 capai
+,,,,4,,2,5 ukan
+,,,,5,3 sikan 
+1,7 saya sangat 
+,,,,2,5,2,3  dis
+1,6 saya m
+,,,,1,2,1,1  pil
+,,,,2,1  suka makan
+3,1,,1 band
+,,,,1,,6  mary tidak
+2,3 ia memb
+1 telah meni
+,,,,2,4,,2  memiliki ke
+,,,,4,2,1,1  makan di
+1,4 di antara 
+,,,,4,,4,2  semakin
+7,,,3,,,,1 mata.
+,,,,1,2,3,1  3 
+6 usah 
+,,,,1,1,4  bagian 
+,,,,,,,3 oso
+,,,,3,1 an j
+,,,,3,,,1 kan kepada 
+ ekerjaan itu
+1,1 merupakan
+,,1,,2,1,,1  berikan
+,,,,4,,,1 run
+,,,,,4 erapi
+,,,,2,2,,3  berwarna 
+,,,,1,2,2,1  mudah 
+,,,,,3,3  topi
+5,1,,1 bulan 
+,,,4 ndingan
+,,,6,,,2 nang
+7,2 int
+,,,,1,1,2 ucapkan
+1 yang sebenar
+4,1 impi
+,,,3,,,,2 lang
+,,,,,,,1  payu
+,,,,6,,2,1 sik.
+2,,,,,,,2 tidur di 
+1,,,3 terlambat
+3,1,,,,,,1 ia akan
+,,,,1,2,,1  datang kem
+1,1 bahasa jerm
+,,,,3,1,2  anaknya
+,,,,2,1,2  bot
+6,1 bola 
+,5 tanpa 
+,,,,,1,7,2  meja
+,1,,,,,,3 omb
+,,,,,,3,1 a bulan
+,,,,2,2,3 nya pada
+,,,,4,,1,1  berbi
+,,,,,,,9 uh
+,,,,,,1  piano
+2,4 jangan lupa 
+,,,,,2,1,4 las
+,,,,3,1,1  kemana
+,,,,,,,3 engucap
+3,1 mengapa
+,,,,1,1,10  tv.
+,1,,3,1,1,1,2 ai
+1,1,,3,,,,1 lain
+4,1 sempat
+5 perca
+,,,1,,,,1 ngan.
+,,,4,,2 gad
+,5 kami m
+1,6 harusnya 
+,7,,1 tom membeli
+,,,,,,,1 iki
+3,,,,,,3 bicarakan
+,,,,,,4 tara 
+,,,,10 likan 
+2,,,,,,,5 pikirkan
+,,,3,,1 ogra
+,,,,,5 eri.
+1,,,,3,2 tur 
+,,,,6  gak 
+4,3 kalian ber
+,,,,2,1,2,1  lebih ber
+,,,,,,5 tahu saya
+7 banyak ke
+,,,,,2,,4 ulang 
+,,,,7,,1,5 !"
+,,,,,1,1  terjemah
+,,,1,,2  dua puluh
+,,,,,2,,3 k
+,,,,5,2,1  menari
+,,,,1,1,1,1  masih ber
+,,,,,,1,6 ujuk
+1,,,,,,,3 99
+,,,,,1,,3 niv
+4,3 kita meng
+1,,,3,,,1 rac
+,,,,,,3 e p
+5,,,,,1 disk
+,,,,2,2  bisa meny
+,,,,,1,2  hubung
+,,,3,2,2,4 ri.
+,,,,2,1,2  tom akan 
+8,,,1,,,4 tas.
+,,,,3,6,,3 iku
+,,,,1,1,3,1  bar
+,,,,,1,1,1  a
+,,,,,,,2 endaki
+1,3 membuat 
+,,,,1 hasa jerman
+1,,,1,,,,6 ele
+,,,3,6 takan
+,,,,,1,4,2 nya karena 
+,1,,1,,3 una
+,,,,1,1  melewat
+,,,,1,4,1,2  dari ke
+,,,,1,2,1  menyeb
+,1,,1,2,,3,1 ah
+,,,,2,,2  sebagai
+,,,,1,2  belas
+5,,,6 kuk
+1,1,,,1,,1 ku tak 
+,,,,1,2,1  bisa be
+,,,,2,4,1  tinggi
+2 baru saja me
+,,,,2,2,1  besar di 
+,,,,4,1,1,2  sampai di
+,,,,,,4  melakukan p
+,,,,1,2,2  duduk di
+5 tidak tah
+,,,6 nyak.
+,,,,,6 oran.
+,,,,,,5 litas
+7,1 sembilan 
+4,,,,,,1 nek
+,,,,2,1,3,1 nya masih
+,,,,,,,5 onto
+1,6 dia pe
+,,,,3,3,2,2  menunggu 
+6 banyak yang 
+,,,,,6,,1 ari?
+1,2,,,2,,1 kota 
+,,,,1,1,7 nya lebih 
+,2 tanggal 
+,,,,1,2,1,1  memba
+,,,,2,,2  rusa
+1,3 apa anda 
+4,,,,,1 jawab 
+,2 mere
+,,,,,,,4 a terbesar
+1,2,,,,,1 tangga
+,,,,,,,8 ipat
+3,1,,3 dis
+3 adalah hari 
+,,,,3,1  berada di s
+,,,,,,,4 ikir
+,,,,1,3,1  menc
+10,,,,,,2 guru.
+,,,2,1,,2,1  toko
+8,3 hidup 
+,,,3,,,,3 nus
+,,,,,,,5 at p
+,,,,3,,1 rius
+9 tamu.
+,,,,1,3,2  hujan
+3,2 yang ter
+,,,,,,2 utup.
+,,,,2,2,2,1  dan men
+,,,,,3,1,1  foto
+1,2 melihat 
+,8 aku mulai
+,,,,4,2,2,2  itu ber
+,,,,,1,3 anas.
+,7 kami akan 
+,,,,,,,2 utuskan
+2,2 menurut
+,9 tom bisa
+4,,,3 akan aku 
+3 komp
+,,,,,,2  meletakkan
+,,,,4,2  mala
+,,,,2,2,1  matematika
+,,1,,2,,2,2  w
+,,,,1,4,1,2 mu dan 
+,3,,1 mary me
+6,,,1 kali l
+,,,,2,,3 jik
+,,,,1,4,2  datang 
+2,4 itu bukan
+6 pakaian 
+,,,,,1,4,1 kan sesuatu
+,,,,5 ndar
+2,4 para pe
+4,,,,,,1,1 ya?
+2,,,,,1 tok
+7,1,,,,,2 dingin.
+2,,,,,,1,4 imu
+2,2 penye
+,,,,2,1  menyembu
+,,,,6,,2 rus.
+6,,,,,2,,2 udara.
+5,1 kamu tinggal
+,,,,,,,4 asih.
+2,1 tiap hari 
+,,,,,2,3,1  ide
+,,,,2,7,1,1  makan?
+8 temannya.
+5 seka
+,,,,,,4 oton
+1,3,,,,,,1 api itu
+1,2 berbohong
+,,,,,,,5 enang?
+3,1 yang membuat
+,,,,,2,1,4  buka
+,,,,,,4 amai
+,,,,3  melalui
+,,,,4,7,1,3 an, 
+,,,,,,7,6 tu.
+2,1 memberi
+,,,,,1,2,1  di amer
+,2,,2 rupa
+,,1,,,1,3  mis
+3,3 batu 
+3,1,,,,,,1 gigi 
+,,,,,,,3 om a
+2,,,,,,,1 ongko
+,,,,1,1  tom adalah
+,,,1,,1,2  berterima
+,,,,6  yang meny
+3,,,1 lev
+,1,,1,,,5 nar
+,,,,2 u lakukan?
+,2 saudar
+4,2 kamu tahu
+,,,,,1,5,1 aga.
+,,,,,6 rimi
+,,,,,,2,2 yaki
+,,,,,1,1,2 impa
+,,,,,,,2 istem
+3,,,,1 nget
+2,3 hampir
+,,,,2,1,3,1  para 
+,,,,,5,1 io
+,,,,4,1,,1  berc
+6,2,,1 maaf.
+6 tujuh 
+,,,1,,,4 rus 
+,9 tom juga
+3,2 dokter 
+1,2 daging
+,1,,4 olah 
+,8 aku le
+,,,,,,,13 kus
+,,,,,1,5,2  malam?
+,,,3,1,,2 nda
+,,,,,,,4 0 tahun
+3,,,1,,1 indu
+,,,,,,,7 nyol.
+,,,,,2,2  no
+,,,,,,5 osa
+ kamu terlih
+3,2,,2 hal yang 
+,,,,,,2 njing
+9,,,,,,,1 kuat.
+,,,,1,1,,2  di b
+,,,,,,3 p h
+5 gadis 
+,,,,5,1  tentang 
+1,3 selalu
+,,,,3,2,1  menyel
+1,,,3,,1,1 nu
+,,,,5,1,2  baru 
+1,,,2 rambu
+,,,,2,,4,1  la
+,,,,1,2,2  boneka
+4,,,,,,1 tato
+,,,,,,,5 ola 
+,,,,2  kali kamu
+,,,,,1,2,1  melin
+,,,2 hitam
+,2 segera
+,,,,,,2,4 apak
+2,4 hasil 
+,,,1,,,,4 indo
+,,,,,3  mendeng
+,,,,1,6,6,2  bersama.
+1,4 jika kamu 
+,,,,3  membel
+8 tom adalah 
+,,,,4  lakukan di
+3,,,3,,,,1 sak
+,,,,2,,3 chi
+5 teman yang 
+,,,,3,1,,1  hidup di
+,5 apa kalian 
+2,2 sore
+,,,,,,,3 eningkat
+,,,,4,1,,1  yang m
+5,1 kalimat 
+,,,,2,,1,1  di kam
+,,1,,2,,6  ma
+7,,,,,1 poli
+,,,,,,1,3 ing,
+,,,,3,1,1  hampir se
+,,,,1,,1  tom me
+,,,,,,8 ua
+2 utusan
+,,,,1,2  lucu
+,,,,1,1,3  top
+,2,,1,,,,2 ital
+,,,1,,4 iring
+,,,,1,1,2  austr
+,,,,2,1,,2 oko
+2,2,,1,,,,2 sulit 
+,,,1,9,,3,2 k.
+,,,,3,1  pasti 
+,,,,2,3  kemari
+,,,,2,3,1 yan
+1,,,1,,2,2,1 sor
+,,,,3,5,1,1 an ini.
+,,,,1,3,2  baju
+,,,,3,2,1  mende
+2,1 menangis 
+,4 kita harus m
+,,,2,,,,2 serikat
+,,,,,1,2,4  sa
+,,,,,1,2,3  sebuah p
+,,,,,,,2 eluru
+,,,1,,2,2,4 i adalah 
+,,,,,1,5,2  kedua 
+,,,,1,2,,2  film
+,,,,,1,,12 ir 
+3,5,,1 dia se
+,,,,4,,,1  bar
+1,2 harganya 
+,,,,3,,2 kan mary.
+,,2,,2,1,1,1  masih 
+,,,,1,,5 ft
+1 menyembunyik
+1,1 sejara
+4,,,1 kotor
+,,,,,4  api.
+4,,,,,,,2 50 
+,1,,,,3,1 ura
+,,,,,2,,2  obat
+1,4,,,,,,1 bawa 
+,,,1,5 ru-
+,,,2,,,3 larikan 
+,,,,1,1,2,1  sepu
+,,,,1,,6,2 kannya 
+,,2,,1,1,2  tetapi
+,,,,,1,2  apa yang 
+,6 mereka me
+3 adalah teman
+2,3 kemar
+,,,,4,,,1 mpa
+3 astrono
+1,3 di taman
+,,,,1,1,2,3  itu p
+,,,,,2,2 kan bahwa
+,,,,,3,,1 an ik
+,,,,1,3,1,1  dan meng
+,1,,3 jarang
+,,,,6,1,3 nya yang 
+,,1,,1,4,1  lari
+,,,2 mperhatikan 
+,,,,2,,,1  mengaj
+,,,,1,1,1,3 kan semua 
+,,,,,,1,5 ang di
+6 tuh
+5,1 di bulan
+,,,,2,4  sering ber
+,,,1,2  langs
+,,,,,,,1 a mereka
+,,,,1,1,1,1  untuk menga
+1,1,,,,1,,1 sof
+2,,,,,,,1 part
+3 versi
+,,,1,,,,5 kot
+,,,,,,,6 iksa
+,,,,,,,5 anmu 
+,,,,1,1,3  memu
+,,,,,3,1,2 at dan 
+,,,1,4,1  tidak masuk
+4,1 pisau 
+1,,,3 geta
+,,,1,,1,1,1  batas
+4,2 kelas 
+,,,,1,2,,1  menurut
+,,,,,,,4 ampak 
+3,,,,1,1 swa
+,,,,1,,2,2  memen
+,,,1,1,2,3 nya ke 
+1,,,,,,1,8 sedia
+,,,,3,3,,4 an dengan 
+,,,3,1,2  jepang 
+,,,,,3,2,1  bi
+,,,,3,3,1 nya me
+,,,5,1,,,1 lok 
+2,,,,1,,,1 long
+1,3 di sebelah 
+,,,,1,2,,2  mencium 
+3,1,,1 kabar 
+,,,,4 stri
+1,2 dapur
+,,,,,1,1,4 kannya?
+4,,,,,,,1 hor
+,,,,3,2,2,3 an ber
+,,,,,1,1,1 untu
+,,,,1,,4,1  anak-anak
+,,,,5,,1  menelepon 
+,,,,,1  suka musi
+3,5 banyak yang
+2,3 hati-hati 
+,,,1,,,3,1 nel
+,,,,1,2,3  ini men
+,,,,,,1,2 umbu
+,1,,,,3 pengar
+8,1 salju.
+,,,,,,,7 ira
+,,,,4,1,1  dan m
+,,,,2  datang ke s
+,,,,8 knya 
+,,,4 esto
+,,,,3,2,1,1  di p
+,,,,2,2,2  ini ada
+,,,,,3,2  mari
+,,,,,2,2 mu masih 
+,,,1,3 ksi
+,,,,,1,1,3  mana 
+,,,,2,,2  depan 
+,3 boston
+1 tahu cara 
+,,,,5,,1 t di 
+,,,6 stasi
+,,,,5,,3 tasi 
+,3,,1,,,,2 tai
+7,2 apa yang di
+,2,,1,,,2 demi
+,,,,,2,,1 an ma
+,,,,4,3  bertanya 
+,,,,2,1,2,1  vi
+8 aku sendiri
+,,,,3 salahannya.
+,,,,3,1 bil
+2,4,,2 tanda 
+,,,,2,2 asan 
+2 cerd
+,,,,2,1  menangkap
+,,,,2 t bah
+,,,,4,1,1  telah men
+,,,,,,,4 jalan kaki
+,,,,,,1,3 ihkan 
+8,,,,,,1,3 cinta.
+,,,,2,,1,1  sangat me
+,,,,,1,1,3 arkan 
+,,,,2,1,3  kunci
+1,,,,1,,1 beritahu
+,,,,,2,1,1  200
+,,,3,,,,1 tengah
+3,1 selama tiga 
+,,,,,4,,1 aris
+ kan lag
+,,,,2 nting 
+,,,,2,2,1,3 nya meng
+2,1 walau
+,,,,2,1,,1  dimana
+1,,,2,,1,,1 alas
+2 tinggal di s
+9,,,,1 sana.
+1,,,1,,5,,2 ulang.
+,,,,6 wan 
+1,1 dapat di
+,,,,4  meminum 
+,,,,2,2,1  kamu ke
+2,7 saya merasa
+53,,,,,,3,5 aku.
+5,1 kutu
+3,,,1 esok
+,,,,1,1,2  di so
+,4 mary men
+2,,,,,,1 makan 
+,,,,1,3,,3 ir itu
+1,2,,1 siang
+,,,,4  memas
+5,,,,,,,1 bahaya.
+,,,,2,,,4 if.
+3 menyed
+5,2 kamu meng
+,,,,6,,,1  saja aku
+3,,,,,,1 terima 
+,,,,7,,1 rt
+4,2 pema
+,,,,2,5,1  baik.
+,,,1,3 ntik
+,,,3,,,,2 ngka
+,,,,,2,3,1 kan dalam 
+,,,,,,,2 embo
+,,,,3,,1,1  berka
+,,1,,,1,1,1  buku itu
+,,,2,,,1 atif
+,,,,,,3 a l
+,,,,,3 au minum
+2,,,1 ngajar
+,,,,,,,2 a mati
+,,,,,,,3 eluruh
+,3,,1 tom tidak me
+1,,,3,,,4 sti
+,,,,2,1,1,1  mengad
+1,4 aku akan mem
+,,,,,,,2 ami sudah 
+3 tidak dapat 
+,,,,,4,,1  pera
+,,,,2,,,1 ang untuk me
+1,2,,1 cew
+,,,,2,3,2,1  adalah p
+4 cina
+,,,1,2,1,,2  dia?
+1,,,,,,,3 urat
+,,,3,1,,3 a 
+16,,,1 kanan
+,,,,1,2,2,1 nya sendiri
+,,,,,5 ak apa-apa
+,6 jangan men
+,,,,,3 kan ba
+,,,,2,3,1  senang
+,,,,4,2,3,4 , saya 
+2,1,,,,,,2 kapa
+2,,,3 kuat 
+,,,,,,,4 arankan 
+10,1 apa yang aku
+1,2,,1,1 bin
+3,,,2,,,1,2 laku
+,,,,1,1,3,1 , s
+,,,,,,2 i bela
+,,,,,1,1,1  sudah pu
+17,,,,,,,2 uang.
+,,,,1,2,4 mu dengan
+,,,1,1,,1,1  sangat meny
+,,,,,1,,1 u pikir
+,,,,,4,1  air 
+,,,,1,2,,3  ini milik 
+,,,,2,1,1,1 kah anda 
+,3,,,,,,1 olahraga 
+2,,,,,1,,1 urusan 
+,5 saya yakin
+,2 lebih cepat
+,,,,6,,,1  yang ingin
+,1,,3,3,1 lai
+,,,,1,4,,1  kuat.
+,,,,,,,7 eja.
+,,,,3,,,1  sepak
+,,,,3,,1 kan aku se
+,,,,,2,4,2  dan di
+,,,,1,1 an pesa
+1,1 syar
+,,,,1,1,1  secara
+1,,,,,,,2 embu
+2,,,,,,,1 main gi
+,,,1,4,4,1,3 na.
+,,,,,1 emerintah
+,,,1,,4 nik
+,,,,5 suk
+,,,,3,3,1  tahu itu
+,,,,,4,1  murah
+,,,,1,2 kah kamu m
+,,,,,,2  di ind
+,,,,,,,5 angan 
+,,,,1,2,3,1  kamu?
+3,,,,2 sih, 
+,,,,1,,1,2  di b
+,,,,,,,2 ngnya d
+,,,,3,,1  anda bisa 
+,,,1,6,,3,3 ni.
+,,,,,8,3 , kita
+,,,,1,,2,1  kita pergi
+,,,,4,1  melihat ke 
+,,,,,,3,1 sia adalah 
+,,,,,1,5 ku akan
+,,,,2,3,2,1 nya,
+,,2,,1,,1,1  boleh 
+,,,,,6  dilakukan 
+,4 orang tua 
+,,,,3,,,2  jika kamu 
+5,,,1 tidaklah
+,,,2,4,3,3,1 , kamu
+,,,,1,1,1,1  selalu mem
+,,,,,3,3  kepada 
+1,4 kami men
+,,,,2,,4 h pada 
+,,,,,3,1  menja
+2,,,,,,,3 era
+4,7 aku belajar
+,,,,1,1,1,2  sebelah
+,,,,2,1 kan hal itu
+,,,1,1  turk
+,,,,2,1,2,2  ga
+2,,,,,,2 cintai
+,,,,1,1,1,1  ke dalam
+,,,,,,6,1  saudara
+3 nunggu
+9 tiga.
+,,,,2,,,3  telah meng
+,,,,1,,1,2 kan pada
+,,,,1,1,2  penga
+,,,,4,1,1 , tom 
+1,,,2 jende
+1,,,1 nikmat
+,2,,5,,,,1 nap
+,,,,,,1  kehilangan
+,,,,2,1,2 ela
+,,,,,,4 bersihkan
+,4 dimana
+,,,,3,,,1  siswa 
+2,2 ikuti 
+,,,1,1,2,4,1 nya terlalu
+,,,,3,,,1  dokter
+,,,,5  lebih dari
+3,,,,,1 bicarakan 
+,,,,1,3  berumur
+1,,,,,1,,1 utama
+,,,,,4 alu.
+,,,,,,1 nan m
+,,1,,,3,2  g
+,,,,,,,4 etak 
+,1,,3 berhasil
+,,,1,3,2,1  tahun 
+3,1,,,,,,1 ia sangat 
+,,,,,,,2 emung
+,,,,,,,4 jun
+,,,,1,,2  pada pukul
+,,,,1,,2,2 aran
+,,,,3,,,4  jam.
+,,,3,1,,3 dak.
+1,,,,,,,1 anggu
+,,,,,,,2 emilih
+,,,,,1,2,1  kh
+,,,,,,,3 orong
+,,,,,,3,2  di dunia 
+4,1 kamu men
+3,1 tidak akan 
+,,,,,2,7,1 an untuk
+4,5,,,1,,1 ia 
+,,,,,,2,1  par
+2,1,,1 ratu
+2,3 ada hal
+,,,,1,1,1,2  akan ter
+,1 indonesia
+,6 tahun ini
+1,11 aku adalah 
+,,,1,1,1,1 an anda
+3 pada tom.
+,,,1,1  pand
+1,,,3 leda
+2,3 lupakan 
+,,,,,3,,1 sion
+,,,,,3,,1 ihan.
+,,,3,1,1  kantor 
+,,,,3,,3  tetap 
+1,,,,,,2,1 dol
+,,,,,,5 jakan 
+ a jatuh
+3 mikir
+,,,,,,3,2 sia.
+,,,,4 dimi
+,,,,2 k berhe
+,,,,,,,3 ampak
+,,,,,3,1  ant
+,,,,5  lebih suka
+1,,,,,,,4 inte
+4 ini k
+,,,,7,1  lepas
+3,1,,1 katakan 
+,,,,,,,3 ging 
+,,,,5 atkan 
+2,2 menjadi 
+4,2 kom
+,,,1,2,3,2,1 mu di
+,,,,1,1,2  pendek
+,,,,2,,,1  bahwa tom 
+4 peni
+,1 tom dan mar
+1,,,,2,1 tub
+,,,,2,,4  padanya 
+,,,2,,,,4 lahan.
+,,,,,,2  kebahagia
+,2 berdiri
+2,,,,,1,3 kin
+,,,,1,,3 kan kem
+,,,,,2 arna 
+,,,,1,1,,2  pertan
+,,,,,3 usta
+4 bangka
+6,,,,1,,1 mi.
+1,,,,,2 ita
+,,,,3 ng c
+,,,1,,,4 makan.
+,,,,1,3  menyadari 
+1,4 kalimat ini 
+,,,2,1,,2,1  g
+,,,,1,1,,1  pop
+,,,,,,1  mengata
+4,,,,1,,4 buka.
+,,,,2,,3,1  berli
+7 anaknya.
+,,,,1,3,,2  dan se
+1,,,,,,,2 sedang
+4,,,,,,,1 akan ke
+,,,,1,3,2,1 ku ter
+,,,,,7 alia
+2,,,1,4 muk
+,,,,,,1,1 rmasi
+,,,,1,,,2  rasa
+,,6  aku sudah
+2,2 dia menye
+,,,,1,5,1  meninggal 
+,,,,4,3,,7 el.
+,,,,,1,2,1  untuk meny
+12 anak.
+,,,,1,,4  itu sangat 
+1,,,,,1,,2 etik
+5,2 kita ber
+,,,,1,2,2  belajar di 
+3,,,,1,1 ud
+,,,,1,,,2 lah seorang 
+,6 tom sudah 
+6,1 pra
+,,1,,1,1,2  gelap.
+,,,,1,6,1 annya?
+,,,,,2,2,1 nya apa
+,3,,,,,,2 alah
+3,2 kasih 
+,,,,2,,,1 ga, 
+,,,1 ni m
+,,,,1,,1 n send
+3,,,1 makan se
+7,,,,,,1,1 nasi.
+,,,,,1,,2 enjar
+,,,,2 sa prancis 
+,5 aku lebih
+,,,,,3,4,2 kanku 
+,,,,3 ah dan
+,2,,1,,,,1 jud
+,,,1,1,4,1  dan s
+,,,,7,,1 no.
+4,1 yang tidak
+,,,,4,,1 lih
+,,,,2,2  merasakan
+2,3 saya sedang 
+,,,,,,3 erbit
+,2,,,,,2,1 lupakan
+,,,1,,2 ungki
+,,,,,1 u takut
+2,1,,1 bag
+ a, ti
+1,1 kebenaran
+,,,,,2 ukaan
+,,1,,,3,2  tu
+4 tidak makan 
+,,,,,,,3 j
+,,,,,3 kah kamu mem
+,,,,9,2,4 ?"
+1,2 bermain 
+,,7,,,1,,1  "
+4 mulai be
+,,,,2,1,1  berdiri di
+,,,,3,1  bisa memb
+,,,2,1,1,3  taman.
+,4,,,1 allah
+,,,,3,,1,5  kaki.
+,,,,,1,2,1 kan te
+,,,,,1,,2 adi, 
+,5 "apa
+,,,,3,,1  20 
+,,,,4 an pa
+,,,1,,2,1  mo
+,,,,2,2,4 nya sudah
+1,1 agak 
+,,,,,1,,1  mengkh
+,,,,,2,1,2  di pe
+,,,,4,,1  sudah ter
+,,,,,,,2 a pra
+,,,,,,,2 alah seorang
+,,,,,,,1 encana 
+,,,,,,,2 ungi 
+,,,,2,,2  mengun
+4,,,,,,,1 send
+,4 maka
+,,,1,,2 tron
+,,,,1 lah satu-sat
+,13,,3 tom, 
+,,,,6,2,1,1  dan tidak
+,,,,,,1,1 a kera
+,,,,,3,2,1 is?
+,,,,,2,,2 i oleh
+,,,1,,,5  kata 
+,,,1,,,2 olog
+,,,,,,1,3 buat dari 
+,,,,,1 ertanding
+,6 boleh saya
+,,1,,1,1,2  ini sangat 
+,,,,,5,2 an di 
+,4 kami sudah 
+,,,,,,,3 arin.
+,,,,,,1 ost
+3,2 dia telah 
+,,,,3,,,3  1
+ kan beberapa
+,,,,,1,2,1 dom
+,,,,2,1,,1  delapan 
+,,,,,,,2 ribad
+3,,,,,,,1 bahasa i
+,,,,,1,1,3 uh, 
+2,2 sepu
+,,,,,2,,9 ok.
+,,,,,,,5 ering.
+,,,4 mand
+,,,,5  bisa ter
+2,4 aku tidak se
+,,,,,,1,3 ku ada
+5,,,,,2 sama.
+,,,,,5,,1 -ha
+,,,,1  musim dingi
+3,2 baca 
+,,,,4,1,5 ku adalah 
+,,,,,,,3 ones
+4 ingin di
+,,,,3,1,,1  membuat s
+,,,,,5,,1 ulu.
+,,,,2,,2  melewati
+,,,1,,,,4 a untuk
+2,1 meski
+,4 tom mer
+,4 aku harap
+,,,,2,,3 sa dengan
+,,,1,,1,1  and
+,,,5 lela
+,,,,,4 ungsi
+1,4 kamu pernah
+,,,1,,,,6 lahan
+,,,,,3 bahas
+6 jam se
+5 selesai 
+,,,,,2,4,1 nya dengan
+1,3 aku menga
+1,2 tampak
+,,,,,5,1 kan b
+,,,,2,,3  beras
+,,,,,1,2,1 an k
+2,1 saya masih 
+,,,,,2,,4 ima.
+,,,,,,1,4 ry.
+,,,1,,1,3,2 ila
+,,,,,,,3 ondo
+,2,,2 rober
+,,,,1,,,3  kemampuan
+,,,,2,,1  sedih
+3 kemampuan 
+,,,,1,1,1  kesal
+,,,1,2,1,1  angka
+4,1 buku ini 
+,,,2 samud
+2,,,,,,,1 melet
+2,,,,,,,1 simpa
+,1,,,,,3 bawah
+,,,,,,,1 unyi d
+,4 kami ingin 
+ enyenangkan.
+,,,,5  tom tidak 
+,,,,,1,,3 udu
+,,,,1,4 omo
+,,,,7,,1  jatuh
+,,,,2,,3,1  sendiri 
+3,3 ada ke
+,,,,,3 ulis.
+,,,,1,1,1  gadi
+,,,,,,3,1  perma
+,1,,3,,,1 tama
+2,1,,,,1 gaga
+,,,,,2,1  mengej
+,,1,,1,1,,5  di mana
+3,2 mereka mem
+,,,,,,1,2 ahnya 
+,,,,1,1,,1  asin
+2,1 itu mena
+4,1 saya bisa 
+,,,,,,1,4  di rumah 
+,,,,4,,2  du
+  melupakan 
+,1,,,,1,,2 net
+,1,,1,,1 baj
+,,,,,3,1 kan padaku
+6,2 kamu ber
+,,,2 luar negeri
+,,,,,3,1  ke luar 
+,,,3 ngat 
+2,1 beritahu 
+,,,,4,,3 ng?
+1,3 ini terlalu 
+,3 beritahukan 
+1,5 kok 
+,6 kamu m
+,,,,1,1,2  menanya
+1,5 aku meny
+7 kanan.
+8 kenal 
+,,,,1,1,,1 ok 
+,,,,,,2  tahu apakah
+5 cara p
+,,,,,,3,1  krim
+,,,,2,,1,1  gelap
+5 ikan di
+,,,,,1,,2 por 
+4,,,2 kos
+,,,,,2,,2 ore
+,,,,1,,,2 ahkan
+,,,,1,2,1,1 an bagi
+,,,,,,,4 andang
+,,,,1,1,1,1  saya ke
+1,,,1,,,,1 unggu
+,10 tom dan 
+3,1 mendengar 
+,,,1,2,1,1,2 i ini.
+3,1 beras
+,,,,,,,1 kah kamu men
+,,,1,6,1 tar.
+,,,,4,4 -t
+5 nge
+,,,,2,3 ku sangat 
+,,,2,2,,2 ksi.
+1,1,,2,,,5 mut
+5,1 adanya 
+,,,,2 t or
+9,,,,,1 bicara.
+,,,,,,,3 oleh per
+,,,,1,3  kotak
+,,1,,,3  berapa lama
+,,,,2,1,,1  membuatmu 
+4 miliki
+10 pikir tom
+,,,,,1  punya dua
+,,,,1,1,,1 ahkan 
+,,,,1 pikir tom 
+1,5 saya me
+,,,,,5,,3 o?
+2,3 kalau di
+,2,,,,,1 dalam ka
+,,,,3  jauh lebih
+,,,,,,,4 impan
+,,,,,,3 ndas
+,,,,,,3 samping
+,,,,,2,,5  itu ke
+,3 bisakah
+3 hantu
+,,,2,1,3 karan
+,,,,1,1  memakai
+,,,1,,1,1,1  lo
+,,,,,,,2 aya min
+3 isinya
+,,,,2  pelajaran 
+,,,,4,2 lat.
+,,,,2,1,2,1 , ber
+,,,,,4,1,2 an mary.
+4,1 itu akan
+,5 tom bilang
+,1,,2 karen
+,,,,2,,4  dari s
+,,,,4,6,,1  tua.
+,,,1 mentar
+,,,,4,2,1,1 , itu
+,,,1,,6,3,1 mu, 
+1,1 semest
+,,1,,2,1,1  beli
+,,,,2,1,,1 annya,
+,,,,2,2  mas
+,,,4 lil
+,,,,,1,,2 edik
+,,,,,,,4 enggang
+,3 dia mencoba 
+,,,,,,4  turun hujan
+,,,,,,2,1 nis 
+8 lo.
+,,,1,4,4,2,2  mengaku
+,,3,,2,,1,1  dia 
+,,,,3  mulai men
+4,,,,,1,,1 t
+2,,,3 mani
+,,,,,1,1,1  pergi m
+1 semp
+,,,,1,2,1  ke rumah
+,9 aku ke
+1,,,,2 yak
+,,,,3 sa inggris?
+,2,,,,,,1 agar 
+,,,,,,,3 tentang
+,,,,,,3,2 ah.
+1,,,1,,,3 bakar.
+,,,4,1 merah.
+,,,1,,,2  bis
+1,,,,,,,2 tanggung
+,,,,3 sarkan 
+,,,,,1,2 , j
+,,,1,2,1  harapan
+,,,,1,1,1  luar biasa
+,,,,,2,2,1  manusia 
+,4 anjing itu 
+,,,,3,2  pulang 
+,,,,4,,1  itu ada
+3 ucap
+,,,,,,,3 enonton
+,,,,3,2,1  dengan sa
+,,,,1,,,1  ind
+,,2,,3,,2  bagaimana 
+,,,,1,2 an makanan
+,,,,,1,4 nya uang
+,,,,4 sitas
+1,,,,,1,1,1 tera
+,,,1,2,1,1,1 kanmu.
+,4 tom mene
+2,,,,,,,1 macam
+,,,,3,,,2 an itu?
+,,1,,5  tahu
+5,1 saudara 
+,,,,1,,1,1  untuk menye
+,,,,6 sta.
+,,,,3 nting.
+,,,,,3,1,1 o adalah 
+4 mog
+,,,3,,1,1 -ma
+,,,1,1,,2  hari 
+,,,,1,2,,3 ur 
+,,,,7,1,,2  memainkan 
+,3 kenapa kau 
+,,,,,,,5 pon 
+,,,,,,,3 uhan.
+1,,,,1,,1 pun ka
+,,1,,1,,1  ada pe
+,,,,2,1,2 kan bahwa 
+,,,,1,2  bisa mene
+,,,,,1,3  apa yang di
+,,,,,2  tinggi dari
+3 dengan sen
+,,,,,3,,1 iti
+,,,,,1,1  kulakukan
+,,,,,5,,1  terkena 
+,,,,8,,1 ji.
+,,,,2,,1  bela
+,,,,6,,,1  inginkan
+1,,,1 demi 
+,,,,,1,2  kartu
+,,,,,2  membosankan
+,,,,,,3  rambu
+,,,,,4 eras 
+2 erat 
+,,,,3 lapan 
+3,,,2,1 indi
+,,,,1,,,1 ku tinggal 
+,,,,,,1 utup p
+,,,,,1  selalu m
+,,,,,2 asi yang 
+,,,,1,2,1,1  ditu
+,,,,2,4,,2 inya
+,,,,,4,,1  sed
+,,,,1,2,4  tom di
+,,,,3,2,,1 ara.
+,,,,4  pernah ke
+,,,,,1,1,1 annya k
+,,,,,2,2  saya ada
+,,,,,,,4 ghu
+1,1,,2 hamp
+,,,2,1 m t
+,,,,2,5,,2 , di
+,,,,1,,2,1  ada ke
+,,,,,1,,6 kah aku
+,,,,,,1,3 un dari 
+2,1,,,,,,1 ia tidak 
+,,,,3,1  di la
+,,,,,3,1  buat 
+,,,,2,2  gugu
+,,,,1,1,2 ) 
+3,,,,,,,1 belanja 
+,,,1,1,,,3  adalah pen
+,,,,,2,2  menikah 
+,,,,1,,3  am
+,,,,,2,,1 uler
+4,1 aku bisa 
+,,,4 nam.
+,,,,1,5 an mereka.
+,,,,,2,2 , ma
+,1,,2 hong
+2,1 kelapa
+,,,1  sana s
+,,,,1,1,1,1 an saya.
+,,,,4,1  la
+,,,1,1,,,2  ora
+,,,4 pung 
+,,,,4,2,1  si
+,,,,1,1,5 , kita 
+,,,,,6  seper
+,,,,,,,3 aikan 
+4 akan ka
+,,,,1,3  dan mem
+1,4 dia ada
+,,,,,,,5 temu dengan 
+2,4 rumah 
+,,,,2,1,1  bergu
+,,,,2,,2 kan hi
+,,,,,2,,1  mobilku
+,,,,4,1  saja yang
+1,3 kepala 
+,,,3,,,,2 latih 
+,,,,,,2  mahal 
+,,1,,,6,1  sekali 
+,,,,1,3,,2  ini ke
+,,,,2,,,1  yang mend
+,1,,,,,,2 buruk 
+5,4 kalau aku
+,,,,3,,1,1  yang sudah
+,,,,,,2 lit 
+,6 aku merasa 
+,2 ingin
+2,2 diper
+,4 ini bukan
+,,,,,2,,4 ungnya
+,,,,2,,,1  seorang pen
+,,,,2,2,,1 at untuk 
+,3 tahun lalu
+1,,,,,,1,7 as 
+2,,,,1 rim
+,,,,2,,,1  ingin kamu
+,,,,1,1,1  yang leb
+1,3 ini untuk 
+,,,,1,1,2  di l
+ embeli mobil
+,,,,2,1,1  dari ka
+,,,1,,1,3 mur
+,,,,2,,1  adalah baha
+,,,,,1 embunyikan 
+,,,,,1,1,3  surat.
+,,,,1,,1 san t
+,,,,,2,,1 erbi
+,,,,1,,,1  kebun 
+,,,,,3,2  roti
+,,,,3,,1  kesalahan 
+2,2,,1 dia tidak me
+,,,,2,2,,2 kan tom.
+1,,,1 nonton 
+,,,3,,,,1 ral
+,,,,,,2 empel
+2,1,,1 lakukan itu
+,3 paris
+,,,,2,,2  waktu s
+,,,,1,2,1,3 asi.
+,,,,2,2,2,1 ku dari
+,,,,1,1,4 mu melakukan
+1,,,,,2 akan bi
+,4 ada te
+,,,,,,1,2 an so
+,,,3 jawa
+,,,3 bali.
+,,,,,2,,1  sembilan 
+,,,,,,1,1 ata 
+3,2,,,,,,1 lakukan 
+,,,,,5  besar di
+,,,,,5 gup
+,,,,1,3 tif 
+ memerlukan
+,,,,,,,2 ah hari
+,,,2 rang di 
+1,3 sudah se
+,,,,,5,,1 alas.
+,,,,2,1,2  bodoh
+,,,,3,,1  butuhkan
+1,4 dari mana 
+,3 tom mema
+1,1,,1 di dapur
+,,,,,1,2,4 en.
+,,,,,2,4  yang me
+,,1,,2,1,2  semua orang
+,,,,1,2,,1 iw
+,,,,,,,4 uci
+,,,,2 put
+3,,,1 jeni
+,3 matikan 
+ warn
+,,,1,1,,1,3  apa 
+,,,,,,3,1 an lama
+3 belum di
+,,,4,,,,1 iko
+,,,,2,1  penye
+,,,,,,3 miliki 
+,,,3 nyia
+,,,,3,,2  jalan
+3,,,3 rokok.
+1,,,,,,4,1 es 
+,,,,2,1,1,1 ku sudah 
+2,,,,1 baya
+,,,,3 un ini
+,,,,2 ih ta
+,,,,2,4,1 lah aku
+,,,,,3 ikiran
+,,,,,,,3 iksaan
+,,,,2,1 palan
+2,,,1 kartu
+,,,,1,2,1,1  dan ter
+,,1,,,,3  bak
+,,,,5  memasak 
+,,,,2,1  terbiasa 
+1,,,1 anda tidak 
+,,,,1,2,1,1 , jadi
+2,1 tapi se
+,,,,2,1,1,3 kan 
+,,,,,1,1 ama.
+,,,,3 lang di
+,,,,,3 i sungai
+,,,,1,1 asa k
+,,,,2,1,1,2 kan kami
+,,,,2,1  pergi ke b
+,,,,,,,3 hing
+4,,,,,,,1 kek
+,1,,,,,,2 oleh p
+,,,,1,2,,1  berdu
+1,,,3 sali
+2,,,,,,,2 jalan-jalan 
+ berkata bahw
+,,,,,3,,1 an ko
+1,,,3 sepak
+,,4,,1,,1  sekarang 
+,,,,3  bersala
+2,1 kita pergi 
+1,,,,1,,1 bina
+,,,1,1,,1,1  anda bisa
+,,,,,,2,1 capai 
+,,,,1  kita akan 
+,,,2,,,2 nari
+,,,,,,,2 ngkat.
+,3 rusia
+,,,,,,1,3 perti
+,,,,,2,4 um.
+1,2 waktu l
+,,,,,2,1,2  kali
+2,2 kita k
+,,,,,5  so
+,3,,1 yanni 
+7 mereka yang 
+4 itu sudah 
+,,,,,,3 a adalah 
+,,,,,,2  sungai
+,,,,2,,,1  ibu 
+1,,,2 gend
+,,,,,2,,1 an bu
+8,,,,,1 apa.
+,,,2,2,,,2  t
+1,6 harganya
+,,,,,,3 lahkan 
+,,,,,1,,3 ut
+3,1 kau sudah
+,,,,7 k untuk
+,,,,1,1,2 ku adalah
+,,,,,2,,1  berada 
+,,,,1,2,2  terjadi 
+,,,,2,,1  seorang
+,,,,,,3 lisi.
+,5,,1 di 
+4,,,,,,,1 kema
+,,,,,,,3 mbos
+2,,,1 sed
+,,,,,,,3 ak akan 
+,3 saya tidak s
+,,,,,3,,1 omp
+3,4 saya p
+1,2 dulunya 
+,,,,,,3 darin
+,,,,1,,2  dari i
+,1,,1,,,1 terbang
+,,,3,2,1,3,2 s?
+,,,,3  selesai 
+,,,,,1,,2 engemudi 
+,3 sebelum 
+1,,,1 rusia
+,,,,1,,1 n-p
+,,,,1,,2  mengangkat
+1,2 ini bisa
+,,,8 das.
+,,,,1,5,1  dit
+,,,,,1,2 a t
+1,1 bioskop
+,,,,,4 erikan
+,,,,,,3,5 aknya
+,,,,,,1,2 ta ka
+,,,,5,2 inkan
+,,,,,,2  salin
+,1,,1,1 riga
+,,,,2,3  mary ber
+2 esai
+,,,,1,,2 nya sed
+4,1 itu 
+3 pada mary
+,,,,,,,2 ah rumah
+,,,,,,,3 paks
+,,,,2,,2,1 an kami
+,,,4,,,1,1 k itu
+,,,,,4,,2 ili
+,,,1,4,4 in?
+,,,,1,1,1 kah anda
+1,,,,2 kamu pu
+,,,,,,,3 ebar
+,,,,,,3 anggung
+2,1 ketiga
+2,1 elek
+,,,,1,1,1 kan makanan
+3,,,,,1 belikan 
+,,,,,,3 gus.
+,,,,,,1  dokt
+,,,,3,,1,1  te
+5,,,1 posi
+1,1,,,,,1 arti
+,,,,4  selalu ber
+,,,,4,2 , saya tidak
+5 ada p
+,,,,,,,3 inya se
+,1,,,,,3 jaga 
+6,2 mereka di
+,4 bill 
+,3,,1 kamu pernah 
+,,,,2,,,1 mbu
+,,,,,3 ulus
+7 enam 
+,,,,4,2,1,1 ku untuk
+6 kau ber
+,,,,1,,,1 i hidu
+3 pernah pergi
+,,,,3,1 mu ke
+,1,,2 sering
+,2,,,,1 bersihkan 
+,,,,,,2  uang 
+,,,,,,,11 or.
+,,,,1,2,2,1  daging.
+6 akhir.
+4,1,,2 aneh.
+,,,,,,,6 lalu.
+,,,,3 mba
+,,,2 ng buk
+,5 apa ini 
+2,1 erat
+,,,,,1 u katakan
+,,,,1,2,4 nya lagi.
+,,,,1,,,2  adik
+,,,,,,3,1  kalimat ini
+,,,,,3,,1  pintar
+3,1 adik 
+,,,,,,,2 ahu.
+1,,,1 menganggap
+,,2,,3,,,2  tidak ada
+2,1 kertas 
+,,,,,1,1  rap
+,,,5 nsin
+,,,,2,2,1,3 , k
+,2 dari sini
+2 kata bah
+,,,,1,4  tom dan 
+,,,,,3,,1 an lain
+2,1 atasan
+,,,,,5 ering
+3 arus
+,,,,3,,1,1  itu sedang
+,,4,,,,,1  itulah 
+,,,,,,3 sihkan 
+,,,,,,2 a minta
+,,,,,1 as j
+2 yang bisa me
+,,,,,,3  kare
+,,,,2,1,1 ku sakit
+,,,,1,1,2 ku seorang 
+1 melakukan ap
+,,,,,3 lub
+2,,,,,,,1 engk
+1,,,,,2 zir
+1,1,,1 dua kali
+,,,,1,1,,1  dapat mem
+,,,,,3 e
+,,,,1,2  ke kan
+  menul
+2,,,,,3,,1 rin
+1,,,,1,,1 perbuat
+,,,,1,,2 rul
+1,,,,,1,1 belah
+,,,,4,1  inggris 
+,,,,,,,3 0 
+,,,,,2  mencoba me
+1,4 tolong t
+1,4 kamu boleh
+,,,,,1,,1 uk pa
+,,,,,,1  ke luar neg
+,,,,3 gung
+,,,,,,2 a ba
+2,,,,,,,1 m
+ ah kamu pun
+,,,2,,3,1 ku dan
+,1 patu
+,,,,1,2,4  itu dengan
+,,,,,4 an sekolah
+,,,,,,1,3 angkap
+4,,,1 gitu.
+,,,,1,1,2  ini sudah 
+,1,,,,,3 nyo
+2,,,,,,,2 mutu
+,,,,,1,3,2 ton.
+3 setia
+,,,,,1,6  malam 
+4 baju 
+3,1 ide 
+3,1 murid 
+1,1,,,,,,1 kebun
+2 makan maka
+,,,,,,,1 arab
+,,1,,,,3,1  semuanya
+,,,,7 s-
+,,,,3,4,,3 nya aku
+,4,,1 kalau aku 
+,,,,,,,3 rdan
+,,,,,2,1 kah kau
+,,,,1,2  kecuali
+,,,,1,1,,1  permainan
+,,,,1,1,,1 utan 
+2 bentar.
+2 astron
+,,,,3 njung
+,,,,,,,2 inding
+,,,,,1,4,1 aknya.
+,,,,,3 ku ka
+,,,,,1,,1 ompo
+,,,,,1 uka c
+,,,3,3,,,1 gar.
+,,,,2,,2,1  li
+,,,,,,2,1  pembe
+,,,4 ngat
+2,2 namanya 
+,2,,1,,,,1 ikan itu
+,7 ayah 
+,2 aku ingin m
+,,,,1,,1,1  f
+,1,,,,1,,1 emi
+,4 telah
+2 astr
+,,,,,2,,1 ahnya.
+,,,,4,1,1  yang ke
+3 kerja di 
+ ta be
+,,,,,1,2,1 ia itu 
+,,,,,,,1 ikir bah
+,,,,,1  ke luar
+,,,,,,,2 i j
+,,,,1,1,1  marah
+,,,,1,2,1 sa 
+4 tua 
+2,1 pener
+3,,,,,,2 sini.
+,,,,2,,,1 kah se
+,,1,,1,1,1  mimpi
+,,,,4,,1 tan, 
+,,,,7,,1 tnya.
+,3,,,,1 apa tom
+,,,,,,,3 urg
+,,,,,,2,2 lah meng
+,,,2,,2 hon
+,3 tolong be
+,,,,,1,2,1  rambut
+1,1 putr
+,,,,,,,3 eko
+,,,,1,1,2,1 kan s
+,,,,2  akan menemu
+,,,,1,,,1 ng sampa
+,,,,,,,2 emangat
+1,,,2 puluh tahun 
+3,1 tidak ter
+,,,,1,,2  kalau 
+2 semanga
+,,,,,,1 urun d
+,4 tom juga 
+,,,,,1,,3 angnya.
+,,,,,,2,1 an bis
+,,,,,,4  terb
+3 ajaran
+,,,,,3,1  kecelakaan
+,,,,,,1,1  bada
+,,,,,,,3 a meminta
+,,,,,1,,1  pes
+,,,,2 da yang me
+,,,,,2 alahannya.
+,,,,2,,,1 i pen
+,,,,,,,1 elawa
+,,,,3,,1,1  menjadi p
+,,,,,2  akan mel
+,,,,,3  kela
+,,,,,,2 siun.
+,,,,,3 enara
+,,,,3,,1,1  untuk p
+,,,,,1,1,1 awa
+2 adalah salah
+,,,4 nun
+1,3 apa yang ter
+,,,,3,,2,1  dengan per
+,,,,,1  hanya m
+3 ya?" "
+,,,,,2  tahu itu 
+,,,,1,,1,1 ngan 
+,,,,4,1 lah untuk
+,,,,,,,1  hungar
+1,6 aku lebih 
+,,,,,,3 ago
+,,,,1  pasti
+3 di amerika
+1,,,3,,,1 mur.
+,,,,1,1 an bi
+,,,,,,,2 i kota
+,,,,3 nyi
+,,,,,1,2  belas 
+,,,,2,,,1  jauh dari
+,,,,,1,2  sepatu 
+,,,,,,,3 enulis 
+,,,,2 n ha
+,,,,2,3 i dari 
+,3 tom menc
+,,,,4 ari, 
+,,,,,5  kamu suka
+,5 bukan 
+,,,,4 rkan
+,,,,,3 atanya.
+  tahu di man
+,7 aku mu
+2 kau tidak 
+,,,,,2,,1 asikan 
+,,,,,2  harus membe
+,3 dia menc
+2,1,,1 sto
+,,,,,1 ecuali
+,,,,,2,3,1 , pe
+,,,,2,,1 ntas
+,,,,1,3,,1 imu.
+1,,,,,,,2 rob
+,,,,1,1,1,1  pada 
+,,,3 atla
+1 nyukain
+,,,,,1,2,1  itu ada 
+3,1,,1,1 dengar.
+,,,,,3 ulia
+,2 mary mem
+,,,,1,2  hanya me
+,,,,,2 a di mana
+2,1 kolam
+,1,,,,,1 ya, k
+1,1 sebuah b
+,,,,1 ah meli
+3,1 dimulai
+,,,,,,3,1 l adalah 
+,,,1 amerika 
+1,,,,2 kan waktu 
+1,,,,1,,,1 kil
+,,,,,,,3 rank
+,,,,,,1,3 lah di 
+1,,,1 sangat su
+,,,,1,1,,3 inya?
+,,,,,,3  terbe
+,,,,1,2,1 nya per
+2,1 minuman 
+,,,2 dera
+2,,,1 sura
+,,,,1 n w
+,,,,,,1  sepanjan
+,,,,2,1,,3 kan itu.
+,,,,,,,2 tarik dengan
+,,,,,,,1 eninggal
+,,,2,1 san dengan 
+2,1,,1 kalian tidak
+,,,,2,,1  berusia
+,,,,,,2,1  air m
+,,,,,1,2  pene
+,3 layla 
+4 nyala
+1,2 sini, 
+,,,,1 da wak
+,,,,1,,1,1  bu
+,,,,,3,1  maksud
+,,,,,,,1 ambut
+4 mene
+,,,,20,2,3 p.
+1,,,,,,,1 akhir p
+,,,,1,,1 k c
+,7 aku pergi ke
+,4 belajar 
+2,1 saya bisa me
+,,,,,,,4 aks
+,,,,,2 a warna
+,,,,,1 erasa sep
+,,,,,2  untuk melak
+,,,,4  akan pergi 
+,,,,,,,2 u kala
+1,3 tangan 
+,,,,,,,2 api ak
+7 beran
+3 sih 
+1,3 ternyata 
+,,,,,1,,1 ue.
+1,2 saya selalu 
+,1 hungaria
+,,,,,,,3 ikir bahwa 
+,3 apapun yang
+,,,3,,,2 da, 
+,,,,3 u pergi
+1,1,,2 meja 
+,,,,,1 aupun
+,7 mary 
+2,,,1 kali lagi
+,,,,2  lupa men
+,,,,,,,2 om be
+,,3,,1,1  apa yang 
+8 kenal.
+,,,,1,,1  cara me
+ emat
+,,,,2  memot
+,,,1,3 mbat
+,2 ia mem
+,,1,,2  hu
+,,2,,1  kamu mau 
+,,,,1,1,1  kons
+,,,,,,4  tiga
+3 acara 
+1,,,,1 ara 
+,1,,,,,,2 berat 
+,,,,3 ki itu 
+2,,,,1 pah
+4,,,1 jauh 
+,,,,,,,1 ang bena
+,,,,,,,4 und
+,,,,,1,,1 arang
+1 bisa ber
+,,,1 intern
+,,,2,,,,1 lati
+,,,,,,3 sah.
+1,,,2 mener
+,,,,3,1,1  memiliki p
+,,,,,1,3,2 alnya.
+,,3,,,1,,1  selamat
+,,,,2 mbut 
+,,,,1  tahu meng
+,,,,2,,,1 lapan
+,4 tom te
+1,2 mera
+,,,,2,,1  yang menye
+,,,,,,1 ah menu
+3 berha
+,,,,1,,3,1 an lebih 
+,5 rambutnya
+,,,,,,,3 elas
+1,,,,,,4 makan?
+,3 apa kamu m
+2,1 tidaklah 
+,,,,,1 ah seo
+1,1 buku-buku 
+,1 mengubah 
+,,,3,,,2 dakan
+,,,,,3,1  yang le
+2 apa yang 
+1,2 aku harus me
+,1,,1 banget
+,,,,,1,4 ku meng
+5 kamu makan 
+ pernahkah ka
+,,,,2,1  menyia
+2,1 ia meny
+1,,,,,3 urat.
+,2 sudah tidak 
+,,,,,1,,1 an na
+,4 aku memberi
+,,,,2,2,1 h adalah 
+,,,,,2  jang
+2,1,,2 bagus 
+,,,,,2,,1 esta 
+,,,,,,,2 emikir
+,1,,2 gara
+  menemb
+,,,,,1,2,1  tersebut 
+,,4,,1  tolong 
+,,,1,1,,2,3 n?
+,,,,1,2,2  dapur.
+,,,,2,,,2 hkan.
+3,,,,,,1,1 yah.
+1,1,,,,,1,1 tap
+,,,,1,1,2  ti
+2,,,1 makan pa
+,,,,,1,3  tidak ak
+,,,,,,1,2 a?" "
+,,,,,3 rakt
+,,,,,,2 estor
+,,,,,,,1 uk k
+3,1 banyak k
+,,,2,,,,2 if
+,,,,,,,2 ng ja
+,,,,2,1,3  mu
+1 inggris
+,,,,,,,3 embut
+,,,1,,2 omor
+,2,,1 sekali
+,,,,,,,1 iversitas
+3 inggris.
+,,,,,2,,1 is yang 
+,,,,,,,2 ukai
+,,,,,,,3 us meng
+,,,,,,2 umbuh
+,,,,2,,2  yang ta
+,,,,,,2,2  ha
+8 tidak.
+,,,,3,1  melihat ke
+,2,,,,,,1 api 
+,,,,,1 oron
+,,,,,,,1 a harus be
+,,,,,,1 elepon 
+,,,1,,,,1  menyelam
+,,,,3,,1 r dan 
+,,,,2,1  bukan p
+,,,,,,,3 raf
+1,2 kera
+,,,1,2,2  l
+,,,,1,,,2 tan,
+,,,,,,,2  selam
+,4 cinta 
+,2 yang tom 
+,,1,,2  ada apa
+,,,,,1  siapa yang 
+,,,,,,,3 gram 
+,,,,1,3,2,1  an
+,,,,,,,1 edang ti
+,,,1,,,,6 0.
+,,,,,,1,2  di pa
+,,,,,2 ang anak
+3,,,,,,,1 pengh
+,,,,3,,,1  adalah ibu
+,,,1,1,1  anda mem
+1 beruntun
+1,,,,,1 huja
+,3 dia mer
+,,,,,,,2 elap.
+,2 berteriak
+,,,,,,,1 bahasa ingg
+,,,,,,1 erima ka
+,,,,2,,2  ra
+,7 kamu suka 
+,,,,3 rian.
+,,,,2 ng tan
+,3 ini mem
+3 tom 
+ rgi ke sana.
+,,,,2,1 i minum
+,3 dia be
+,,,,3,1,2,2 , apakah 
+1 hujannya 
+2,4 negara 
+,,,,,2 imana kal
+4,,,,,,,5 jalan.
+,1,,1 pagi ini
+,,,,,,2 ci mobil
+1,,,,,,,1 entar
+,,,,2,,,2 ta 
+,,,,,,,1 engirim
+3,,,,,,,1 sal
+1 aku telah me
+,,,,,1,1,2  di luar 
+,,,,,1,3  susu 
+,,,,1,1,,1 , ia 
+2,1 makan malam 
+1,2 di s
+,3 di kamar
+1 yang ingin k
+,,,,2,,,1 ikan diri
+,,,,1,,2 an suka
+,,,,,1 endal
+,1 orang kanad
+,,,,,,1 ami sedang m
+,,,,1,2,,1 an ini?
+1,2,,,,,,1 adalah
+,,,,1,,1,1 an mar
+,,,,1,1,1 an oleh
+1,1 ajari 
+,,,,,,,1 konomi
+,,,,,,3,1 ton?
+,,,,2,,1  yang kamu k
+,,,,1,2  mencu
+,,,,,,2  turki
+,,,1 pikiran
+,,,,,,1 ng ce
+,,,,,,,3 ongkok
+,,,,3,,1  dengan apa
+,,,,,1 pelajari bah
+1,2 perbaik
+,,,,,2,1  pergi se
+2,1 ada s
+,,,1,,,1 dingan 
+1 esok ak
+,,,,1,,2  pakai
+4 informasi 
+,3 tom masih 
+,,,,1,4,,1 iku.
+,,,,2  sam
+1 sedang tidur
+,,,,,,,2 ayung
+,,,,3,,1 go 
+,,,,1,1  boleh men
+,,,,,,1 uk bela
+,,,,,,,1 enginap
+,,,,1,1,1  lebih c
+,,,,,,1 uatu 
+,,,,,2,1  tahu ke
+,,,,,,,2 entin
+,,,1,1,4,3 ko.
+,,,,,2,3 akmu
+,,,,,3 an pr
+,,,,,,,3 antun
+,,,,,,,1 ahu saya
+,,,,,,,3 ak makan
+,,,,,,,1 emesan
+,,,,2 in de
+,,,,,,1,2  ri
+,,,1,,,,2 on 
+,3 kapan t
+2 ia tahu
+1,2 ketika di
+,,,,5,,1,1 pu.
+,,,,,,,1  kuc
+,,,,6,1  dapat 
+,,,,,,,1 uh m
+,,,,,1 embang
+,,,,,,,2 ang kau 
+2 tahu tom 
+,,,,1,,1  akan mela
+,,,,1,1,1,1 ang?
+1,3 apakah ini
+,2 jerman
+4 tuh.
+,,,,,,2,1  kala
+,,,,,1,1,1  sup
+,1,,,,1,1 bunuh 
+1,2 cuaca 
+,1,,,,,,1 kaki 
+,,,,2,,1 n pa
+,,,,,1 onton
+,,,,,,2  untuk menj
+,,,3,,,,1 a dan 
+,,,1,,,,3 lukan
+,,,,2,,,1 lia.
+2,,,,,1 sung
+,,,,,,,2 cis 
+,,,,,2 kirkan 
+,,,1,1,,1,1 a itu.
+,,,,,,,2 erbuk
+,,,,,,,3 ikasi
+3,1 jalan yang
+,,,1,2,,1,1 m di
+,,,,3,,1 mu juga
+,,,,2 rjan
+,,,,,,5 duk.
+1,1 untuk meng
+,,,,,,,2 adi?
+2 risik
+,2 bernyanyi
+2,2 ia memiliki 
+,,,,,2  menghin
+1,2 bahasa per
+,,,2,1,1,4 . dia
+ a inggris
+,3 dia mene
+,,,,,1,3 lah kami
+,,,,1,,,1 ang b
+1,,,,,2 iden
+,3 sangat 
+,,,,,,,4 ulkan 
+1,,,,,,,2 ikan l
+ lah membua
+,,,,,3  suka dengan
+,,,,,,2,1 dam
+,,,,,2 eranc
+,,,,2,2  berpikir 
+,1 mencintai
+,,,,4,2,,3 anku
+,,,1,,,1,1 osi
+1,,,1 mar
+9,,,,,1 apel.
+,,,,,5,,2 ung.
+,,,,,,2 elayan
+,,,,,,2 ofe
+,,,,2,1 latan
+,,,,,1,,1 andung
+,,,,,,2 k in
+,,,,,,,3 diri dari
+,,,,1,1,,1 i dia.
+,2,,1 tom mengi
+7 kerja.
+,1,,,1,1 kit
+1,1 ia g
+,,,,,,,1 aya tidak t
+,,,2 ah tidak
+,,,,,,2 ang hari
+1,1 garam
+4 berf
+,,,,1,,,1  yang menge
+1,2 pada pukul 
+,,,,,1 an pekerjaa
+,,,,2 m apa
+2 pada ka
+1 pustaka
+,,,,,,,1 indonesia.
+,,,,4,1  yang t
+,,,,4,,,2 t!
+,,,,,,2 ka ku
+,,,1,,1,1,1  apartemen
+,,,,,2,,1  berjanji 
+,,,,1,1,1  di toko 
+,,,,1,1,,1  jenis 
+1,,,,,1 gunakan 
+3,1 lagu 
+,,,1 rena dia
+,,,2 arik.
+,3 aku benci
+,,,,,,1  york
+2,1 karena ke
+,,,,1 h tela
+,,,,1  menyemb
+,,,,,,1 ang mengg
+,,,,,1,2,3 i dengan 
+,,,,,,1,1 a diri
+,,,,,,,2 a menyala
+,,,,,,,2 an anak
+2 gu
+,,,,,2,,2 arian
+1 mary tidak 
+,,,,2,,,1  di su
+,,3,,,,,1  aku harus
+,,,,,1,,2 udi.
+,,,,,1,1,1 kan wa
+,,,2,,,,1 led
+,1 sarapan
+,,,,,2 an pr
+  percaya pad
+,,,2,,,1  eropa 
+,,,2,,,1  lantai 
+,,,,,1,2  terbaik 
+3 janji 
+,,,,,2  bisa membe
+,,,,,1  bisa membu
+,,,,,,,2 erbai
+,,,,,2  dalam baha
+,,,,,1,2 a yang 
+1,,,1 semak
+,,,,5 k di
+1 saya punya
+,,,,2,,1,2 ki.
+,,,,,,1,2 apan.
+,,,,1,,1,1 kan kepada
+,,,1 mana-mana
+,,,,2  membeli bu
+,,,,,2,3,3 ia?
+,,,,1,,,2 uan 
+,,,,,,,2 yi.
+4,1 hidupnya
+,2 ada b
+2,,,,,,,3 ub
+,1,,,,,1 ia t
+1 bersel
+,,,,,,,3 linya.
+,,,,,1 ah ko
+,1 yunani
+,,,,,,1 nar-b
+,,,,,1 imana cara
+,,,,1,2,1,2  siang.
+,,,,,1,,2 eta
+,,2,,,1  tanya
+,4 pria itu 
+,,,,1,3,4,2 ku, 
+,,,,,,2  pernah meng
+2,1 aku butuh
+,,,,1,,3,1 kan tom
+,,,,,2,,1 kan pen
+,,,,,,2 etap
+,,,1,,,4 mana?
+3,1 kedu
+,2 tidak se
+,,,,,1  tinggi d
+,,,,,,3 ling 
+,,,,,,,4 tus.
+,,,3,2,1,1,1 m?
+ tidak mengen
+,,,,2,,,8 f.
+,,,,,,1 ndir
+,,,,,,,2 emuda
+,,,,,,,3 berg
+ ang terjadi
+,6 tom ke
+,,,,1,2  terpa
+,,,,,2,2 , kar
+ ongk
+,,,2,,1  perm
+1 arena 
+,,,,2,,,1  ar
+,,,,,,,1 i peker
+,,,,,1  mengerja
+1,1 di hari 
+,,,,1,,1,1 g adalah 
+2 umat
+1 aja y
+2,,,,,1 lam
+1 tidak tahu a
+,,1,,,,2  cuci
+2,,,1 raja 
+1,2 apa kita 
+,,,1,2  r
+1,,,1 langa
+,,,,,,,2 rogr
+ itu ha
+,,,,2,,2,1  tom dan 
+ s pada 
+1,,,,,,,4 ok?
+1,,,,,1,,2 ikannya.
+,,,,,,1 a mendapat
+,,,,,,,1 ah m
+,1,,,,,1 tarik
+,,,,,,,2 untukk
+2,,,1 tengah 
+,,,,,1,1  bioskop
+,,,,2 lam 
+,,,,1,,1,3 s 
+,,,,1,,1,3 anmu?
+,,,,,1,1  kami k
+,,,,1,2,1 nya mem
+3 temannya
+,,,,,2,,1 an g
+,,,,,,,2  yang terl
+ erbatasan
+,,,,1,,,2 t saya 
+2 sekara
+,,,,3,,3,1 ku dengan 
+1,3 baik, 
+,,,,2  memasuk
+,,,,,,,2 rono
+,,,,,,2,1 an kita
+,2,,1 tom selalu 
+,,,,2  kopi 
+2,,,1 planet 
+,,,,2 ngan mereka
+,,,,,1  mampu me
+,,,,,,,3 inf
+,,,,,2,1  saya,
+3,,,,1 asa.
+,,,,,2 erba
+,,,,1,,1,1  kita di
+,,,,2 nggalkan
+,,1,,1,,1  kenapa 
+,,,,,1,2,1  dan per
+,,,,2,1 i dunia.
+,,,,,,,3 pero
+,2 ada satu
+1,2 itu ta
+,,,1,2,3,,1 i!
+,,,,1,1,1 nya di mana
+,,,,,1,1 i buk
+,1 benar-benar
+ ah ber
+,,,,1,1,1  yang dik
+1,,,,,,2 dek
+1,3 apa ke
+1,1,,1 ya, dia 
+,,,,,,,1 imat ini
+,,,2,1 lisa
+,,,1,1,,1  amerika 
+,,,1,,,2  boston 
+,,,,1,,2  gadis
+,,,,2,1  merasa t
+1,2 ia men
+,,,1,,,,2 kir
+,,,,,,2 jing.
+,,,,3 ng aku
+,,,,,3,,1 alah.
+1,2 guru 
+,2 sepanjang 
+4 bangun 
+,,,,2 manis
+,3,,,,1 aku ka
+13,,,1 waktu.
+2,1 bersa
+2 seperti k
+,,,2,,,,1 iwa
+2,1 kepu
+,,,,,1,,1 ing men
+,,1,,1  itu bukan
+,1,,,,1 otor
+,,,,,,,1  semacam 
+,,,,,1  tenta
+,,,,,,1,1  menyela
+,,,,,1,1,1  adikku
+,,,,,,,2 a prancis?
+ a b
+,,,1 rmain tenis 
+1,,,,,1 bentu
+,,,3 rah
+,,,,,1,1 asah
+,,,,,2,,1 i jepang
+,2 ini ka
+ aja m
+,,,,1 i, ka
+1,1 dia mel
+1,1 tenis
+,,,3,1 tnya?
+,,,,1  untuk m
+  mempunyai
+,,,,,,,1 ang-b
+,1 kehabisan 
+,,,1 mengetahui
+,,,,,,1 emann
+,,,,,,2 vor
+,,,,,,2  penj
+,,,3 coc
+,,,,,1,,1 a adalah m
+,,,,2,1 kan waktu
+,,,,,2,1,1 ot.
+,,,2 lapo
+,,,1,2 bu, 
+,,,,1 ngan an
+,,,,1  lakukan.
+,,,,1,1,1  v
+2 itu sa
+,,,,,,2 cang.
+,,,2 bahasa es
+,,,,,,,1 ami t
+,1 perjalanan
+,,,,,3,,1 i mary.
+,,,,2,1,1,1 , kami 
+,3 tom akan 
+,2 jika di
+,,,1,1,,,2  co
+1 ingin ka
+,,,,,,,3 ranka
+,,,,,,1 aparte
+,3 aku sedang m
+,,,,1,1  menyer
+,3 keluarganya
+,,,,3  tidak berp
+1,,,,,,,1 umb
+,,,,,1 enggela
+,,,,1,2  yang besar
+,,,,3 yakan 
+,,,,,,2  put
+,,,,,2,1,4  dik
+,,5  aku tidak
+,2 apakah kali
+ kebera
+,,,2 dak di 
+,,,1,1,,1,1  ger
+,,,,3  menangis 
+,,,,,,,1  di tempa
+,,,,,,3  tidak men
+,,,,2,1  menjadi pe
+,,,,1,1,,1  atau k
+,,,,1 ndela
+,,,,,,,1 u sama se
+1,,,,1,1 pun yang 
+,,,,,1 akan sesuatu
+,,,,,,,3 u, 
+1,2 kamu pa
+1,1 dengan pen
+,,,,,,1 annya ter
+,,,,,,,2 erman
+2,,,,,1 ia telah
+2 tenga
+,,,,,,2  sibuk
+,,,,,2 ang per
+,,,,2,2,1  guru.
+,,,,,2 c
+,1,,,,,,2 apa hari
+,,,,,,1,1 jung
+1,1 musim
+3 pada mary.
+,,,,1,1,1,1 i pada 
+1,1 dari l
+,,,,,1 unya teman
+,,2,,1  ada yang
+,2 isla
+,2 ia selalu 
+1 tidak bisa m
+,,,,,2  bisa menye
+,,,,1  kali kamu 
+,,1,,1  meski
+,,,,,2  samping
+,,,,,,,2 angkap 
+,,,,,2 ering 
+2,1 aku bertemu 
+,,,,,,1,2  ini mem
+,1 tidur 
+,,,,3  saran
+,4 ayah saya 
+,,,,1,1,1,1 kan se
+,,,,2 m b
+,,,,,,1  cara m
+,1,,1 memp
+,,,,2,3,1,1 , t
+,,,,2,,1  orang 
+1,2 ada u
+,,,,,,,3 ian, 
+,,,,,,,2 amaian
+,,,,,1 erjaan.
+,,,,,1,3  m
+,,,,,1,2 kan buku
+,,,,,,2  di bandar
+1 yang sangat 
+2 kita bisa me
+,,,,,,2 aya se
+,,,,2,1  makan s
+,,,,,1 pa ad
+,,,,2,1  berbahasa 
+,,,,,2,,1  yang c
+,4 apakah ada
+,3 dia pu
+,,,1,1,,,1  ne
+,,,,1,2 il 
+,,,,,,,2 erul
+ seorang wani
+1,,,,,,,1 main di 
+3,,,,,,,2 alam.
+,,,,,2 ayangkan
+,3 dia ja
+,,,,,1,,2 an yang ter
+3 diha
+,,,,2  sering m
+1,1 dia akan m
+,,,,1,1  orang yang
+,,,,,4  negeri.
+2,,,,,,,2 ajar.
+,1 lakukan sesu
+,,,,,2,,1 ik, 
+,,,,,,1 k perna
+,,,,,,,2 uh 
+,,,2,,,1  australia 
+,,,,,1  lelah
+,,,,,4  dij
+,,,1,1 n k
+,,,,,,,2 usi
+,4 apa p
+,,,,,1 emeri
+,,,,,,,2 ing itu 
+,,,,1,1,1  kalau kamu 
+,3 itulah
+,,,2,,,1 dap
+1,,,,1,1 ikat 
+2,,,,,,,1 keku
+,,,,2,,,1 u itu 
+,,,,2,,,1  tak t
+,,,,4  mengin
+,,,,,2 akan makanan
+,,,,,,,1 rbit
+,,,,1,1 rib
+,,,,4,1,1 ku yang
+,,,,,3,,1  sen
+,,,,,1,,2 ir ke
+,,,,,,3  sepe
+,,,2 eting
+,,,,,,,2 atakan 
+,,,,,,,1 enarnya.
+1,1 di dekat s
+,,,,,,1,2  7
+,,,,,2,,1  serius
+,,,,2,,,2  sungguh
+,,,,,,1,2 kan lebih
+ kau bisa m
+,,,,4 ku tentang 
+,,5  jangan 
+,,,,,1,,1  yang berb
+,3 apa a
+,,,,,,,3 awah
+,,,,,,3 apapun.
+,,,,,,,1 an mel
+,,,,1,,1  saya bi
+,,,,,4 uat 
+1,1 mencium
+,,,,1,1  untuk mela
+,3 mereka akan 
+,,,,,1,,1  oleh p
+,,,,,1 eras
+,,,,,1,,2  kar
+,,,,2,1,,2 iku 
+1,1 bertanya
+1,2 apa kalian
+,2 pasar
+,3 kapan 
+,,,,,,6 adakan
+3 nyata
+,1 halaman 
+2 bunyi 
+,,,,,,,2 eberang 
+,,,,,,2 mbol 
+,2 memerlukan 
+,,,,,2 ocok 
+1,1 siang 
+,,,,2 kses
+,,,,,1,1 entang 
+,,,,,,,1 anah 
+,,,,,2,,1  cantik
+,,,,2  di bu
+,2 saya ingin m
+,,,,,1,1 ai itu
+,,,,2 langan
+,,,,2  mengik
+1,1 tanganmu
+,,,,,1  haru
+,,,,,,1,1 nal.
+,,,,,,3 nya ka
+1,,,,,,2 persi
+ epon
+,,,,,1,1  itu m
+,,,,,1,1,1  lebih m
+ enemu
+,,,2,1,1 rika.
+,,,,1,1  masih be
+,,,,,,,2  tiga pu
+1 menger
+,,,,,,1 a untuk ber
+,1,,2 tom lebih
+,,,,1,,1,1  apel
+3 novel 
+,,,,,1  terus m
+2 main p
+,,,,1  tumb
+,,,,,2  dengan m
+,,,,1,3  memp
+2 dari ma
+,,,,3,,,1 an besar
+,,,,1,1,1,1 i saya
+,,,,,,1 ergi 
+,,,,1  mendi
+,,,,,4 an lagi
+,,,,,,,1 ut saya
+3 sibuk 
+2,1 ibunya 
+,,,1 t san
+,,,,,,,4  ini ter
+,,,,,,,1 baik-baik
+,,,,,1,1,1 nya, dia 
+,,,,1,,,1 in kamu 
+,1 bersama 
+,1,,,,,,1 ia pe
+,,,,,,,1 ki a
+1,,,1,,,,1 erat.
+,,,,1,,,2 an s
+,1,,,,,,1 car
+,,,,,,1,1  jum
+,,,,,1,1  bisa te
+25,,,,1 kamu.
+,,,,1,1,2  menunggu di
+,,,,,3 ta ke
+,,,,1,2,1  dengan se
+,,,,,,1 pat h
+,,,,1,4,1  terke
+,,,,,,,2 eten
+,,,,,4,,1 an tom.
+1 tidak bisa p
+4 nada
+2 kecuali 
+2,1 kamu da
+,,,,,1,,1 engg
+,,,,,1,1,4 nya tom
+3 sangat men
+1,1 sebuah s
+,,,,2,1,3,1  tom, 
+3 mat
+,,,,,2,1  ini h
+  ingin be
+1,,,,,,1 jela
+,,,2 ruma
+,,,,1,2,1  bukan?
+,,,,3  telah m
+,1 menyerah
+,,,,,,,2 ang dan
+,,,,,1 alah h
+1,,,2 cep
+,,,,1  miri
+,,,,1,2,4 ku!
+,,,,1 ngkan k
+,,,,1  namun 
+,,,,,,,2 amping 
+1,1 berarti 
+,,,,,,,2 enjual 
+,,,,,1,1 las 
+,,,1,,,,1 kat ke
+,2 seseorang me
+1,1 merokok 
+,,,,,,2  dalam mo
+,,,1,,2,,1 an, 
+,,,,2,1,1 nya men
+1,1 manga
+,3 ada per
+,,,,1,,,1 an v
+,,,1 dua ka
+3 perh
+,,,,2 i bahwa 
+,,,1,,,,1  pr
+,,,,,1 ons
+2,1 seseorang 
+,,,,,1,,1 at meny
+,,,,,,,2 bias
+,,,,,3 aling
+,,,,2 ngnya
+,,,,1,1,1 kan r
+,2 pemer
+,,,1,,,3 a tidak
+,,,,2  bergun
+,,,1,,,,1 susah 
+,,,,,1,,2 an p
+,,,,1,,,1 rid
+,,,,,2 i diri
+,,,,,1,,1 an anda
+,,,1 nakan di 
+,,,,,3 an kepada 
+,,,,,1,1,2  kalimat
+,1 tom m
+,3 kami di
+,2 kembali ke
+,,,,,1,1  samb
+,,,,2 an orang 
+,,,,,,1 k k
+ leb
+1,1 polisi men
+,2 apa saja
+,,,,,2 an komp
+,,,,,,2,1 am, 
+,,,,1,,1 kan d
+,,,,2,,,2 un 
+,,,,,1,,1 an pis
+,,,,3  de
+,,,,1,1,1  su
+,,,,,,3 hannya.
+ benci 
+1,,,,,,1 gug
+,,,5 nyalah
+3 pengu
+,,,,,,2,2 i dan 
+,,,,,1 eda
+,,,,,1,1  yu
+2,1 ia menjadi 
+,,,,1,1,1  kecil 
+,,,,1,,,1 lum
+1,,,2,1,,,1 h, 
+,,,,1,,1  di ba
+2,2 ia di
+,,,,1,,5 ul.
+,2 tom menu
+7 aku yang
+2,2,,1 saya ter
+,,,,,1,,1  dapat me
+,,,,1,,1  par
+2 mau makan 
+,,,1 njang.
+,,,,1,,,1 vid
+,,,3 jamkan
+,1 selesai.
+ bicara bahas
+,,,,1,1  telah mem
+,1,,,,,2 temukan 
+,4 kami ter
+1,1 burung 
+5,1 kenya
+,,,,,2  bosan
+,1 datanglah 
+,,,,,3,1 mu ber
+,,,1,1,,,1 pal
+,1 apa pun
+,,,,1,1,1  ko
+,,,,,2  bunga
+,,,,,1,1 nya tidak 
+,2 itu ke
+,,,,3  yang telah
+,,,,5  tidak mau 
+,,,,,,1,1  lagu 
+,,,,,2 elilingi 
+,,,,,,3 s,
+,,,,,2  keru
+,,,,,,1,1 a tidak 
+,,,,,,,3 , c
+,,,,,,1,2 at-
+,2 tambahkan 
+,,,,,1 matika.
+,,,,,,,1 . dia 
+,,,,1 gaimana cara
+,,,,,1,1 an le
+,,,,1,,,1  seratus
+,,,,,1,1  mengo
+,,,,,,1,1 k kecil
+,,,,2,,1,1 ap.
+,,,,,,1 kah saya 
+,,,,1,,1  bal
+,,,,,,,2 od
+,,,,,,1,1 pisa
+1,,,1 orang pun
+1,,,,2 kan, 
+,,,,1,,,1 l?
+1,1 seorang pen
+3,,,,4 lihat.
+,,,,1,1,1,2 ku ke
+3 arah.
+,,,,,,2  janji
+,1,,1 maria 
+,,,1,3 k-
+1,1 kore
+,,,,,,,1 ah negara
+,,,,,2 annya se
+1,1 kau m
+,,,,3 but 
+,,,,2 sa men
+,,,,1,,,1 perma
+,,,,1,,1  sebuah pe
+,,,,1  di m
+,,,,3 suh
+,,,1,1 n 
+ engac
+,,,,1,1  tangan 
+,,,,1,,1  hanya 
+ enyelamatkan
+1 ada r
+1,,,,,,,1 gam
+,,,,,2  tom ada
+,,,,,1  sembilan
+,,,,,,,1 embur
+,,,,,,,2 oki
+,,,,,,2  gar
+,,,,,2  sera
+,,,,1,,1  saja aku 
+,,,,1,3 s ini
+ eninggalkan 
+ kan ta
+,,,,,,2 terk
+ eras.
+,,,2 tapi aku
+ erenang
+,,,1 makan nasi
+,4 dia sangat
+,,,,,,1 rangan 
+,,,,,2 akh
+2 gitu 
+3 akan ber
+,,,,,,2  indah
+,,,,1,1  bermain s
+,,,1 rang la
+,,,,,,,1 ahannya.
+1 butuh b
+ alah me
+,,,,,,,1 k pen
+,1 ed
+,,,,1  tidak mau m
+,,,,,1,,1 is, 
+,,,,,,,2 ic
+,,,,,1,1 , di 
+,,,,1 an ka
+,,,,,,1,1 nya bisa 
+,,,,,3 or 
+,,,,,,1  sebuah k
+,1,,1 lihat ke
+,,,1 ngan yang
+,1 seperti
+,,,,,2  diba
+,,,,,1,1 at yang 
+,,,,2 rkas
+  dapat m
+ tom akan m
+,,,,,,,1 kela
+,,,,,2 erbatas
+,,,1 mah.
+1,,,,,1 sek
+,,,,1 n film
+ erburu
+2 telepon 
+,,,,,1  mulai me
+,,,,,1 nya te
+,,,,,,,1 dapat p
+,,,,1 nggal
+,,,,,,,1 nder
+,,,,,,1  dengan t
+,,,,,,,1 annya b
+ m a
+,,,,,,,1 endengar
+,,,,,,1 jadi seorang
+,,,,,,,2 adak
+ ini tidak m
+ tidur se
+,1 mencintai 
+,,,,,2,,1 ta yang
+ erangka
+ rlan
+ langga
+,,,,,,,1 atang
+3,1 makanan 
+ hidu
+1 bahasa 
+,,,,1 skus
+,,,,,1 ak suka 
+,1 rusia 
+,,,1 nggu
+ uhkan
+,,,,,,1 ang h
+  mary m
+,,,,,,,1 akat 
+1 untuk tidak 
+,,,,,1 ono
+ eekor kucing
+,,,,,,1  biaya
+ yaran
+,,,1 lehkan
+,,,,,,1 dang s
+,,,,,,1  apa yang i
+ bisa me
+,,,,,,,1 ing di 
+,,,,,,,1 0 me
+,,,,,,,1  untu
+  baru saja m
+1 ente
+,,,,1 yes
+ tom tidak pe
+ oco
+ buah k
+ bisa men
+  taksi
+,1 aku akan m
+1 restoran 
+,,,,,,1  perl
+,1 memang 
+ ng saya 
+,,,,,,1 kah kamu 
+ mente
+,,,,,2 an baik
+,1 mary sedang 
+  pindah ke 
+  sedang mem
+  bek
+ al bersama
+,,,1 bisi
+,,,,,1 i seorang 
+,,,,,,,1 rat 
+,1 pergi ke
+ dua h
+ dio
+,,,,,,1 , m
+,1 bisa di
+  pert
+,,,1 tidur.
+  adalah sebu
+  bangun pa
+  cuacanya 
+  harus belaj
+  pener
+  terbuat dar
+ a u
+ ah rum
+ ah yang 
+ ahir d
+ air d
+ ak mau me
+ akah 
+ akan me
+ aku belum pe
+ aku tidak ma
+ an dar
+ ana kita 
+ ang berh
+ ang c
+ atis
+ atu te
+ aya ra
+ berapa banya
+ bermain teni
+ bisa b
+ da tahu
+ ebu
+ ekuat
+ elajaran 
+ elakukan ini
+ elakukannya.
+ emam
+ embicara
+ encoba untuk
+ enyera
+ erap
+ erapa banyak
+ erjem
+ ersik
+ i aka
+ i atas meja.
+ ia memili
+ icara bahasa
+ ihat seperti
+ ihatmu
+ ilangan 
+ ingin menjad
+ itu ada d
+ jus 
+ kapan kam
+ lalu banyak 
+ mary t
+ menye
+ menyelamatka
+ ng melihat
+ ng mendengar
+ om itu 
+ percaya 
+ rnah melihat
+ seekor kuci
+ t datang di 
+ tapi saya ti
+ temu denganm
+ tidak ada ya
+ u lakukan
+ u mau m
+ udah selesai
+ ungkin tidak
+ unya yang

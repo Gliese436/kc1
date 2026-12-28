@@ -374,7 +374,7 @@ type BatchMessage struct {
 const (
 	batchMagic0 = 'K'
 	batchMagic1 = 'C'
-	batchVer    = 2 // 2: folded Chinese and packed metadata
+	batchVer    = 3 // 2: packed metadata and English and Japanese models, 3: models for 13 languages
 )
 
 // EncodeBatch packs multiple short chat messages into a single compressed binary
@@ -394,7 +394,7 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 	header = binary.AppendVarint(header, baseSec)
 
 	bw := &bitWriter{}
-	bw.WriteBits(uint32(defaultCtx&7), 3)
+	bw.WriteBits(uint32(defaultCtx&15), 4)
 
 	prevSec := baseSec
 	for i, m := range msgs {
@@ -436,8 +436,7 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 		writeID(bw, m.ID)
 
 		if !sameSender {
-			writeVarBits(bw, uint32(utf8.RuneCountInString(m.User)))
-			c.encodeMessage(bw, CtxLatin, m.User)
+			c.encodeMessage(bw, CtxLatin, m.User, true)
 			writeCountry(bw, m.Country)
 			genderCodes.write(bw, m.Gender)
 			ageCodes.write(bw, m.Age)
@@ -447,11 +446,8 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 			writeVarBits(bw, uint32(*m.Wait))
 		}
 
-		// Compress text body and prefix with rune count so multiple messages
-		// share one bit stream without per-message byte-alignment padding!
-		runeCount := utf8.RuneCountInString(m.Text)
-		writeVarBits(bw, uint32(runeCount))
-		c.encodeMessage(bw, langCtx(m.Lang, defaultCtx), m.Text)
+		// All messages share one bit stream, without padding between them.
+		c.encodeMessage(bw, langCtx(m.Lang, defaultCtx), m.Text, true)
 	}
 
 	body := bw.FinishAllOnes()
@@ -482,7 +478,7 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 	pos += n
 
 	br := newBitReader(data[pos:])
-	ctxBits, err := br.ReadBits(3)
+	ctxBits, err := br.ReadBits(4)
 	if err != nil {
 		return nil, err
 	}
@@ -537,11 +533,7 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 			prev := out[len(out)-1]
 			user, country, gender, age, lang = prev.User, prev.Country, prev.Gender, prev.Age, prev.Lang
 		} else {
-			userRunes, err := readVarBits(br)
-			if err != nil {
-				return nil, err
-			}
-			if user, err = c.decodeMessage(br, CtxLatin, int(userRunes)); err != nil {
+			if user, err = c.decodeMessage(br, CtxLatin, true); err != nil {
 				return nil, err
 			}
 			if country, err = readCountry(br); err != nil {
@@ -568,11 +560,7 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 			waitPtr = &w
 		}
 
-		runeCount, err := readVarBits(br)
-		if err != nil {
-			return nil, err
-		}
-		txt, err := c.decodeMessage(br, langCtx(lang, defaultCtx), int(runeCount))
+		txt, err := c.decodeMessage(br, langCtx(lang, defaultCtx), true)
 		if err != nil {
 			return nil, err
 		}

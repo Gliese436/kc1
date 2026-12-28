@@ -42,22 +42,12 @@ func (c enumCodec) read(r *bitReader) (string, error) {
 	return c.values[v], nil
 }
 
-// langCtx is the table a message in lang starts in, which spares it a switch.
+// langCtx is the context of a message in lang, or fallback if that is not known.
 func langCtx(lang string, fallback int) int {
-	switch lang {
-	case "":
+	if lang == "" {
 		return fallback
-	case "ko":
-		return CtxKo
-	case "zh", "zh-TW":
-		return CtxHanja
-	case "en":
-		return CtxEnglish
-	case "ja":
-		return CtxJapanese
-	default:
-		return CtxLatin
 	}
+	return CtxFor(lang)
 }
 
 // parseUUID accepts only the form String gives back: lowercase, with hyphens.

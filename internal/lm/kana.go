@@ -88,5 +88,5 @@ func markTable(base, prev rune, katakana bool) int {
 			variant += 2
 		}
 	}
-	return Classes + int(base-kanaFirst)*4 + variant
+	return MarkTables + int(base-kanaFirst)*4 + variant
 }
