@@ -1,0 +1,4247 @@
+0 5599 1746 905 
+4 305 0 89 
+2 32 30 58 
+0 0 28027 4068  
+0 7 4075 64 !
+1723 801 741 2224 "
+0 3 0 0 #
+1 127 0 1 $
+0 0 0 111 %
+0 9 6 0 &
+12 151 726 49 '
+0 199 1 0 (
+0 0 168 37 )
+0 0 0 0 *
+0 3 8 5 +
+0 0 2355 274 ,
+0 128 4202 137 -
+0 36 100470 1755 .
+0 290 25 20 /
+0 18 2 3029 0
+7 1127 15 594 1
+11 1213 11 367 2
+2 330 9 717 3
+2 185 5 282 4
+3 177 3 366 5
+1 128 3 276 6
+1 128 2 229 7
+2 108 0 308 8
+3 100 3 648 9
+0 2 708 369 :
+0 0 790 11 ;
+0 0 0 0 <
+0 4 0 0 =
+0 0 0 0 >
+0 2 24256 90 ?
+0 0 1 2 @
+0 0 0 0 A
+0 0 0 0 B
+0 0 0 0 C
+0 0 0 0 D
+0 0 0 0 E
+0 0 0 0 F
+0 0 0 0 G
+0 0 0 0 H
+0 0 0 0 I
+0 0 0 0 J
+0 0 0 0 K
+0 0 0 0 L
+0 0 0 0 M
+0 0 0 0 N
+0 0 0 0 O
+0 0 0 0 P
+0 0 0 0 Q
+0 0 0 0 R
+0 0 0 0 S
+0 0 0 0 T
+0 0 0 0 U
+0 0 0 0 V
+0 0 0 0 W
+0 0 0 0 X
+0 0 0 0 Y
+0 0 0 0 Z
+0 8 0 0 [
+0 0 0 0 \
+0 0 6 2 ]
+0 0 0 0 ^
+0 0 0 0 _
+0 0 0 0 `
+455 6445 2796 338 a
+241 1225 2877 68 b
+59 1877 362 69 c
+358 3025 8627 572 d
+85 1145 7501 140 e
+292 3014 1334 345 f
+98 826 4058 255 g
+10 75 871 211 h
+9006 57 6096 201 i
+77 13 223 6 j
+489 268 1871 658 k
+10 468 1060 123 l
+204 204 3475 132 m
+165 690 5330 318 n
+386 617 4126 834 o
+97 2315 2795 116 p
+2 7 69 31 q
+19 77 2668 179 r
+578 6662 13641 656 s
+102 2266 6068 241 t
+28 15 1044 213 u
+154 92 1451 575 v
+77 1841 3058 155 w
+10 19 2561 65 x
+172 275 10070 213 y
+22 204 2569 120 z
+0 0 0 0 {
+0 0 0 0 |
+0 0 0 0 }
+0 0 0 0 ~
+0 0 13 7  
+0 0 0 8 °
+0 0 3 0 ²
+0 0 0 3 ½
+1 2 0 1 É
+0 0 5 2 à
+0 0 14 1 á
+0 0 11 0 ã
+0 0 4 0 ä
+0 0 3 0 æ
+0 0 9 0 ç
+0 0 8 0 è
+0 0 127 0 é
+0 0 3 0 ê
+0 0 19 2 í
+0 0 4 0 ï
+0 0 6 0 ñ
+0 1 8 0 ó
+0 0 5 0 ö
+0 0 3 0 ø
+0 1 9 0 ü
+0 0 15 0 ā
+0 0 5 0 ı
+0 1 4 0 ł
+0 0 11 0 ō
+0 0 3 0 ǎ
+0 0 0 3 с
+1 1 0 3 ا
+0 1 0 2 د
+0 0 0 3 س
+0 3 0 1 م
+0 1 0 2 و
+0 4 0 1 ک
+0 2 0 2 ہ
+0 0 0 8 ی
+0 0 0 5 ے
+0 0 3 3 ṛ
+0 8 0 7 ​
+0 73 7 3 –
+0 128 173 15 —
+0 24 1 1 ‘
+0 0 1234 7 ’
+86 143 0 0 “
+0 0 52 175 ”
+0 1 9 0 …
+0 0 11 2  
+0 0 4 0 ₂
+0 6 0 0 €
+0 3 0 0 □
+0 0 0 4 す
+0 2 0 1 た
+0 3 0 0 の
+0 3 0 2 ま
+9034 11594 25 84 the 
+0 0 13195 255 , 
+0 0 12572 184  to 
+10039 23 460 179 tom
+5083 3320 322 195 he
+2311 4276 1 138 you
+0 0 8792 66  of 
+0 0 8176 348  and 
+0 0 9121 135  is 
+14 172 6431 34 er
+3453 2 0 267 tom and mar
+0 0 8181 505  
+3518 2267 63 73 she
+2847 0 4 6 ziri
+468 5514 394 174 be
+0 0 6400 85  was 
+0 0 6126 149  in 
+3927 0 0 154 sami
+0 0 11797 180 s.
+110 2844 2218 273 re
+0 37 5906 2 ing
+0 0 8121 563 s 
+1557 3285 450 50 the
+0 0 5076 2 's 
+2636 2128 166 231 we
+4 4285 0 0 do that
+327 623 3625 290 al
+640 3998 1 10 his 
+1585 3732 48 25 my 
+444 2822 1252 281 to
+83 859 2656 309 th
+0 0 3783 23  is
+135 56 4689 27 ed
+1694 3 0 185 yanni
+0 0 5361 1 ed 
+0 0 4448 128  for 
+0 0 5098 1 ing 
+1676 3602 2828 46 it
+0 0 966 8  australia
+265 3129 319 106 go
+11 419 3477 64 or
+0 0 4370 44  that 
+222 3823 2853 232 in
+0 0 2966 24  at 
+135 3024 1215 147 de
+0 2805 0 2 mary
+68 1106 1376 202 ch
+17 140 2551 23 ur
+809 4719 153 19 a 
+534 2843 0 34 your 
+135 2312 293 98 un
+0 0 4901 344  the 
+22 1628 959 99 up
+337 2986 20 4 her 
+0 0 2255 14  was
+659 1831 0 21 that
+0 0 2935 17  with 
+65 908 1496 299 li
+222 1063 2493 97 an
+3066 127 0 78 i'm 
+56 2626 253 163 me
+26 2013 77 2 have
+2520 12 23 21 mary
+0 0 2998 0 ly 
+59 1148 1336 79 ra
+1526 2420 0 16 this 
+122 1669 0 3 their 
+0 0 2414 39  will 
+17 1590 0 7 help
+0 0 3295 1  to do that.
+23 1671 41 6 know
+149 2661 3 20 not 
+5251 6 15 25 tom 
+0 0 3291 29  in the 
+76 409 2616 37 on
+0 0 1950 71  and
+1760 548 0 34 don't 
+0 2583 0 4 tom
+49 1742 87 51 pro
+772 585 5 69 what
+0 0 3101 68  a 
+0 0 2545 16  on 
+0 0 1177 18  with
+14 2138 20 1 very 
+1758 1722 0 9 they
+0 0 2166 18  can 
+4990 1 50 61 i 
+16 75 2044 34 el
+3 76 3244 12 il
+0 0 4102 0 ed.
+112 872 0 9 people
+219 259 1229 81 lu
+0 0 2461 20  for
+152 1621 53 68 car
+23 780 2448 102 st
+209 1386 652 232 no
+32 426 2067 203 ar
+99 842 836 153 ha
+0 0 1870 14 , but 
+302 183 1574 103 le
+3 1745 0 1 want to 
+0 888 1 0 said that he
+65 1753 199 167 po
+2009 619 3 72 it's 
+261 1890 7 11 just 
+0 0 2128 9  has 
+3409 2 2 83 tom is 
+519 2683 0 25 that 
+0 0 1470 0  going to 
+88 1091 380 276 la
+284 975 546 104 gu
+0 628 0 0 supposed to 
+0 0 2043 3  about 
+1498 1480 40 76 what 
+0 0 1828 2  and mary 
+14 1204 30 45 hand
+851 0 0 37 mennad
+73 2173 28 2 have 
+634 1107 0 8 this
+0 0 1378 14  more 
+112 1014 999 74 sh
+118 1340 167 15 come
+66 1093 696 99 co
+0 0 1585 27  would 
+107 1010 800 226 ma
+86 2387 173 4 an 
+0 0 1002 3  down
+24 1302 94 34 work
+46 1107 837 52 man
+0 0 1828 0  had 
+8 936 30 0 understand
+782 3032 1 43 you 
+0 0 2302 4  tom
+0 0 2100 27  on the 
+6 1317 0 18 really
+0 0 1975 54  is a 
+32 1696 47 37 like 
+97 1961 10 4 get 
+271 968 8 4 did 
+27 748 8 20 school
+332 945 232 21 are 
+6 31 1727 16 ly
+21 889 1627 57 at
+0 0 2339 15  to
+0 0 1825 38  from 
+58 1310 489 25 ex
+0 1457 3 3 still 
+3 970 57 25 house
+0 0 1922 1 s are 
+117 1937 77 91 so
+0 0 825 1  anymore.
+314 1736 251 19 all 
+2894 889 4 14 he 
+0 0 1117 3  from
+0 1772 0 1 tom 
+0 0 784 1  thought
+149 1055 426 21 all
+2 1106 703 5 us
+0 0 1505 21  could 
+0 0 1470 1  didn't 
+0 0 632 0 , isn't he?
+70 925 0 1 something
+0 0 2106 39  as 
+168 898 0 19 nothing
+608 479 1 51 who
+30 643 1367 19 en
+1057 773 0 36 you're 
+165 489 762 144 lo
+0 0 1657 54  by 
+17 1212 61 6 back
+53 1108 109 27 time
+2 500 0 3 beautiful
+7 150 1600 7 ce
+33 1312 57 39 bl
+0 0 1401 67  if 
+207 1106 451 101 bo
+74 1205 161 5 get
+0 0 1398 42  when 
+22 1589 25 33 dis
+0 0 2312 49  in
+66 1082 296 40 hi
+24 915 7 9 speak
+0 0 3486 2 y.
+2 2 1201 7 ul
+0 0 1501 22 , and 
+3 228 1281 1 ment
+1369 53 0 407 i'll 
+362 525 0 4 everyone
+0 0 2047 55 , 
+0 0 1321 0  wanted to 
+0 0 763 0  else
+36 815 0 1 money
+0 0 1135 3  really 
+134 847 29 24 life
+404 1337 71 4 our 
+29 1348 0 1 always 
+14 620 4 0 answer
+110 813 33 7 look
+2005 34 1 191 i don't 
+20 428 1 23 language
+0 0 1978 0 ed the 
+36 824 568 32 gra
+0 0 2121 27  of the 
+68 1512 193 48 do
+0 935 288 17 way
+0 991 0 1 john
+31 1321 15 4 dog
+167 1557 35 5 some 
+0 0 1327 10  of
+0 0 721 6  next
+778 232 0 5 please 
+424 473 347 92 ja
+5 17 1391 16 ol
+9 489 0 5 coffee
+1124 5 0 82 i don't
+81 545 344 188 ju
+377 284 354 35 where
+4 1244 1 3 need
+14 1008 56 8 plan
+0 0 2596 0 ing.
+0 0 1338 47  or 
+23 769 266 22 right
+0 0 474 6  difficult
+0 0 1302 4  doesn't 
+29 506 1293 83 ne
+0 0 923 7  has
+19 535 460 7 light
+0 0 1245 10  to be 
+0 1106 156 0 able to 
+729 26 0 166 i am 
+148 1096 11 10 take 
+14 457 1068 18 air
+22 356 803 100 ph
+1571 1018 0 8 they 
+71 984 120 13 ask
+1 7 1201 2 um
+557 2 0 5 algeria
+76 687 14 7 children
+8 694 216 21 phone
+44 901 279 280 ba
+167 963 91 69 fl
+0 0 498 0 , isn't she?
+0 0 1404 1  him
+0 0 1410 28  i 
+21 979 60 17 ru
+286 1486 88 13 as 
+0 1197 0 0 been 
+6 647 7 3 drive
+54 1053 148 92 con
+980 95 1 16 let's 
+177 730 269 72 jo
+6 1438 23 2 going
+0 0 1528 70  in 
+37 1043 83 5 more
+5 362 595 6 land
+0 491 0 7 french
+16 437 244 126 qu
+57 968 65 52 cat
+47 1141 0 0 make 
+0 0 1404 3  out
+9 619 0 1 the same 
+34 951 121 9 over
+34 535 1532 73 se
+108 867 557 42 per
+113 1073 18 8 only 
+42 1285 35 23 not
+305 1250 1 9 there
+8 747 6 0 sleep
+11 465 760 9 act
+0 0 1047 10  took 
+20 649 46 6 change
+3 733 211 9 room
+2 491 50 0 expect
+0 0 640 0 y said they
+0 0 567 4  woman
+2 502 5 1 important
+9 69 602 73 port
+0 0 941 25  without 
+0 0 381 0  doesn't
+0 54 1608 5 ic
+0 0 980 9  wouldn't 
+7 922 63 6 name
+0 0 976 4  by
+0 0 1168 3  made 
+0 0 1297 23  who
+0 0 1017 10  should 
+0 0 1055 5  into 
+175 494 0 3 everything
+13 35 1419 19 ant
+0 0 1351 2  on
+0 0 1072 0  came
+9 783 213 5 live
+978 429 0 17 did you 
+14 280 1501 32 es
+3 901 65 9 like
+36 1129 9 9 see
+1085 302 0 31 do you 
+24 1161 2 2 any 
+1 0 2335 1 er.
+0 0 398 3  probably
+43 931 13 4 stay
+0 0 1243 1  that mary
+0 4 1162 10 's
+55 1055 181 69 for
+6 1116 49 5 wor
+45 585 260 56 hol
+0 0 1111 5  were 
+0 0 773 3  will be 
+0 0 379 0  picture
+4 653 159 4 place
+101 1098 58 23 one
+1024 0 0 18 tom said he
+0 0 562 2  happen
+157 643 1087 84 ad
+9 522 1105 33 ke
+0 0 833 1  couldn't 
+18 715 385 18 ac
+1298 1458 2 18 we 
+0 0 972 73  isn't 
+0 0 733 23  said
+0 0 1147 1  that tom
+5 902 9 11 fun
+22 888 91 14 part
+61 778 117 17 love
+0 0 995 6  than 
+0 0 835 0 uck
+0 5 1137 1 ud
+503 308 29 28 how
+111 1347 3 15 so 
+0 0 368 3  quickly
+3 689 1 7 home
+0 0 1288 51  this
+0 0 1485 0 ed to 
+28 931 124 29 pre
+0 0 912 2  won't 
+9 345 933 93 ve
+14 165 1031 39 ri
+1 5 964 7 ub
+3 2 937 3 ell
+11 662 3 30 class
+404 664 0 5 these 
+56 854 0 0 a lot of 
+12 496 7 8 girl
+4 656 218 6 long
+90 1011 0 7 never 
+24 926 445 58 fi
+0 0 1288 1  again.
+1242 572 1 15 he's 
+0 0 881 5  gave 
+72 824 264 107 mo
+3 561 635 17 end
+17 875 12 2 hard
+21 851 161 63 va
+0 0 1685 14  to the 
+1 295 0 0 neighbor
+0 0 671 3  would be 
+1 97 1003 4 ent
+0 0 1264 3  today.
+8 658 0 1 trying to 
+39 586 436 42 ro
+153 657 384 34 ste
+919 620 16 51 how 
+6 175 1171 30 ter
+10 426 493 16 ever
+0 311 15 0 convince
+29 530 0 9 three
+46 934 0 1 a good 
+0 0 948 25  before 
+0 0 1029 16 , i
+317 1005 44 7 do 
+1042 211 0 18 this is 
+12 456 0 1 enjoy
+0 417 13 0 afraid
+0 0 514 6  letter
+0 0 1245 23  at the 
+0 0 1420 27  your 
+0 0 857 0  found 
+0 0 1184 29  are 
+5 483 1 1 drink
+0 0 1061 1 nk
+0 0 1488 0  him.
+0 0 799 16  may 
+39 589 9 42 cook
+8 894 90 8 eat
+21 556 787 36 ab
+16 900 6 4 too 
+0 0 664 0  heard 
+136 507 0 3 someone
+9 294 7 1 experience
+141 374 873 52 am
+24 706 295 12 tra
+0 0 1292 17  of 
+0 0 2251 12 e.
+824 251 0 8 we're 
+888 252 0 21 that's 
+987 31 1 210 i can't 
+4 106 993 23 est
+0 0 875 2  about
+0 0 1511 0 ly.
+203 301 0 1 everybody
+50 1400 93 20 her
+7 373 8 2 laugh
+426 29 0 125 i'm
+0 0 1044 17  in a 
+0 0 1041 0 mp
+14 397 3 1 explain
+0 0 371 7  became 
+0 0 313 0  didn't
+95 847 197 39 pi
+58 741 51 49 mu
+25 874 0 2 have a 
+770 138 3 14 if 
+0 0 893 22  after 
+0 0 766 5  did
+6 746 122 34 mind
+0 1 819 3 ence
+0 0 844 0  went
+5 608 7 20 high
+2 282 0 4 restaurant
+1 19 1181 13 et
+8 616 33 4 walk
+0 0 1610 1 e 
+0 0 473 3  dru
+0 0 899 19  wasn't 
+10 507 0 0 much 
+1 427 0 2 wrong
+0 0 430 18  tomorrow
+0 0 1049 0 gg
+12 408 22 0 consider
+0 0 500 0 olog
+236 917 33 12 my
+21 488 1 0 learn
+48 606 5 5 wait
+499 0 0 1 layla
+0 0 445 5  week
+1061 0 0 38 tom said
+8 871 2 0 think 
+25 550 1 16 two
+2 332 16 0 different
+0 0 643 0 ject
+21 263 135 131 gree
+0 0 855 2  had a 
+65 638 0 0 doing that
+0 0 488 7  much
+441 136 0 22 why
+392 14 0 101 i've
+0 277 0 7 muslim
+0 0 838 0  knew 
+0 0 558 4  asked
+6 378 1 4 computer
+0 0 1307 13  me
+16 520 352 6 cur
+0 0 1191 257  it
+0 0 3 846 " "
+0 0 769 6  can't 
+0 246 12 0 expensive
+0 0 235 36  dollars
+1 465 0 2 always
+411 12 0 107 i'm going to
+189 544 87 162 pa
+3 596 17 5 person
+0 0 367 9  german
+0 0 283 2  situation
+0 0 549 1  around
+0 2 1750 2 ion
+13 224 785 94 na
+0 796 209 1 ever 
+17 679 96 92 war
+1532 3 1 61 tom was 
+0 271 1 0 completely 
+0 0 605 14  not to 
+0 0 743 0  told 
+182 1129 65 12 here
+0 0 876 0 ed by 
+0 288 9 2 popula
+0 0 1093 4  now.
+0 0 865 3  got 
+114 470 115 5 some
+0 925 233 22 i
+0 0 360 0  mistake
+0 0 497 2  again
+0 0 476 2  game
+1 208 565 2 able
+0 0 632 0 cket
+57 885 23 11 his
+17 427 1 7 music
+2 361 0 1 trouble
+2 309 245 12 serv
+49 263 803 42 pe
+0 0 553 0  busy
+0 0 1128 30  and 
+0 0 531 0 eep
+23 687 1 19 good
+8 513 230 32 hor
+4 342 3 7 econom
+241 792 4 1 many 
+0 388 0 0 planning to 
+350 160 0 4 nobody
+6 470 6 3 child
+0 0 223 1  immediately
+0 0 634 1  shouldn't 
+7 335 469 5 oc
+0 0 1517 0 al 
+3 677 21 16 hot
+9 623 92 86 face
+21 741 4 16 cr
+24 550 381 50 mil
+21 502 300 20 cri
+75 404 0 2 remember
+0 324 202 6 own
+309 411 138 104 ga
+0 0 742 8  that i
+0 844 0 10 i'm 
+32 788 168 31 ob
+0 0 333 3  brought 
+0 0 557 6  guy
+0 0 361 0  doubt
+0 0 532 0  needed
+541 203 0 3 there are 
+149 242 0 5 should
+1463 589 1 1 she 
+393 185 0 15 would you 
+33 322 837 40 te
+0 0 378 2  lunch
+0 0 1227 1  mary
+431 248 0 9 no one
+6 422 4 6 making 
+30 589 169 41 gen
+0 0 684 0  felt 
+6 129 703 15 age
+0 0 830 1 ation
+0 0 1071 39  that
+0 10 1370 0 ine
+0 0 366 2  sentence
+0 0 706 0  didn't know
+33 596 99 13 put
+0 504 0 0 think that 
+29 625 203 15 ten
+5 586 256 20 old
+25 549 17 1 close
+8 347 50 0 parents
+58 478 18 15 human
+39 816 0 6 two 
+0 0 0 181 united stat
+2 631 32 4 coming
+7 406 609 7 op
+0 0 431 1  safe
+5 495 137 24 comm
+0 0 226 6  russia
+0 0 556 0  in boston
+20 433 479 36 br
+0 0 589 0  think tom
+0 0 519 7  sound
+5 364 28 2 write
+0 0 670 0 lf
+5 674 37 3 bus
+0 395 12 0 daughter
+2 296 0 10 secret
+11 267 0 0 students
+8 246 557 139 min
+12 620 1 1 leave
+31 416 141 13 mother
+27 401 18 238 spa
+889 113 0 14 when 
+0 0 493 0  won't be 
+7 235 1 17 government
+2 577 5 7 call
+11 388 11 1 taking 
+0 0 352 4  smok
+398 467 0 5 they're 
+0 0 988 22  i
+93 310 336 257 ta
+11 543 0 0 quite 
+7 636 8 5 train
+12 329 0 1 business
+1 729 7 11 him
+5 782 10 6 new 
+0 0 232 4  october
+8 723 1 0 other 
+0 0 274 2  isn't
+9 399 0 0 study
+9 202 540 1 less
+27 606 12 0 start
+0 0 509 0  lost 
+0 314 0 10 english
+0 0 232 0  nervous
+29 743 8 2 say 
+20 561 30 7 pass
+3 618 2 0 idea
+866 16 0 73 i think 
+0 13 391 0 tract
+0 0 1246 25  his 
+0 0 542 0  to boston
+126 856 52 6 one 
+73 561 26 5 turn
+15 652 100 4 rain
+271 647 0 8 does 
+0 0 318 1  video
+2 375 37 14 power
+2 406 49 5 glass
+26 672 42 95 far
+4 271 40 2 correct
+2 273 442 3 ball
+0 97 810 0 ate
+17 395 0 64 grand
+0 0 833 5  any
+0 1 723 0 ood
+87 628 1 0 things
+4 270 108 6 cross
+0 0 1022 0 ft
+5 487 18 4 talk
+6 201 425 65 cent
+0 203 0 0 didn't know 
+438 245 0 1 do you think
+0 0 1009 1  here.
+0 1 1466 25 s, 
+0 0 673 5  has been 
+478 6 0 9 i wonder 
+9 441 260 4 sign
+21 455 2 0 follow
+0 0 1335 0 s of 
+3 453 367 18 cas
+468 0 9 41 rima
+9 398 1 6 brea
+7 396 0 0 small
+0 0 625 2  often 
+7 433 0 11 tree
+25 597 35 8 happy
+8 531 2 0 feeling
+35 585 70 16 just
+10 381 0 0 dinner
+0 0 758 7  out of 
+0 0 298 1  suggest
+0 0 720 3  saw 
+14 458 60 5 clear
+6 625 1 13 big
+8 512 210 10 run
+0 0 445 5  makes 
+753 227 19 41 are you 
+0 0 451 0  walked
+614 120 0 9 can you 
+0 0 588 0  tried to 
+28 696 47 17 win
+0 0 646 0 ative
+0 0 357 1  camp
+0 45 737 0 ance
+0 0 394 1  anybody
+14 842 3 4 see 
+0 0 233 7  europe
+0 0 1013 4  up
+0 0 405 3  wish
+13 602 197 47 old 
+8 577 11 13 conf
+0 0 616 0  wants to 
+16 398 24 13 friend
+2 411 0 0 swim
+0 0 1012 0 es 
+0 2 248 0 aught
+0 0 249 2  hundred
+0 0 310 2  question
+36 421 136 17 father
+1 458 0 1 already
+0 0 723 0 dge
+0 0 269 0  should've
+0 0 703 1 ck
+0 0 562 4 ness
+9 519 156 9 inc
+2 87 600 2 row
+659 448 0 22 why 
+1 607 28 9 cold
+0 0 652 0  started 
+106 394 126 5 even
+18 719 0 0 find 
+0 0 1263 9 s and 
+0 0 359 5  rich
+13 468 9 0 forget
+0 0 603 1  needs to 
+33 446 422 44 su
+0 0 460 7  cut
+0 0 259 1  opinion
+0 0 719 0  anything
+11 697 36 13 sho
+0 0 1003 0  to do that
+21 737 1 5 young
+0 0 630 1  might 
+7 272 249 10 count
+7 404 7 3 strong
+835 372 0 9 she's 
+8 527 90 9 night
+0 1189 129 1 me.
+8 340 391 3 form
+0 0 269 0  worried
+26 911 234 64 si
+739 1 0 10 i think that
+622 522 5 9 it was 
+684 3 0 5 i know that
+5 21 875 3 om
+36 549 409 47 ti
+0 0 413 0  wanted
+0 0 535 8  skura
+3 455 21 0 reason
+0 0 401 4  cannot 
+0 0 609 0  rima
+10 428 0 4 kiss
+0 0 981 1  them.
+3 685 4 6 job
+0 0 480 0  away
+0 0 790 0 ure
+0 530 0 0 going to be 
+11 75 827 68 ap
+16 560 0 1 a little 
+2 309 5 2 figure
+2 356 5 7 brother
+3 318 0 2 stupid
+3 373 403 9 ef
+29 211 0 1 haven't
+36 412 0 2 almost 
+36 722 0 6 three 
+0 0 277 0  decision
+0 0 166 83  million
+0 0 320 1  seemed 
+27 594 468 58 di
+29 603 7 39 free
+8 633 17 11 working
+17 586 2 0 getting 
+0 0 282 5  before
+111 695 56 11 let 
+0 1068 14 0 her.
+0 0 621 0 'll 
+0 0 421 0  spent 
+0 0 810 6  that he
+10 227 387 3 press
+733 661 2 1 he was 
+674 170 0 10 have you 
+2 489 262 1 use
+4 443 1 5 office
+40 548 52 168 nor
+29 35 544 11 cu
+0 0 397 4  kn
+1 45 626 1 ult
+66 363 902 80 as
+60 812 1 4 being 
+2 355 75 3 present
+0 0 822 11  from the 
+0 0 673 2  probably 
+8 558 297 47 day
+1 365 186 13 road
+0 0 720 0  doing that.
+0 0 461 3  fell
+0 0 260 4  prefer
+0 0 261 0  student
+7 591 6 6 adv
+0 0 731 0 ated
+0 0 434 0 ight
+0 0 440 0  made
+0 0 358 2  foot
+0 0 371 5  near
+5 519 139 10 dress
+0 0 317 2  after
+0 0 358 3  movie
+0 5 774 0 ate 
+0 0 379 1 , please
+15 276 286 31 cap
+14 251 2 230 earth
+5 139 1981 4 id
+9 404 3 6 large
+58 438 0 8 exc
+2 778 219 20 head
+0 0 402 0 'll be 
+38 556 60 5 tell
+0 540 13 16 hair
+0 0 948 0  you.
+3 573 0 1 pretty 
+9 468 139 23 out
+11 439 161 8 cra
+1 548 17 0 hurt
+9 256 3 14 communi
+7 565 18 15 off
+21 465 425 32 bi
+0 0 568 4  eyes
+0 0 393 1  spoke
+0 0 380 1  decided to 
+786 0 0 48 i thought
+0 0 359 8  snow
+2 156 573 4 low
+0 0 509 7  sat
+0 0 624 0 er than 
+0 258 1 10 husband
+4 704 36 10 care
+2 1 1395 13 ist
+0 144 0 2 japanese 
+0 1 739 1 mb
+0 0 247 1  problem
+12 445 78 2 move
+3 219 10 83 world
+0 0 227 1  village
+17 470 22 3 trust
+3 353 437 5 bit
+0 0 159 1  opportunit
+1 292 1 1 clothes
+86 515 8 7 last
+0 0 469 3  lived
+110 554 73 41 well
+21 232 461 65 mon
+7 293 702 7 ill
+14 421 13 15 health
+0 0 150 0  appreciate
+0 0 298 5  quiet
+537 223 0 3 you should 
+0 0 373 0 pped
+3 514 0 10 chance
+0 0 571 0 ical 
+0 0 497 35 ll
+7 406 0 0 the one who
+11 807 77 9 des
+0 0 648 13  with a 
+0 671 21 1 done
+0 0 288 0 ough
+0 0 337 0 ect
+6 408 138 2 late
+259 51 2 1 after 
+4 74 598 2 ut
+0 0 772 0  there.
+20 652 33 16 che
+9 530 37 21 miss
+26 392 0 34 black
+18 380 30 50 tru
+101 340 119 133 mar
+0 0 1067 0 es.
+1 412 26 2 point
+5 538 26 2 very
+0 0 315 1  alone
+0 251 0 1 dangerous
+1 404 0 3 angry
+0 0 685 0  them
+0 0 252 3  attack
+136 522 0 3 those 
+0 0 764 0 ed his 
+48 526 135 1 use 
+0 0 287 0  floor
+0 445 64 6 town
+0 0 623 2  has a 
+20 183 0 84 president
+10 492 322 25 ass
+0 0 357 0 'd be 
+0 0 365 19  god
+0 0 515 2  how to 
+4 272 3 5 protect
+4 125 544 1 ple
+614 1091 0 77 the 
+0 0 621 0  knows 
+26 410 20 12 water
+9 311 32 176 clo
+0 465 81 1 agree
+5 174 711 23 red
+11 514 1092 14 im
+27 416 28 40 wash
+0 0 695 0 ed a 
+59 33 715 58 ber
+4 108 673 7 av
+8 440 1 1 visit
+0 0 586 104  said 
+1 452 6 3 sister
+161 259 352 27 bor
+783 0 0 124 i didn't 
+11 523 0 3 nice
+21 711 1 1 do it
+1 272 0 5 window
+0 0 466 0  didn't want
+0 0 476 2  between 
+0 0 279 0  hungry
+63 209 0 20 because 
+8 263 82 2 public
+0 478 0 0 layla
+0 0 497 7  every
+0 0 985 47  my 
+176 414 178 85 mi
+0 0 276 20  white
+2 416 0 4 also 
+137 279 216 27 mark
+11 503 0 2 buy
+738 0 0 83 tom isn't 
+1 627 9 0 doing
+0 0 582 1  had to 
+0 0 470 4  died
+48 311 2 6 women
+0 0 613 8  over 
+0 0 487 0  yet.
+0 0 493 136  but 
+15 422 3 3 teach
+125 327 33 31 cla
+7 484 7 4 talking
+61 489 6 1 try
+238 244 0 6 let me 
+0 0 222 4  develop
+91 591 0 9 good 
+12 428 0 46 great
+100 488 57 6 give 
+619 0 0 3 i know tom
+4 239 0 5 college
+0 0 554 0 uit
+0 719 139 3 room.
+0 0 331 1  trip
+4 326 150 20 temp
+13 247 28 1 certain
+250 321 98 84 fa
+0 480 29 0 easy
+0 0 134 1  absolutely 
+1 311 0 2 birthday
+0 953 71 11 time.
+31 371 16 4 check
+125 231 0 1 you're
+0 0 748 3  tomorrow.
+0 0 549 5  must 
+727 180 239 11 in 
+0 0 382 1  moment
+0 0 169 1  apologize
+0 0 619 0  tom's 
+151 168 3 7 with 
+129 666 1 2 people 
+28 331 15 20 natur
+21 363 6 2 listen
+3 390 263 15 side
+0 202 0 0 wouldn't be 
+0 0 1522 4 t.
+0 0 1045 0  tom.
+10 505 7 2 true
+33 383 9 1 watch
+3 398 50 0 glad
+0 0 729 5  in his 
+5 321 1 2 short
+2 207 0 0 relationship
+0 718 200 15 bed
+0 0 510 20  today
+0 0 290 1  stole
+32 340 45 5 pleas
+9 276 14 1 success
+1 520 28 14 heart
+0 0 318 2  yourself
+8 506 0 1 believe 
+0 0 474 0 ush
+12 374 43 28 hu
+0 0 290 1  voice
+0 0 634 5  for a 
+5 73 498 4 qui
+0 0 359 2  against 
+8 542 78 12 vo
+2 282 0 1 support
+0 193 15 0 responsib
+0 0 411 4  bur
+27 409 0 10 death
+0 0 688 0 est 
+7 355 10 1 sitting
+0 0 603 2  had
+0 0 390 4  later
+12 381 0 1 strange
+12 655 139 11 sur
+0 0 670 282  he
+1 2 813 10 ot
+0 0 387 1  team
+0 747 40 6 house.
+3 195 168 2 search
+7 534 1 1 friends
+0 0 540 18  as a 
+1148 0 2 18 ziri 
+0 0 248 3  bicycle
+83 344 315 0 our
+0 290 0 0 rather 
+12 299 4 12 trans
+7 459 18 2 cou
+13 355 130 52 ho
+0 0 805 9  here
+0 0 908 7 ?" "
+0 0 428 0  did that
+0 0 265 2  appro
+0 0 868 0  that.
+11 384 4 74 park
+0 0 513 6  through 
+0 0 1146 5 y 
+0 7 662 2 ard
+0 0 646 5  on 
+11 402 145 37 arm
+1 428 169 7 aff
+2 0 567 0 vid
+0 0 535 48  now
+1 521 12 2 gone
+18 303 0 1 anything
+0 400 0 0 know how to 
+0 0 609 0 een
+0 0 896 79  you
+0 0 192 0  kabylie
+0 0 255 3  breakfast
+3 253 0 0 discuss
+0 0 566 3  on a 
+269 167 0 18 can i 
+0 0 338 1  might be 
+6 508 85 7 cho
+4 60 463 43 que
+0 275 0 10 girlfriend
+0 0 378 0  by himself.
+0 18 558 1 ward
+0 0 675 0  french.
+11 384 43 75 col
+433 197 0 7 there's 
+4 485 15 32 sea
+0 0 317 3  dro
+6 587 226 12 son
+0 150 0 0 difficult to
+0 0 302 1  myself
+0 0 252 0 y say they
+12 566 1 4 bad
+1 247 1061 23 ir
+132 406 22 16 die
+6 805 96 11 sing
+9 295 287 54 sc
+0 0 518 3  hope
+863 0 0 6 sami was 
+5 355 0 2 serious
+115 477 0 4 keep 
+16 450 26 21 new
+1 540 4 0 seen 
+0 0 619 1  thought 
+0 0 238 0  a while
+19 461 13 19 pu
+25 355 113 10 cl
+6 60 515 4 ling
+27 508 71 2 read 
+31 195 0 1 at least 
+0 0 395 1  cost
+1 242 6 0 flowers
+0 0 819 0  mary.
+0 0 415 0  wasn't
+6 414 270 9 leg
+8 268 0 5 living
+0 0 425 0  were
+0 2 771 0 ail
+0 0 343 0  should be 
+0 0 775 18  for the 
+705 16 0 81 i want to 
+10 420 0 3 better
+3 6 655 8 ry
+0 0 324 2  teacher
+19 543 31 16 sure
+0 284 1 77 street
+0 0 218 1  high school
+193 318 184 96 da
+720 0 0 91 tom didn't 
+167 214 0 28 thank
+0 0 292 4  hour
+0 0 205 22  leaving
+17 612 39 35 time 
+20 562 5 31 bas
+698 18 1 92 i have 
+0 0 300 0  scared
+262 158 1833 96 is
+0 0 481 23  until 
+62 743 0 2 your
+0 0 332 0 ept
+6 465 26 0 books
+0 0 635 0  to do.
+0 0 263 0 ortun
+8 502 12 2 mean
+0 0 476 0 y said that 
+0 0 189 3  continu
+0 0 443 3  have been 
+22 440 74 25 cor
+12 234 0 0 take care of
+0 0 418 1  surprised
+0 352 56 1 tired
+17 486 34 42 bar
+8 192 497 27 den
+0 0 536 0  went to 
+36 298 0 0 anyone
+0 0 569 3 ue
+0 0 210 4  boston
+0 0 658 0 s were 
+5 151 669 18 ag
+260 9 0 3 is there 
+3 237 73 6 special
+4 425 45 5 fall
+0 229 273 8 line
+2 396 14 0 married
+0 158 48 0 ourselves
+0 0 367 2  goes
+20 442 0 2 another 
+0 0 779 0 ers
+0 564 48 1 thing
+0 0 603 0 ed with 
+33 321 43 159 par
+0 116 358 0 lic
+8 411 75 48 emp
+0 345 0 8 country
+28 266 191 84 bri
+9 354 0 2 travel
+0 0 274 5  remain
+0 0 8 489  i
+1 522 72 14 lea
+1 196 4 0 difference
+0 5 567 1 tic
+4 409 2 8 exam
+0 0 318 1  too much
+0 227 0 1 complain
+11 252 15 244 sun
+0 0 369 2  past
+0 0 190 0  themselves
+15 538 22 14 dra
+0 3 632 6 ach
+0 0 371 1 , too.
+15 358 25 8 stand
+21 200 30 1 promise
+53 397 169 15 men
+0 0 205 2  capital
+31 317 1 15 first
+3 324 13 2 body
+297 75 0 2 could you 
+12 314 199 15 spi
+0 0 566 0 ff
+0 0 511 17  because 
+17 378 46 99 bra
+3 303 154 2 lock
+0 0 434 36  hours
+0 0 340 4  song
+35 390 9 9 rec
+23 145 358 52 ca
+2 305 102 8 book
+642 12 0 128 i'm not 
+0 0 228 3  foreign
+0 0 295 0  each other
+313 517 23 28 where 
+0 0 251 0  paid 
+374 364 0 10 you can 
+0 0 584 1  into the 
+9 220 24 0 writing
+1 39 366 2 enc
+7 495 160 29 sol
+74 463 75 3 one of 
+6 460 32 14 com
+353 8 0 9 i hope 
+0 0 438 6  are
+4 406 2 0 show
+5 385 123 20 tri
+0 0 239 4  result
+20 318 229 11 aut
+185 440 0 0 they were 
+0 0 973 57  a
+0 0 218 3  pretend
+12 407 0 2 find
+525 3 0 34 i didn't
+0 420 3 0 matter
+26 190 0 0 whether 
+7 155 578 60 king
+0 0 343 4  can be 
+0 0 495 0 ress
+22 505 0 0 buy 
+3 458 0 0 ready
+21 527 64 1 eat 
+11 329 9 1 often
+16 449 16 8 food
+0 0 302 2  must be 
+137 83 0 3 neither 
+314 198 0 6 how much 
+3 462 3 3 left
+23 420 12 0 having 
+12 369 124 1 read
+1 3 631 1 ster
+0 0 680 2  home.
+6 424 9 5 dream
+10 426 45 6 kill
+0 0 300 2  hate
+9 122 352 12 ric
+0 0 241 1  eye
+0 9 470 0 ark
+1 381 0 2 full
+303 40 0 11 do you know 
+0 0 238 11  such 
+2 200 274 1 ship
+20 338 3 2 clean
+0 54 237 1 struct
+0 443 85 0 own 
+0 0 373 0  have to 
+8 473 20 10 say
+0 0 260 9  japan
+0 0 628 9  is not 
+4 311 0 4 garden
+0 0 292 4  kid
+0 0 318 13  along
+0 0 207 2  almost
+93 511 0 1 tell 
+0 342 9 12 wife
+0 354 11 2 j
+180 366 2 3 stop 
+15 481 109 9 reg
+0 0 732 0  australia.
+0 0 347 0  kind of 
+0 0 594 23  in the
+0 0 451 0  ran
+0 382 0 0 doesn't know
+0 0 547 0 tion
+77 189 0 9 sorry
+0 0 209 7  thousand
+0 0 630 0 ic 
+0 214 0 1 pretty
+7 313 3 129 year
+24 230 0 0 those
+0 0 406 21  sm
+936 0 11 76 i was 
+0 0 348 6  inside
+0 107 69 0 comfortable
+16 286 341 23 vi
+145 396 0 9 every 
+5 263 161 5 paper
+25 119 466 45 em
+1 381 46 6 order
+40 204 0 0 several 
+112 394 0 2 both
+0 0 146 3  hospital
+28 268 0 4 politic
+0 169 16 0 necessary
+0 0 351 4  dead
+0 209 0 3 berber
+3 556 83 0 got
+2 214 163 3 posit
+6 391 31 3 fight
+495 9 0 62 i know 
+7 399 5 42 star
+0 0 546 2  that she
+270 63 0 11 is it 
+0 0 1000 1 s to 
+0 522 15 14 i 
+1 495 35 1 sick
+0 0 516 0 ive 
+15 482 46 38 cons
+0 0 434 7  while 
+0 1 402 0 uch
+11 325 40 18 elect
+0 0 373 3  arrived
+5 354 0 0 invit
+4 483 1 1 yet
+13 481 1 0 doing 
+0 0 569 0  together.
+0 0 524 0 y are 
+0 0 479 0 cks
+56 337 40 52 can
+1 365 35 3 store
+0 0 291 0  turned
+57 218 0 0 somebody
+6 385 7 13 grow
+0 0 370 0 ution
+52 327 15 105 je
+12 337 1 8 creat
+15 344 292 1 set
+15 400 22 0 words
+110 678 31 13 no 
+0 0 422 0 ttle
+13 397 3 4 pick
+0 0 763 0 ick
+1 420 0 5 story
+0 0 763 21  re
+36 357 0 2 the last 
+0 0 264 1  asleep
+5 426 44 8 rid
+23 284 210 62 du
+0 0 190 0  recognize
+3 133 468 18 ver
+0 0 338 2  in algeria
+0 1 579 0 ally 
+1 647 90 5 me 
+0 0 403 3  aren't 
+56 303 302 6 let
+57 390 14 15 then 
+0 0 510 4  on his 
+400 0 0 0 mary said sh
+0 2 460 0 tain
+210 0 0 0 mary says sh
+8 331 10 8 open
+0 0 332 0  good at 
+0 0 363 0  kept 
+0 12 481 2 ful
+0 0 287 3  did not 
+0 0 227 8  what happen
+0 0 644 1  to go
+41 196 190 5 avo
+0 0 214 2  until
+0 0 186 6  chinese
+2 277 31 2 broke
+0 0 857 25 , the 
+12 426 24 94 inter
+7 333 121 11 rel
+3 259 27 1 given 
+0 0 307 0 'd 
+0 0 417 0  bought 
+0 447 271 31 day.
+0 0 548 6  home
+8 419 4 1 want
+0 135 0 0 didn't even 
+0 0 511 0  left
+807 3 0 10 tom is
+2 484 0 1 been
+3 183 153 0 appear
+4 293 14 1 accept
+0 0 423 3  anyone
+28 326 38 8 comp
+0 0 397 0  think that 
+0 0 890 0 ies
+0 0 173 0  could've
+0 0 251 0  course
+1 385 11 4 stu
+0 0 319 0  need to 
+181 1 0 12 skura
+0 0 296 0  himself
+0 0 194 0 , don't you?
+0 0 270 0  homework
+0 0 183 2  terribl
+0 0 343 0  and skura
+0 1 368 1 duc
+10 330 30 89 har
+0 0 352 1  area
+1 358 39 7 play
+0 0 292 4  super
+3 307 9 9 perfect
+5 370 81 11 test
+2 325 47 6 kind
+10 408 6 0 spend
+0 0 323 3  islam
+0 206 0 0 only one who
+0 0 368 0 ently
+0 0 195 6  straight
+16 348 0 1 a lot
+238 30 2 2 he said he
+1 79 675 6 od
+16 163 3 4 translat
+145 205 38 34 rob
+375 551 0 1 she was 
+0 0 140 3  surprise
+0 0 296 1  begin
+0 0 243 0  company
+0 0 346 0  could
+0 9 451 3 vel
+0 0 173 0 peak french
+2 157 62 9 front
+0 0 365 8  only
+0 0 343 0 cept
+0 0 316 4  comes
+10 411 9 0 play 
+0 339 0 0 help you
+0 0 1024 0 ip
+54 268 64 11 app
+184 298 0 0 the police
+0 0 364 0 nda
+0 0 491 0 ry 
+8 234 130 3 self
+830 5 0 11 tom's 
+4 66 461 2 eld
+0 0 249 0  herself
+2 200 283 4 used
+0 0 339 0 llow
+2 317 16 3 paint
+0 291 11 24 river
+21 359 32 3 keep
+141 129 193 38 mic
+276 23 0 6 when
+26 74 487 52 ge
+0 0 270 0  apartment
+0 0 676 0  up.
+26 317 20 11 stop
+0 0 747 0 ion.
+34 543 0 2 both 
+8 353 16 7 make
+1 318 0 0 waiting for 
+4 197 3 7 number
+80 331 0 0 tell tom
+0 0 984 1 ian
+64 398 0 1 call 
+26 95 355 91 mor
+10 304 79 0 give
+0 0 573 1  away.
+0 0 518 1  yesterday.
+0 0 275 9  add
+0 0 278 0  by herself.
+0 0 176 0 terested in 
+0 0 431 0  will
+15 305 0 1 a few 
+7 280 445 4 ty
+8 210 301 8 gar
+0 0 460 0 ator
+0 0 171 3  across the 
+0 0 445 0 ous
+0 0 696 0  out.
+6 313 0 17 thirty
+1 458 0 0 go to
+0 0 306 0  talked
+0 0 162 2  complete
+193 8 0 2 john
+26 318 0 0 help me
+662 0 0 23 tom has 
+2 132 243 1 ident
+22 359 0 2 never
+29 523 0 3 something 
+14 354 0 1 feel 
+8 684 27 0 hear
+0 339 26 4 found
+0 0 449 1  money.
+0 0 227 0 've 
+0 0 408 0  mary's 
+3 241 11 8 expl
+3 300 17 46 state
+0 0 501 1  tom is 
+0 100 286 3 rate
+1 94 3 1 definitely
+0 137 0 5 christ
+0 0 331 58  but
+564 0 0 66 tom doesn't 
+0 0 260 1  message
+0 0 386 9  since 
+39 224 137 38 pri
+0 0 397 0  called 
+374 61 0 9 how many 
+0 0 202 0  realize
+528 0 0 17 tom told me 
+0 0 520 1  alone.
+0 179 220 0 umb
+31 341 11 120 fr
+0 0 733 14  is the 
+0 0 513 3 , so 
+456 14 0 78 i don't know
+1 153 2 1 possib
+25 287 2 16 little
+26 311 117 4 gues
+11 330 41 6 fire
+0 0 347 1  what he
+0 10 685 0 der
+0 0 240 2  apple
+0 0 461 0  left 
+0 0 683 0  it.
+8 362 16 10 bab
+0 206 0 0 in love with
+74 451 81 1 even 
+219 17 0 0 she said she
+0 0 327 0  looks 
+0 0 322 3  lives
+212 288 0 2 you'll 
+0 171 0 0 planning on 
+20 194 5 1 think
+3 346 89 12 word
+323 169 0 4 we'll 
+15 253 9 11 histor
+5 262 0 0 a big 
+0 0 381 0  and layla
+0 117 0 0 didn't think
+0 0 285 0  done that
+0 0 238 2  family
+0 0 634 0 ing the 
+0 0 197 0  boyfriend
+0 0 378 4  kids
+0 0 556 4 , tom
+0 197 0 2 christmas
+0 145 0 0 seemed to be
+19 176 2 13 scien
+12 264 43 6 break
+15 354 0 0 meet
+2 102 162 0 courage
+262 11 0 12 i want 
+0 0 298 0 cient
+11 384 71 8 art
+0 0 505 2  up 
+2 10 512 1 ew
+0 616 105 0 us.
+0 0 150 0  behind
+4 20 545 2 ted
+0 0 245 1  expected
+0 0 220 1  accident
+508 0 0 2 i think tom
+0 636 10 7 them
+0 0 528 5  to get 
+0 0 281 1  gets 
+19 230 0 10 summer
+12 429 20 37 sha
+13 253 38 1 respect
+0 0 294 1  saw
+0 0 454 5  play
+1 173 12 5 direct
+0 357 4 1 used to 
+0 0 429 0 ous 
+0 0 553 20  with the 
+94 96 0 0 would
+129 0 0 0 didn't you
+7 2 534 12 ak
+2 365 0 2 others
+0 0 423 1  job.
+0 0 285 0  at all.
+8 341 68 8 plane
+3 242 18 8 control
+0 0 150 47  years old
+0 0 249 0  realized 
+0 0 96 0  neighbo
+0 0 602 0 ation.
+120 11 0 2 aren't you
+0 0 351 5 , and
+8 324 4 0 wearing 
+0 0 484 17  where 
+19 28 453 59 ka
+41 240 81 79 eng
+15 227 245 7 ele
+0 0 125 0  aren't
+16 470 12 7 pay
+0 0 356 0 ries
+258 268 8 12 are you
+3 188 304 8 ring
+1 53 536 4 ner
+1 0 484 0 ved
+1 228 194 0 enti
+5 228 81 1 compl
+21 320 38 2 fish
+4 262 57 12 scr
+445 48 0 6 if you 
+0 0 564 0 ck.
+0 176 0 0 happening
+0 0 263 0  or not.
+0 0 295 2  a few
+0 0 262 3  shoes
+0 1577 156 1 it.
+0 0 532 0 ed in 
+0 330 63 18 eas
+6 422 125 35 sk
+0 0 348 0 lled 
+13 51 519 11 ast
+22 256 83 6 under
+0 0 316 0  knows
+1 0 383 0 nna
+145 16 274 123 mart
+11 249 2 143 sand
+7 301 7 2 loc
+10 689 38 1 its 
+1 317 6 1 still
+2 280 10 35 city
+0 0 339 1  sw
+0 1 353 1 cess
+0 244 0 3 i am
+0 0 444 10  be 
+5 157 330 13 ci
+23 455 128 18 sp
+0 0 322 0  ate 
+3 114 364 2 ear
+0 0 573 216 t 
+0 0 228 0  must
+0 0 777 36  s
+5 134 0 0 the bathroom
+0 0 326 6  like a 
+0 0 270 0  like to 
+0 29 547 2 led
+0 0 1020 1 s?
+16 297 0 23 four
+0 0 637 46  the
+0 0 686 3 er 
+11 326 0 0 such a 
+3 271 0 0 help us
+2 164 0 2 sentences
+169 105 594 12 iv
+0 263 270 48 a
+3 205 259 1 cus
+0 0 491 3  of a 
+320 11 0 38 i'd like to 
+0 0 246 0  knew
+0 0 308 0  wrong.
+8 321 0 0 saying
+13 473 35 14 boy
+0 0 430 2  can
+0 0 296 0  worked
+137 380 0 2 you were 
+0 0 380 0  morning.
+65 280 18 5 most
+0 0 169 8  countries
+232 0 0 16 tom thinks
+0 0 479 0 ed for 
+0 0 531 3  back
+19 139 186 87 nu
+0 0 166 1  in front of
+0 477 48 0 us 
+0 0 345 0 cation
+0 0 116 2  written
+88 355 14 1 many
+4 320 5 3 other
+0 604 34 1 work.
+0 0 321 3  school.
+0 723 6 1 life.
+116 188 6 5 give me 
+0 0 373 1  back to 
+58 464 0 1 the world
+2 204 136 2 equ
+0 0 440 3  of the 
+441 5 0 112 i've 
+0 0 153 1  information
+0 0 439 0 ated 
+0 0 413 9  never
+0 0 567 0 ers.
+2 43 462 0 ord
+1 4 304 0 lla
+28 275 0 0 more than 
+0 0 319 0 rder
+0 0 382 6  put 
+0 0 420 0 ack
+0 0 193 0  seem to 
+0 0 222 1  meeting
+71 290 6 2 once
+3 358 12 6 wind
+0 0 240 2  won
+0 0 338 0  told me
+0 0 228 9  do not 
+4 237 150 3 emb
+6 311 2 1 thinking
+0 0 283 54  years
+0 150 0 0 happened to 
+0 293 74 0 table
+12 245 178 9 ev
+0 0 416 0  here?
+190 0 0 0 tom said tha
+0 0 182 1  towards 
+2 315 13 4 reach
+0 0 502 1 ned
+0 0 254 4  outside
+0 0 277 1  sense
+0 209 26 0 willing to 
+0 0 403 0  with him.
+5 361 0 5 ref
+0 0 319 0 orrow
+21 383 136 56 fe
+0 0 279 38  algeria
+8 187 0 0 mistakes
+0 0 320 0  know 
+9 320 7 6 ski
+0 0 357 1  off 
+0 0 301 4  if i
+0 128 0 0 seems to be 
+0 734 1 0 car.
+0 0 263 0 've been 
+6 315 73 10 sta
+0 0 395 0  do that.
+15 310 17 13 pea
+0 210 79 0 ground
+270 0 0 1 tom says he
+2 136 316 4 ext
+0 0 417 6  from 
+11 394 4 3 rep
+13 189 146 0 ign
+488 190 16 10 it is 
+0 449 169 7 way.
+0 19 373 3 rit
+0 0 191 2  the same
+0 0 185 0 've got to 
+0 0 412 2  to see 
+114 54 0 1 since 
+4 274 5 2 building
+0 203 86 11 awa
+4 83 366 18 ash
+0 278 16 0 allowed
+7 177 143 57 vie
+597 1 0 14 mary is 
+7 363 16 6 fast
+326 62 0 6 maybe 
+0 0 587 54  de
+6 301 0 0 studying
+0 185 0 0 america
+1 276 6 1 interesting
+0 0 160 5  since
+0 0 432 0 ating
+0 0 248 0  ago.
+0 139 0 0 disappointed
+2 191 0 0 no longer 
+0 0 560 0 se 
+0 0 360 0 ual
+0 374 0 0 tell you
+0 0 169 5  also
+0 0 146 0  afternoon
+326 0 3 88 dan
+0 0 502 2  in boston.
+0 1 394 0 reat
+0 0 172 0 y say that 
+15 328 15 7 bir
+36 270 1 10 about 
+0 0 214 0  first time
+0 0 240 1  was born
+29 74 100 1 though 
+2 238 17 1 impress
+0 0 269 0  looked
+0 0 261 2  learned
+0 0 267 4  yesterday
+0 0 452 1 ary
+0 0 770 0 ise
+4 402 0 0 time to 
+273 57 0 7 how long 
+0 0 274 0 ldi
+0 312 0 3 party.
+16 224 18 45 whi
+176 227 0 2 did tom 
+0 426 4 0 best
+0 0 218 2  going on
+13 36 360 53 ze
+21 247 16 3 hone
+10 227 0 2 running
+0 132 0 0 conversation
+0 0 432 2  to me.
+210 241 0 11 which 
+81 31 377 71 and
+0 0 479 0  him 
+5 234 0 5 morning
+2 142 0 64 university
+0 0 503 1 ning
+35 284 1 5 learning
+0 0 556 16  to 
+13 228 0 0 finish
+66 326 7 0 try to 
+0 45 224 0 lect
+0 0 387 4  still
+4 98 7 1 written 
+0 0 249 0  likes
+8 350 40 1 rest
+0 0 499 19  their 
+13 125 163 2 cover
+0 0 449 2  that you
+0 0 467 1  and mary
+1 173 0 2 impossible
+0 0 108 281  it's 
+4 233 18 11 produc
+12 212 0 10 doctor
+0 0 175 2  earl
+0 0 459 6  in my 
+0 0 113 0  hasn't
+9 160 245 10 ches
+2 137 1 0 continue
+0 0 347 2  off the 
+0 0 301 0 ular
+0 0 276 0  longer
+0 4 407 0 able 
+12 315 4 36 swe
+186 895 33 1 it 
+239 0 0 7 i wish 
+10 335 20 6 cont
+0 0 145 1  mountain
+0 0 416 0 ments
+1 1 433 0 dic
+0 286 1 1 told
+1 315 71 0 days
+1 6 329 8 cle
+68 249 0 2 acc
+0 0 371 0 ations
+6 222 0 4 return
+0 0 603 0 ment.
+0 0 259 0 ustr
+31 188 1 3 actually
+0 0 430 2  just
+0 0 336 1  already 
+0 0 443 0 ible
+7 305 1 67 looking
+55 1 395 1 ame
+0 0 275 2  loves 
+46 519 21 7 a s
+338 314 0 14 who 
+0 0 366 2  around 
+0 180 0 0 looked like 
+0 0 240 0 ically
+0 0 416 0 ed me
+332 0 0 34 tom and i
+7 375 3 3 hat
+0 0 391 12  with his 
+0 447 1 0 friends.
+125 376 6 5 now 
+0 0 240 0 rew 
+10 246 3 11 appl
+0 0 285 0 y told me 
+9 245 83 11 pho
+9 366 37 4 real
+0 217 0 0 possible
+3 299 11 5 tea
+0 0 204 4  gre
+0 0 2 164  aren't you?
+301 155 0 5 we were 
+0 0 411 7  in this 
+20 147 9 0 either
+0 0 169 1  very much
+0 0 186 0  shopping
+5 140 1 9 second
+0 0 392 9  as
+0 0 273 15  months
+0 0 270 0  what she
+341 6 0 48 i've been 
+0 0 369 0 ful 
+0 0 307 0 ound
+0 0 475 4  over
+0 0 348 5  when he
+0 0 165 0 n't 
+62 327 4 7 fre
+0 0 269 0  layla's 
+0 358 88 0 days.
+275 12 1 95 i love 
+0 0 267 1  evening
+0 0 258 1  looks like 
+315 125 0 27 what's 
+215 6 0 6 i wonder if
+211 51 0 1 you don't
+3 156 3 6 member
+0 117 0 0 talking abou
+0 0 138 0  managed to 
+0 0 383 0  soon.
+4 228 13 1 atten
+2 193 0 3 wonder
+0 0 148 2  supp
+0 0 122 0  would've
+13 287 31 36 cal
+278 122 0 6 you can't 
+10 354 4 3 inv
+0 0 242 4  shar
+17 57 289 79 tur
+0 0 282 6  does
+0 0 205 1  coll
+0 0 230 207  "
+4 130 132 6 round
+0 626 23 2 do.
+0 0 377 20  su
+0 0 473 1  of his 
+13 242 8 1 hang
+288 3 0 7 where did 
+12 39 278 30 ven
+0 247 0 0 looking for
+0 0 627 0 le 
+222 139 0 0 does tom 
+24 256 2 5 hur
+0 0 386 0  well.
+0 0 394 0  off.
+0 0 151 6  whatever 
+65 366 0 1 the door
+0 129 16 2 respon
+0 0 323 1  looked 
+0 0 180 1  seem to be 
+0 0 487 1  us
+17 349 0 7 first 
+0 0 346 0 aste
+645 72 1 6 he is 
+0 0 622 17  be
+0 232 11 4 cause
+0 307 2 1 lose
+0 0 538 49  you 
+0 0 182 3  condition
+4 287 71 1 stor
+0 0 282 4 , but i
+0 0 261 0  opened 
+6 72 247 1 serve
+21 378 14 13 fo
+1 1 384 3 gin
+13 277 4 0 walking
+2 287 0 1 tall
+4 274 0 23 five
+0 0 357 0 s are
+0 0 182 0  returned
+0 0 401 0  for you.
+0 0 312 0  didn't have
+2 269 12 2 inten
+0 0 247 1  away from 
+0 0 205 1  moved
+6 229 129 3 lying
+0 0 465 32  so
+0 0 149 3  speci
+285 0 0 120 i need to 
+4 360 3 10 spe
+10 152 76 145 ama
+5 358 66 25 gi
+0 27 261 0 unc
+0 0 204 0  stayed
+0 0 436 2  that 
+0 0 195 6  pra
+5 140 12 1 build
+0 0 270 0  favorite 
+0 1 312 0 ute
+0 0 288 0  works
+198 81 0 3 today
+243 8 0 145 i'd 
+0 143 0 0 succe
+0 0 338 4  to say
+0 0 138 0  no idea 
+0 0 146 1  minute
+0 0 352 0 ary 
+0 0 118 1  future
+1 376 0 3 times
+0 0 370 0  tom was 
+158 0 0 1 ziri and ri
+0 0 555 16  her 
+4 152 0 1 driving
+0 0 192 0 pping
+0 482 2 0 win.
+57 311 1 2 leave 
+0 0 272 3 , but
+6 229 2 43 dec
+18 305 0 0 you want
+29 129 298 25 wi
+0 0 218 0  and rima 
+132 19 0 4 what kind of
+5 260 71 14 pen
+0 0 197 0  last week
+0 0 352 0 ed him
+12 45 409 35 ni
+5 220 280 15 los
+0 0 205 3  as soon as 
+399 0 0 62 tom wasn't 
+0 0 555 0  this.
+1 226 34 7 hop
+0 0 357 1  out of the 
+0 275 189 15 t
+0 304 29 4 known
+9 179 112 0 rent
+1 193 53 0 patient
+0 0 224 2  all day
+0 230 125 22 c
+9 107 158 92 tu
+154 130 145 49 don
+0 0 249 0 ection
+0 0 162 0  forgot to 
+2 4 314 6 avi
+0 0 448 0 ive.
+0 0 413 5 ng
+0 0 201 0  feel like 
+0 0 291 0 lle
+0 0 285 2  together
+2 67 258 8 gh
+9 0 320 8 ron
+1 288 0 0 looking for 
+20 246 20 1 quit
+0 0 140 0  stopped
+0 0 205 0  wants
+0 0 150 2  finally
+152 187 29 8 now
+32 187 0 0 the next 
+0 0 920 16 n.
+24 444 0 2 everything 
+6 100 436 4 ps
+4 119 178 18 tro
+0 297 69 20 b
+52 200 193 130 sa
+0 0 206 0  arrested
+1 129 0 12 univers
+0 1 835 64 m.
+19 229 119 37 ban
+0 0 426 91  we
+10 184 0 0 a small 
+4 139 223 6 vis
+2 277 0 1 offer
+12 152 570 20 ice
+1 411 21 4 heard
+0 0 190 1  does not 
+18 362 0 0 what i
+0 0 133 2  monday
+0 0 265 0  what you
+0 0 183 0  any more
+0 0 165 0  very well.
+0 0 189 10  haven't 
+0 0 359 0 tle
+187 0 0 1 i knew that
+0 0 205 1  news
+497 0 0 4 tom is a 
+0 0 210 2  so much
+0 0 246 0  asked me
+0 0 340 0 tic 
+0 0 277 0  told mary
+0 0 315 0 lls
+2 237 9 3 manage
+494 0 0 6 ziri was 
+0 0 296 3  enough
+46 121 141 20 but
+279 134 0 5 we have 
+39 399 0 1 the most 
+15 196 4 0 happ
+0 0 450 8  like 
+5 431 86 0 wear
+400 0 1 53 tom has
+25 8 121 218 af
+0 0 192 0 mitted
+0 0 284 3  behind 
+0 0 366 10  was a 
+0 0 159 1  seem 
+2 284 1 2 fee
+49 273 0 0 show 
+7 311 7 0 seen
+0 0 297 0  needs 
+9 377 0 1 remember 
+7 324 0 2 better 
+0 0 151 1  refused to 
+4 236 4 5 cult
+8 284 0 0 talk to 
+244 88 0 2 we need to 
+0 0 319 1  right now.
+213 6 0 23 i need 
+0 0 217 0  shop
+1 245 0 0 whether tom
+0 0 94 1  hadn't
+106 413 2 3 all the 
+4 209 2 4 interest
+754 0 0 24 sami 
+0 0 326 0  every day.
+0 0 147 2  might
+5 227 18 13 mou
+0 87 261 1 ago
+0 0 393 6  who 
+0 131 143 7 covered
+0 0 277 0 fect
+8 235 16 4 take
+0 3 358 0 ave
+0 0 249 1  seems 
+0 0 177 0  don't think
+8 256 0 1 a great 
+0 0 266 0 ature
+0 0 413 3  time
+0 0 238 0 hirt
+0 0 364 0  year.
+0 0 335 33  mean
+0 0 182 3  somewhere
+84 153 100 43 of
+19 335 153 1 sit
+5 255 0 0 buy a 
+0 0 112 5  exactly
+0 0 140 1  danger
+0 0 235 0  with mary.
+0 0 167 0  received 
+0 0 173 0  studied 
+0 0 700 1 ity
+0 0 257 0  told tom
+3 203 75 2 mov
+292 11 0 34 i haven't 
+0 0 246 20  hasn't 
+230 177 1 11 you are 
+4 264 24 15 spo
+0 0 202 2  party
+3 209 64 10 fac
+0 0 233 0  closed
+3 375 0 0 a very 
+3 158 111 0 action
+12 369 9 0 a c
+2 1 271 1 anc
+1 79 165 3 mission
+10 85 295 33 ang
+273 82 118 2 at 
+14 375 0 0 an a
+0 0 267 1  said that 
+17 254 0 20 speaking
+0 0 279 0  being
+0 0 230 0  showed 
+0 0 482 5  t
+5 240 24 2 scar
+1 6 272 1 pend
+9 472 113 64 sy
+0 0 376 0 dle
+0 290 0 1 ziri
+0 112 402 1 age.
+4 255 0 3 report
+0 1 334 0 lig
+11 224 1 11 pla
+331 25 0 6 do you have 
+0 0 321 1  broke
+0 0 293 0 ed up 
+0 0 451 0  anything.
+0 0 162 11  than
+0 0 489 24  this 
+0 167 3 8 grou
+0 0 272 0 lish
+11 158 1 3 prepar
+0 0 223 0 cious
+0 0 345 0 ing a 
+7 200 9 0 usually 
+0 0 351 0 ty 
+7 294 51 12 met
+0 0 442 0 ize
+0 0 174 1  visited
+0 0 236 9  tw
+0 185 21 0 stood 
+2 89 163 0 rac
+11 308 1 0 do what 
+0 0 168 1  last year
+0 0 172 0  watched 
+0 0 216 0  the truth.
+10 260 14 10 gl
+0 0 304 2  think
+0 0 156 1  prepared
+0 0 225 0  hel
+310 0 0 103 i saw 
+1 60 214 0 lent
+255 7 0 51 i don't want
+0 0 230 0  know tom
+0 0 219 14  crying
+0 0 180 0 'd better 
+0 1 272 0 ense
+0 0 173 0  look like 
+0 3 374 1 ano
+51 72 109 141 chi
+2 591 28 0 here.
+0 0 363 0  himself.
+5 249 41 20 fu
+11 124 0 0 swimming
+0 0 142 0  i've ever 
+0 0 186 0  blo
+2 173 0 1 family 
+0 0 277 0  told you
+2 194 79 14 dia
+26 304 0 2 a new 
+0 0 289 2  girl
+251 24 0 6 why don't 
+0 0 389 0  did that.
+0 0 251 0  happened
+1 39 245 2 vent
+0 26 456 0 ice.
+0 0 413 6  rima.
+0 0 153 0  better than
+0 0 335 0  went 
+199 0 0 163 tom knows
+0 296 2 0 way to 
+0 0 93 1  wrote
+0 0 274 1  feel
+1 182 0 1 three years
+173 0 0 1 i knew tom
+0 284 1 1 lost
+0 0 241 0 ately
+0 0 220 0  concern
+0 0 217 2  def
+5 252 3 0 playing 
+0 0 281 3  mary was 
+0 0 152 0  bought
+2 277 223 4 or 
+0 96 215 0 ears
+4 80 216 7 ug
+0 0 131 3  admi
+406 0 0 29 i like 
+0 0 229 2  a little
+13 235 11 27 char
+0 0 181 2  actually 
+0 112 53 0 appoint
+0 0 176 0 tually
+0 99 271 0 less 
+81 50 1 9 from 
+0 0 339 0  with tom.
+0 0 311 0  tonight.
+87 192 0 7 look at 
+0 0 417 1 ed 
+13 222 4 1 come back
+4 290 69 2 lie
+0 0 330 1  to stay
+0 0 615 13 r.
+0 0 425 0 ated.
+0 0 190 0 t he thought
+0 0 155 0  forgot 
+0 14 239 1 ration
+0 0 213 0  be able to 
+0 0 524 0 ive
+0 0 248 0  might not 
+0 149 0 0 not going to
+0 0 106 0 ternational 
+0 0 276 1 , is
+7 272 0 0 different 
+119 18 0 2 could
+0 0 333 0  to eat
+0 0 203 2  needs
+7 219 75 7 str
+3 17 259 1 rig
+4 223 121 20 pan
+0 0 165 0  canadian
+0 0 238 3  under 
+0 0 259 0  speaks
+0 0 349 0  for me.
+0 0 246 1  exactly 
+10 198 81 9 vic
+10 175 0 0 careful
+0 0 230 0  bought a 
+0 0 291 0 pped 
+11 103 339 15 ton
+0 0 547 0 ies.
+0 85 0 0 against the 
+0 0 215 0  like this
+203 52 0 4 there's no 
+0 0 320 6  sp
+1 205 0 0 talk to
+0 0 204 3  passed
+188 135 0 3 my father
+138 84 0 20 thank you
+0 6 318 0 fic
+2 107 15 1 believ
+0 0 103 0  want me to 
+0 0 321 0 , but 
+0 0 258 15  inst
+0 0 308 1  about that.
+10 242 0 0 at home
+0 0 323 0 ists
+0 143 0 0 enough money
+0 0 540 1 ish
+0 0 198 2  thre
+0 0 227 0  the world.
+5 210 94 25 mag
+0 366 1 2 him.
+0 0 249 0  helped 
+2 200 1 1 believe
+3 325 53 3 too
+8 239 0 0 the hospital
+22 274 0 1 you'd 
+0 0 125 0  refuse
+5 31 246 31 tim
+12 228 0 1 drinking
+0 347 68 0 night.
+0 0 348 10  people.
+56 213 0 0 bring 
+2 231 2 19 thir
+0 0 363 0 ities
+138 43 124 24 eli
+3 247 32 6 mine
+0 0 225 0 cc
+0 0 110 0  animal
+0 0 328 0  them 
+0 0 382 0 ting 
+0 0 235 0  thinks 
+0 0 518 0 s in 
+0 0 307 0 nch
+0 1 419 0 able.
+0 0 258 1 nish
+9 180 177 12 lad
+186 93 0 6 will you 
+5 192 0 3 enough
+0 283 0 0 that he was 
+1 5 275 2 cis
+1 182 0 0 better than 
+11 220 42 35 cha
+13 14 0 198 new 
+0 0 489 7 s the 
+0 0 142 6  practice
+7 217 46 0 allow
+8 289 29 25 mad
+0 0 227 0  had no 
+0 0 77 0  wouldn't
+0 0 175 1  cry
+0 0 224 0  early
+302 0 0 27 tom doesn't
+0 0 143 1  ought to 
+6 247 0 1 watching 
+162 212 0 3 we should 
+0 72 190 1 fully
+0 0 234 0  i can 
+0 0 215 5  animals
+0 0 195 0 ession
+11 243 4 1 out of 
+0 0 269 0 ream
+0 0 188 0  have no 
+1 42 211 1 qua
+0 0 346 3  is very 
+21 252 0 1 see you
+0 0 204 0 dition
+13 117 0 74 hung
+0 0 284 4  more than 
+0 0 240 0  knew that 
+6 129 5 1 practic
+51 370 0 1 the first 
+10 206 4 1 personal
+178 48 0 6 is this 
+0 0 202 0  at home.
+0 0 347 0  before.
+0 0 197 0  called
+0 0 415 5 , he
+0 0 459 0 ist.
+220 5 0 25 i've never 
+0 0 140 1  month
+0 0 253 0 cial 
+0 0 309 0 ced
+0 0 329 2 s have 
+0 0 181 6  offic
+0 0 189 4 , which
+0 0 105 3  suppose
+4 277 2 12 inf
+0 40 208 0 ease
+52 212 0 1 the problem
+0 0 105 2  studie
+0 0 171 0  station
+28 261 1 1 take a 
+8 233 16 0 reading 
+0 0 282 0  berber.
+0 0 321 2  french
+0 0 222 0  the window
+0 0 426 0  down.
+0 0 240 0 ffer
+15 48 272 16 ros
+9 255 40 7 gr
+0 0 498 0 ce.
+77 94 0 0 even though 
+11 215 91 53 mos
+0 237 4 1 anno
+37 19 322 9 ger
+0 0 315 34  years.
+7 104 4 173 wal
+4 161 0 0 another
+0 0 197 1  began to 
+0 0 197 2  their
+0 0 137 0 d mary are 
+310 0 1 16 i just
+29 330 0 0 the best 
+586 1 15 15 mary 
+229 64 0 1 we don't 
+0 0 226 0  deal
+0 8 388 0 ting
+248 113 0 5 we are 
+8 303 20 2 sl
+14 228 7 6 enter
+5 274 144 17 ki
+0 0 262 0 ality
+0 0 257 0  needed to 
+0 0 222 1  started to 
+0 0 332 0 ent 
+0 0 145 0  extremely 
+0 0 195 3  during 
+0 0 150 0  susp
+5 285 7 31 fil
+0 0 190 0  started
+102 237 12 1 most 
+0 0 345 4 , i 
+1 227 44 0 list
+0 0 222 2  wrote 
+0 9 417 0 ate.
+6 128 161 6 anti
+13 184 0 0 the kitchen
+166 177 0 7 do you
+0 0 166 1  mess
+0 0 234 2  should have
+0 0 372 0  her.
+0 0 177 0 ong 
+0 0 322 0  to help
+84 11 0 2 yesterday
+170 24 2 10 was 
+0 0 239 0  weren't 
+43 119 268 11 wel
+182 233 0 5 you don't 
+0 0 293 0 ck 
+6 211 68 21 org
+5 174 61 25 prin
+0 0 365 6  dis
+287 0 0 8 tom didn't
+231 82 0 10 it's
+0 0 370 11  all
+0 27 101 0 cycle
+5 31 312 36 ya
+1 0 314 0 ake
+0 131 569 4 on.
+3 82 223 6 fort
+2 241 14 0 waiting
+0 0 181 0 'll
+0 0 267 2  believe
+1 248 50 0 ris
+193 12 0 15 why are you 
+0 0 1003 51 d.
+204 123 0 0 there was 
+0 0 177 0  to do this
+0 0 225 1  rima's 
+0 0 313 0  layla.
+0 0 233 0  know what 
+4 223 0 2 sleeping
+2 4 406 12 ny
+65 92 16 2 while 
+0 0 296 1 nis
+0 0 154 2  afraid of 
+0 109 0 0 wanted to go
+196 2 0 8 i wish i
+173 84 5 65 may
+0 13 236 1 pose
+0 0 257 0  i was 
+0 0 399 0 ty.
+0 0 234 0  for him.
+0 31 166 3 range
+0 0 194 4  because of 
+11 25 281 28 mal
+0 237 74 12 m
+0 0 354 0 ers 
+90 87 3 107 yes
+0 0 361 18  all 
+3 130 134 0 band
+6 248 9 3 dance
+64 110 91 1 each
+0 0 466 21  f
+0 0 379 7  pro
+0 0 175 0 iously
+0 26 223 2 stro
+58 194 0 5 tell me
+6 237 18 3 main
+0 0 260 0 ed into 
+153 167 0 4 you know
+139 63 1 2 were 
+0 0 273 1 ust
+0 0 312 21  by the 
+2 31 524 2 ide
+0 352 55 0 happy.
+5 118 20 0 having
+10 267 0 1 bad 
+0 0 281 5  on my 
+37 171 0 3 hope
+0 0 289 0  used to 
+0 0 284 0 ce of 
+144 69 73 35 mat
+3 186 0 1 contr
+0 0 303 0  family.
+0 0 140 0  told him 
+0 0 82 7  thou
+0 0 440 0 ity.
+0 0 181 1  concer
+0 0 184 27  minutes
+0 0 261 61  algeria.
+0 0 357 0 ted 
+0 113 269 2 pos
+0 0 249 32  met
+0 0 353 0  back.
+0 194 0 0 believe that
+0 0 133 0  interested
+0 0 201 0 bility
+3 208 90 0 pris
+26 343 0 33 sal
+4 177 5 0 notice
+0 0 199 0 essi
+7 18 348 6 mes
+0 0 122 0  older than 
+8 162 184 6 med
+311 86 1 5 it's not 
+0 19 288 0 rely 
+0 0 311 0  each other.
+0 0 374 0 ry.
+0 0 247 0 ock
+0 0 435 0 s for 
+0 0 432 0  me.
+0 0 206 1  lives in 
+88 39 0 1 we've
+0 0 286 0 ed on 
+0 100 0 0 interested i
+271 0 0 21 mary said 
+0 0 269 0  person.
+0 0 304 0 ed her 
+0 0 299 0  with you.
+0 0 306 0  mary 
+0 0 294 0  early.
+0 236 11 5 fir
+0 0 143 2  weather
+0 0 160 0  could be 
+6 248 0 1 go to the 
+1 143 0 0 decide
+32 83 0 0 don't
+0 0 385 4  have 
+0 0 191 2  know that 
+167 98 0 0 you need to 
+0 0 143 0  caught
+0 0 349 0  happen.
+1 0 275 0 tch
+164 0 0 33 willi
+0 0 374 0 ance.
+54 327 0 0 what tom
+0 236 0 0 sent 
+0 0 176 3  buil
+0 0 132 4  japanese
+3 123 221 2 tor
+0 79 348 2 ther
+3 103 210 4 mate
+0 0 180 0  have any 
+2 0 272 0 oke
+0 0 243 0  should've 
+0 0 227 4  sa
+0 0 213 6  languages
+10 190 37 21 bu
+0 0 273 0 ed up
+0 0 423 0 ine.
+0 0 315 3  right
+0 0 332 0 ary.
+0 0 171 0  enjoyed 
+0 0 393 0 ding 
+0 0 264 0  has to 
+8 215 13 3 eating 
+0 0 354 30  so 
+0 0 215 0 ffic
+0 216 0 0 ready to 
+0 0 107 0  felt
+0 143 276 16 s
+0 224 1 0 telling 
+0 0 189 0  asked mary
+171 144 0 6 they are 
+0 0 219 0  tom would 
+0 0 190 0 ull
+100 38 0 1 we're
+0 0 190 2  as much 
+130 271 0 0 we can 
+3 173 0 0 the end of 
+0 0 318 0 ed that 
+22 201 0 0 the way 
+0 0 266 2  that they
+0 0 215 0 arl
+2 188 1 2 playing
+0 0 412 0 ts.
+3 192 0 0 go there
+0 94 30 1 polit
+146 51 0 4 is tom 
+0 0 119 0  used to
+2 355 0 4 good.
+0 0 162 0  know what
+1 246 0 2 pain
+0 0 289 0 ed at 
+203 8 0 30 i think i
+202 17 0 27 what do you 
+0 121 0 0 going to get
+278 7 0 46 i have a 
+0 0 291 0  to do that?
+0 0 180 0  his own 
+202 7 0 9 how do you 
+0 0 530 97 th.
+0 0 164 7  abo
+0 0 251 0  wanted 
+0 0 212 0  up with 
+0 0 196 0  know that 
+0 0 265 1  asked 
+0 0 176 0  seems to 
+48 165 0 0 the whole 
+0 0 195 1  live in 
+5 210 9 0 eating
+0 0 203 0 rance
+49 123 0 0 make sure 
+0 0 290 0  happened.
+4 226 1 2 a bit
+209 4 0 23 i'm sorry
+52 70 0 1 you've
+260 87 0 29 what is 
+0 0 117 1  flower
+0 0 211 2  had been 
+0 0 173 1  promised
+1 34 198 0 rop
+0 0 233 0  door
+0 0 365 0 ence.
+9 284 46 2 mis
+0 30 311 1 ret
+369 0 0 46 i thought 
+0 0 251 6  at a 
+0 287 47 0 thing.
+0 0 201 1  become 
+4 228 0 0 they'd 
+0 0 333 0  to boston.
+0 184 8 22 called 
+11 241 0 0 drink 
+0 0 165 0  told me she
+0 0 335 0 ness.
+0 0 147 0  next week.
+0 0 283 0 ing me
+35 192 0 0 the meeting
+0 0 209 0  liked 
+0 0 136 18  as well as 
+0 0 293 2  hard
+0 19 203 1 cul
+0 0 305 0 ake.
+15 261 2 0 an in
+0 0 277 0 es are 
+4 175 5 30 lou
+0 0 251 2 , but he
+0 0 308 40  there
+5 179 0 0 talk about 
+17 224 3 6 long 
+0 0 277 0  for me
+0 0 132 1  tried
+0 0 299 0 ell 
+0 0 173 0  why tom
+0 0 185 4  when i
+0 0 295 109  she
+0 0 585 8 d 
+0 0 327 1  of the
+0 0 134 0 ealth
+0 0 104 1  last night
+348 0 0 62 sami's 
+5 163 0 0 admit
+0 0 270 0  themselves.
+0 0 220 0  with her.
+0 0 68 0  weren't
+0 0 266 0  everything.
+4 183 18 2 standing
+0 0 268 0 ating 
+0 0 238 10  to buy 
+0 0 228 0  likes 
+9 160 0 1 think about 
+24 285 6 5 any
+54 15 0 4 without 
+0 0 235 7  pri
+35 185 0 0 the news
+7 142 26 33 medi
+0 0 303 32  one
+0 0 294 0  it?
+0 0 214 1  down the 
+0 0 282 1  time.
+0 0 122 0  doing this
+0 0 246 0  better.
+9 187 0 6 eight
+0 0 350 7  car
+0 158 32 0 likely to 
+0 0 288 24  people
+0 152 0 16 american
+7 206 5 5 stre
+1 77 160 3 site
+0 12 206 1 ache
+0 259 38 1 tired.
+0 0 180 0 , didn't 
+0 0 147 1  little 
+0 0 240 0  last night.
+0 0 344 3  her
+164 83 0 1 you have to 
+121 150 0 2 you've 
+31 199 6 1 write 
+0 0 161 0 ook
+0 0 242 7  sc
+2 4 383 6 ding
+0 0 91 2  several
+0 0 208 0  enough to 
+11 66 16 3 together
+0 0 197 1  dist
+208 10 20 50 and 
+0 0 286 0  myself.
+1 226 41 3 sure 
+203 102 0 5 there is 
+1 74 206 4 ran
+0 0 159 0  arrive
+0 0 231 0  careful
+0 55 139 0 ought
+0 0 121 0  is going to
+43 174 0 0 the party
+4 126 0 39 national
+38 193 9 0 soon
+0 0 279 0  to come
+0 131 53 1 stru
+0 0 149 1  want to go
+0 35 192 2 ended
+0 0 134 1  the right 
+0 0 172 0 essed
+2 107 0 2 in front of 
+0 0 191 0  played 
+0 0 168 1  taken
+0 275 61 0 late.
+177 68 0 2 we have to 
+0 171 0 0 through the 
+206 2 0 66 i don't like
+0 0 201 0  about this
+15 287 9 2 a p
+0 0 258 4  m
+5 163 77 17 hy
+0 0 188 0 cial
+37 174 0 0 ask tom
+21 45 258 35 mer
+0 2 248 0 urn
+0 0 91 0  can't
+0 0 231 2  cha
+0 0 260 9  some
+0 128 11 3 about
+0 0 268 1  man.
+0 0 349 13  c
+0 0 188 0  done.
+0 0 294 3 ade
+191 188 0 1 he didn't 
+0 0 243 1  up to 
+0 0 232 0  for us
+0 15 367 7 les
+0 151 1 3 caus
+0 0 229 1  ja
+202 58 0 1 there's a 
+0 0 313 8  bo
+0 0 336 4 en 
+0 0 182 0 's going to 
+0 0 194 1  loved 
+4 120 166 19 shi
+0 0 246 0  afternoon.
+1 121 148 2 mot
+295 81 0 3 he has 
+0 158 11 0 decided
+0 0 195 1  into
+3 70 207 7 tin
+0 0 328 0 ard.
+2 192 7 6 roo
+0 0 191 2  through
+0 0 300 0 ous.
+0 183 13 0 likely 
+2 228 7 6 fam
+3 239 0 0 she'd 
+245 150 58 7 in the 
+7 108 183 111 ind
+0 0 267 0 ions
+0 2 249 0 ket
+4 165 115 3 red 
+0 0 204 1 nge
+0 0 275 8  in the 
+0 0 258 1 uri
+254 0 0 9 i have to 
+4 181 193 3 int
+0 166 8 1 finished
+0 0 237 1  came to 
+0 0 211 0  wants 
+0 0 258 0 ed tom
+0 176 12 0 killed
+0 0 241 0  month.
+15 243 40 1 come to 
+0 0 239 0 ed her
+0 0 212 0  tom will 
+6 204 0 0 an ex
+57 110 0 0 when i was 
+0 0 222 0 ake 
+1 6 219 0 arr
+15 16 6 141 rom
+1 213 84 2 top
+0 0 111 2  certainly 
+0 0 186 1  at night
+0 0 182 0 ility
+0 0 179 0 ocked
+61 59 0 2 they're
+0 0 77 40  kil
+0 0 304 0 ful.
+10 313 0 1 go to 
+0 152 1 1 i can
+11 223 14 3 tel
+12 172 0 0 the only one
+0 0 228 0 ed out
+0 0 263 2  to make 
+0 179 1 0 takes 
+0 138 0 0 went to the 
+20 192 0 2 listen to 
+0 0 172 0  asked tom
+135 67 0 2 there were 
+3 120 69 0 prove
+32 237 17 0 one of the 
+0 0 167 0  i should 
+0 0 360 7 st 
+1 137 64 7 prov
+0 0 311 0  of my 
+205 110 0 5 that was 
+11 212 0 7 four 
+0 0 118 2  born
+0 0 136 0  and i are 
+0 0 193 1  got a 
+0 0 201 0 ed rima
+0 0 170 0 rc
+0 0 286 0 ed it
+0 98 140 8 ope
+0 0 98 0 ctual
+0 0 302 0 ia.
+7 120 1 1 attention
+33 60 0 5 police
+1 1 233 1 lia
+0 0 193 0 rian
+20 159 7 8 will
+0 0 318 4  ex
+0 0 266 5  in your 
+173 55 0 5 have you
+0 0 249 1  a lot.
+0 69 166 3 vers
+0 0 116 1  suspect
+87 189 1 0 put 
+0 0 249 8  pu
+0 0 266 1  to work
+0 0 253 0  with me.
+0 0 213 1  hate 
+22 20 305 17 by
+0 0 275 1  to do
+1 181 0 4 danc
+116 100 0 1 the teacher
+12 57 5 109 sou
+0 0 146 5  mom
+0 0 180 0  would like
+0 0 258 0 iction
+0 0 190 0  caught 
+0 0 276 0  out 
+0 0 208 0 ssa
+0 0 182 1  tom's
+0 0 218 3  if he
+0 0 144 0 'd never 
+5 159 2 3 hum
+0 77 0 0 thought that
+71 0 0 4 algiers
+0 0 207 0  to him.
+45 15 201 7 rus
+0 0 321 0 ian 
+20 189 0 0 his wife
+0 0 128 0  don't want
+0 0 248 0  with us.
+0 0 142 0  think mary
+0 0 153 0  understand 
+0 209 1 0 me a 
+185 9 0 6 how did you 
+53 166 53 7 on the 
+0 0 191 0  to mary.
+3 141 0 0 the rest of 
+197 0 0 5 tom has been
+0 0 203 80  per
+0 0 254 4  last
+0 0 211 0  met 
+0 0 196 22  if you 
+0 0 333 2  is 
+0 0 201 0 y are
+0 0 227 0  you to 
+0 365 15 0 children.
+0 0 504 0 or.
+0 0 177 10  all of 
+96 21 0 0 do tom and 
+0 100 0 0 have enough 
+0 138 0 0 doesn't want
+0 0 192 0 atter
+0 0 236 5  open
+0 0 135 0 've done
+3 91 0 3 such a
+0 0 217 0  with tom
+0 0 231 0 ish 
+0 135 0 0 really think
+0 0 242 0  something.
+0 1 398 0 y, 
+0 179 0 0 all the time
+0 0 167 1  kabyle 
+0 0 203 1  with us
+0 0 165 0  that he'd 
+185 14 0 3 if i
+9 267 89 7 res
+12 199 90 1 len
+0 298 6 0 water.
+0 190 1 0 a bit 
+0 0 253 0  language.
+0 0 120 0 've got 
+213 7 5 6 can 
+0 0 209 1 tern
+0 0 158 8  when
+32 153 8 1 few
+2 209 2 0 got 
+174 59 0 3 you must 
+0 0 205 2  to meet
+1 5 175 39 eve
+0 26 153 0 riv
+0 0 260 3  for his 
+0 321 27 1 right.
+0 0 229 0  about it.
+0 0 200 3  of them
+0 0 209 3  bu
+0 0 127 1  colo
+162 107 0 0 did you
+205 9 0 31 i feel 
+335 1 0 44 tom will 
+0 0 122 0 eek
+0 0 148 0 epar
+2 89 0 0 publi
+127 113 0 1 my mother
+1 153 9 1 famil
+7 13 219 18 lin
+0 0 183 0  stopped 
+0 0 210 34  do you 
+7 13 115 14 mount
+0 0 179 0  algerian 
+5 5 202 2 lar
+29 198 2 2 open 
+0 0 373 0 s that 
+0 0 263 3  for you
+0 143 0 1 i do
+68 14 0 1 before 
+0 0 180 0  tried 
+8 194 0 0 an e
+0 37 105 0 spect
+0 0 134 6  esperanto
+0 0 183 3  during the 
+16 205 0 0 does that
+0 0 298 0 sion
+0 0 129 1  a lot of
+0 106 64 0 likely
+0 176 5 0 finished 
+0 0 244 0  with you
+0 0 101 0  want to be 
+0 37 91 1 gotten
+5 154 17 24 nation
+6 72 148 8 pic
+69 154 0 0 this book
+0 0 227 0  to tom.
+12 212 1 0 pay 
+47 183 0 1 you are
+8 167 47 48 fin
+13 224 5 2 a co
+0 0 297 18  some 
+0 0 190 0  made a 
+0 0 185 0 mple
+12 157 51 1 using 
+0 0 206 0 tory
+0 0 288 16  our 
+0 0 187 1  turned 
+10 218 4 12 had
+0 0 208 2  near 
+0 7 281 1 und
+308 0 1 75 i will 
+11 254 3 0 love 
+0 0 258 0  in her 
+178 6 0 0 he told me 
+0 0 244 7  for the
+93 148 0 0 it would be 
+13 201 1 0 get a 
+0 0 437 1 se.
+162 0 0 96 i'll be 
+0 18 191 0 reas
+0 0 163 5 rica
+0 0 203 1  wonder
+25 182 0 0 his father
+0 0 152 2  i want
+0 0 279 6  sh
+0 0 214 0 ination
+0 0 330 3  very 
+0 0 230 0  food.
+0 0 244 9  ro
+123 41 0 3 there is no 
+156 76 0 6 has 
+0 0 114 0  favo
+7 174 0 0 the station
+0 0 130 0  liked
+0 0 244 0  problem.
+8 1 184 1 chine
+0 0 128 3  tonight
+214 29 0 8 for 
+140 2 0 2 please don't
+0 0 134 0  took
+0 147 0 2 terri
+0 149 3 0 likely to be
+0 0 227 0  to live
+0 0 307 15  po
+0 0 308 0 ure.
+0 0 176 0  at school
+0 0 187 1  pictures
+0 0 123 0  the street.
+211 0 0 14 tom told me
+0 0 217 0  monday.
+4 164 159 1 an 
+0 116 63 0 gotten 
+11 177 9 15 sla
+75 103 0 1 the weather
+0 0 321 0 ious 
+0 0 198 1  usually 
+0 0 242 1  never 
+0 92 0 0 was going to
+0 1 267 0 ant 
+0 0 334 0 ent.
+0 0 89 0  usually
+0 0 240 0 ed mary
+0 0 233 16  why 
+0 0 161 0  admitted 
+85 156 0 3 sometimes 
+0 202 84 0 book.
+59 120 1 0 people are 
+0 0 290 0  tom?
+0 0 205 0 ict
+0 0 236 2  to take 
+0 0 197 3  whether 
+189 1 0 0 i suspect
+408 0 0 25 yanni 
+0 0 185 0  promised 
+0 0 343 0 et.
+0 0 285 0 gue
+0 0 170 0  for tom.
+0 0 210 3  over the 
+0 0 183 2  in french
+59 186 0 0 tell me 
+0 146 23 0 changed 
+0 0 115 2  advi
+0 0 0 195 mary were 
+12 156 0 1 the future
+40 164 0 0 the movie
+0 0 141 3  exp
+0 0 208 5  the b
+23 136 2 1 choo
+1 124 0 0 a very good 
+0 0 213 0  like that.
+0 0 155 15  says 
+184 2 0 1 why don't we
+0 0 211 8  cl
+0 138 0 4 ame
+4 115 0 1 a long time
+0 0 178 0  took a 
+0 0 211 1  book
+5 168 1 0 a r
+0 0 106 0  noticed
+3 92 0 91 fri
+0 135 2 0 not be 
+0 0 323 0 ifi
+2 128 1 0 on the table
+0 0 248 0 ing his 
+0 0 146 0  why mary
+0 0 358 0 ic.
+234 13 0 1 this is a 
+1 146 61 12 door
+0 0 130 0  think that
+0 0 151 0 havi
+137 115 0 4 you have 
+52 3 0 1 it looks lik
+0 0 180 0 akes
+0 0 211 2  with me
+0 0 269 1 s, and 
+0 0 173 1  into a 
+0 0 149 5  as well
+0 0 236 5  di
+177 0 0 11 tom says
+0 0 128 0  know how 
+0 0 164 0  hadn't 
+0 0 219 1  reg
+0 0 176 0  questions
+16 171 0 0 let tom 
+0 0 262 1 s me
+58 171 0 1 the u
+0 0 219 0 , it's 
+1 1 237 1 ces
+0 0 299 0 ood.
+161 2 0 8 why did you 
+0 0 224 0 ed by the 
+0 0 266 0 s of
+0 0 108 3  conc
+7 244 158 3 ins
+50 1 0 13 kabyl
+2 128 45 6 whe
+7 126 14 3 early 
+0 0 262 0  week.
+0 3 91 1 crea
+0 32 212 0 ank
+0 165 0 4 second 
+18 131 0 0 people who 
+0 0 187 0 ation of 
+2 44 0 1 extremely
+0 0 194 1  to learn
+227 6 0 45 i'm not
+9 247 0 0 things 
+140 0 0 5 dmit
+0 0 297 19 s a 
+0 0 137 0  looked at 
+0 0 154 1  has no 
+7 84 51 0 usual
+0 0 71 0  receive
+0 0 212 0  language
+0 0 187 0 ty of 
+141 40 0 11 will 
+0 0 231 3  with 
+0 0 110 1  every day
+40 188 0 1 the truth
+0 0 149 0 rro
+0 0 132 0 roduc
+5 100 2 0 a tr
+0 0 193 0 ently 
+0 0 238 38  the 
+0 0 166 0  problems
+5 129 0 0 getting
+0 0 237 3  day
+149 8 1 46 but 
+0 0 136 0  become a 
+0 0 195 1  for her
+0 0 190 1  on monday.
+2 92 95 1 nut
+177 129 0 1 he doesn't 
+0 0 137 8  which
+0 0 168 0 ized
+0 0 202 0  to school
+239 53 0 10 it's a 
+0 126 101 17 p
+13 179 5 17 wil
+1 174 0 3 best 
+19 254 0 0 he thought
+2 220 6 3 fai
+7 141 21 6 stri
+0 0 170 4  under the 
+144 12 0 8 what's your
+11 160 0 0 wait for 
+1 29 216 2 age 
+1 26 237 4 ren
+2 39 244 12 ath
+0 0 196 0  weekend.
+60 143 0 0 they were
+4 167 0 9 five 
+0 0 150 7  in the mi
+0 0 436 0 at.
+0 0 149 0  i could 
+0 0 166 0 cked 
+0 0 208 0 ing up
+0 0 238 0  teacher.
+0 0 197 0  on your 
+232 0 0 38 i got 
+7 132 48 4 pl
+219 0 0 13 i never
+0 0 52 0  between
+156 0 0 113 tom will be 
+19 206 4 0 a b
+0 0 219 0  english.
+0 0 170 0  hard to 
+0 0 214 1  water
+0 0 200 1  word
+0 0 102 0  the wrong 
+0 2 259 1 ally
+0 0 108 0  need a 
+0 0 222 70  what 
+0 0 205 1  can do that
+0 0 653 0 al.
+150 0 0 15 i'm not sure
+0 0 251 0 ight.
+0 32 150 0 went
+0 19 217 0 mit
+0 0 158 0 nger
+0 0 202 1  on the
+0 0 195 0 hap
+0 0 138 0  when he was
+0 0 111 1  become
+2 107 0 0 a beautiful 
+0 0 153 1  what 
+0 0 127 1  fro
+0 0 218 0  accident.
+0 0 185 11  if you
+0 0 69 0  won't
+0 0 114 0  underst
+3 40 0 0 immediately 
+0 0 121 0  to ask 
+0 71 182 15 wing
+0 0 74 0  favorite
+3 174 0 3 living 
+16 163 0 0 his parents
+144 6 0 9 why do you 
+0 0 221 0  you?
+11 74 0 1 weren't 
+0 0 214 14  or
+0 0 132 0 rious
+0 0 138 6 arge
+0 0 331 0 ter.
+0 0 188 3  char
+0 0 169 0  if tom
+0 0 239 0  this?
+4 231 159 12 imp
+0 0 243 1  about the 
+354 0 0 1 sami is 
+97 24 0 0 we need 
+1 0 330 4 ts
+0 0 154 3  once 
+0 0 153 3  has never 
+0 0 197 0  to leave
+0 0 284 0 s on 
+0 0 101 0  gave
+0 0 131 2  cit
+265 0 0 3 yanni was 
+247 0 0 6 tom got 
+0 0 186 0 irt
+0 0 180 2  around the 
+0 0 123 1  hear 
+3 126 1 8 hall
+0 0 196 18  b
+3 131 29 0 giv
+0 242 31 0 place.
+88 0 0 5 tom wants to
+0 0 169 0  would
+0 0 183 0  the door.
+0 0 249 4  at
+139 13 3 21 rod
+0 1 177 0 unch
+0 0 241 7  st
+1 9 131 6 quest
+0 0 136 0  plann
+0 0 71 6  canad
+169 0 0 42 tom knew
+0 0 147 0  in the park
+12 144 0 1 marri
+0 29 179 2 led 
+0 0 162 0  is really 
+61 25 245 5 on 
+0 0 77 1  admitted
+0 0 179 0 's house
+0 0 97 2  conta
+0 0 137 0 ool.
+0 24 250 0 itch
+3 162 4 0 bring
+0 1 224 1 mm
+6 91 53 6 compan
+0 0 234 11  li
+0 0 263 0 ious.
+276 0 0 24 i had 
+0 0 231 0 ed my 
+0 0 177 0  to study
+0 0 258 10  ra
+0 0 197 1  too
+0 0 137 1  what mary
+24 123 124 64 ye
+0 0 135 0 nished
+170 0 0 1 i hope tom
+167 37 0 1 it isn't 
+0 0 225 0  question.
+0 0 209 1  to you.
+4 130 0 0 living in
+0 0 177 0 lar 
+0 0 176 2  number
+5 279 0 20 sn
+0 0 298 0 s in the 
+0 0 301 4  to be
+0 0 157 1  i know
+0 0 117 0  crea
+0 0 149 1  berber 
+5 179 1 0 visit 
+0 0 113 2  algiers
+3 42 4 0 recogni
+53 220 0 0 the book
+0 0 161 0 ria
+0 0 200 0 ese
+0 0 162 2  attention
+0 0 122 0 uct
+13 105 33 8 foo
+0 0 95 0  sens
+0 0 202 1  cri
+11 202 34 11 mas
+241 0 0 10 tom won't 
+0 0 160 2  when i 
+0 0 122 10  as i 
+25 224 10 0 a f
+26 101 5 5 final
+0 0 224 0  yourself.
+0 0 93 0  wearing a 
+9 130 1 8 hun
+0 0 219 16  is an 
+11 151 4 11 stra
+0 0 272 0 ing to 
+0 0 155 0 rove 
+185 83 0 1 he's
+0 0 99 1  conver
+5 14 73 90 lor
+0 0 186 3  english
+0 0 213 1  outside.
+296 0 0 14 tom was
+6 186 4 0 a ba
+0 0 111 1  large 
+7 133 17 0 reading
+0 0 145 0 lling 
+76 1 0 0 i wonder wh
+0 0 137 0  number of 
+151 8 0 19 what are you
+0 0 173 11  cent
+0 0 231 4  ba
+55 40 0 3 can't 
+0 0 111 0  favor
+84 16 0 5 you look 
+158 6 0 13 i'm sure 
+1 166 0 0 do something
+145 6 0 6 why didn't 
+0 0 211 1  off
+0 0 97 0  to finish 
+0 2 200 0 ched
+36 69 0 2 doesn't 
+0 0 136 1 rican
+0 0 74 0 'd like to 
+6 13 171 15 nic
+0 0 178 0 ge of 
+165 93 0 2 you're not 
+1 7 183 0 stic
+15 242 7 2 a d
+0 0 136 0  like that
+0 0 172 0 ather
+0 0 108 1  weekend
+1 1 160 0 toni
+0 0 123 0 ctive
+38 257 0 0 he could 
+0 0 168 0  by a 
+5 188 8 0 a pi
+0 0 204 2  was very 
+0 111 0 0 him a
+0 0 119 0  done 
+0 0 136 0 mmer
+0 0 270 0  to his 
+0 0 81 0 ouble
+0 0 111 0  read the 
+0 0 131 1  has already
+0 0 240 9  co
+13 12 207 2 unt
+0 0 224 3 sist
+0 144 102 1 tal
+0 0 116 0 'll never 
+42 86 0 0 tell me what
+225 0 0 62 ziri's 
+0 0 237 0 ll.
+0 0 89 9  each 
+1 124 1 0 artic
+0 0 128 0 omet
+178 51 0 3 that's not 
+61 1 0 48 i'd
+0 0 198 4  three
+0 0 138 0 ed himself
+0 0 196 4  to see
+59 105 0 0 the company
+0 93 0 0 want you to 
+0 0 333 0 ys
+0 0 137 0  about what
+85 24 0 4 which
+0 0 159 1  to be a 
+0 0 243 5  to me
+0 0 167 7  and i
+0 0 188 0 y were 
+0 0 161 0 tive
+0 179 0 0 possible.
+0 0 78 0  import
+0 0 268 21  un
+212 0 0 38 i won't 
+0 0 202 2  that i 
+0 0 119 1  whole 
+0 0 142 0 cked
+0 0 142 0  used to be 
+0 0 139 0  tom and 
+0 0 170 0  to go to 
+5 139 89 2 lay
+62 1 0 0 as soon as 
+2 108 26 4 rise
+0 0 86 1  talking to
+0 0 205 0 ed in the 
+67 125 0 0 he wants
+0 2 213 0 ore
+0 0 139 0  knows that 
+4 97 9 0 he'd
+1 107 0 0 do anything 
+39 212 0 0 the city
+0 0 118 1  i had
+0 0 157 67  o
+0 0 188 0 ece
+0 0 122 0 er than
+0 0 66 3  arriv
+63 0 0 6 islam
+0 0 141 19  years ago.
+0 0 219 12  name
+104 224 0 1 he was
+0 165 20 0 give you
+2 90 0 0 till 
+1 139 33 1 tent
+0 0 160 50  don't 
+1 146 45 2 event
+20 148 0 0 his mother
+0 0 153 0 urse
+0 1 191 0 h, 
+148 6 0 14 i've got 
+0 0 169 0  up the 
+3 23 130 16 cel
+137 20 0 0 that isn't 
+0 0 109 0 ctiv
+0 0 138 0  was really 
+0 0 210 7  fl
+0 0 197 2 s like 
+0 80 51 5 rang
+135 30 0 0 he says 
+0 0 200 0  herself.
+57 189 0 0 you could 
+0 0 135 56  how
+0 0 85 0 ference
+62 118 0 5 what's
+0 0 135 2  his hand
+121 2 0 10 i've already
+9 167 0 1 great 
+0 0 168 0  i'd 
+0 0 153 0  to talk to
+11 109 106 29 sen
+5 99 45 6 arch
+0 0 228 0 's 
+178 0 0 0 i told tom
+8 179 1 1 watch 
+2 122 1 0 lack
+0 193 19 0 married.
+0 0 115 1  really want
+2 5 29 141 eg
+0 0 231 3  to a 
+15 128 0 0 the mountain
+0 0 135 0  don't know 
+91 92 0 0 my brother
+85 272 0 3 the only 
+0 0 182 0  that he 
+9 135 49 9 wa
+3 121 0 2 thirt
+0 0 179 0 ed from 
+0 0 171 5  du
+257 0 0 8 yanni is 
+0 0 91 21  because i
+0 0 71 0  what to do
+0 0 201 0  done that.
+0 0 178 0  already
+0 0 204 0  that?
+0 0 181 2  in their 
+15 60 6 4 through
+0 38 145 12 ages
+4 125 1 4 translate
+0 0 110 0  tom an
+0 0 270 0 ed, 
+79 168 0 0 the sun
+0 0 118 1 ette
+148 8 0 1 they said 
+0 0 106 0  do this
+0 0 72 0  have done 
+140 3 0 1 are you sure
+0 0 123 0 rove
+0 0 166 0 ave 
+94 11 0 2 isn't 
+5 56 2 0 patien
+6 127 0 0 having a 
+13 145 0 0 a friend
+0 0 169 0 telli
+146 0 0 2 mary told me
+0 0 162 2  to help 
+0 0 139 2  finally 
+3 94 32 18 hon
+0 0 159 28  even
+7 121 0 1 rela
+0 0 56 5  years ago
+0 0 170 1 , and 
+0 0 145 0 rch
+1 4 170 0 ral
+8 120 2 10 terr
+0 0 152 7  when you 
+14 146 0 1 this morning
+0 0 198 7  your
+0 0 94 1  right now
+0 0 167 1  algiers.
+289 1 1 2 ziri is 
+0 0 196 0 nk 
+0 0 210 2  john
+0 0 110 0  this week
+183 0 0 3 i can
+0 0 109 0  to become 
+0 0 162 0 ards
+0 0 156 6  sa
+1 229 15 1 me?
+0 0 142 0 ized 
+2 105 34 2 anger
+155 1 0 1 i hope that 
+2 0 433 1 iz
+0 0 123 0  loved
+164 0 0 10 tom hasn't 
+0 0 183 0  to leave.
+0 0 124 0  began 
+0 48 138 0 ble
+155 55 0 8 is that 
+0 0 178 3  show
+0 0 240 0 s of the 
+48 129 77 0 come 
+0 0 116 0 eason
+3 8 221 2 oo
+0 165 0 0 a long time.
+0 0 151 0  himself 
+123 36 0 2 that's
+204 0 0 29 i wasn't 
+0 0 188 1  anything 
+0 0 232 2  for a
+177 0 1 56 i couldn't 
+1 161 14 4 out 
+0 0 68 0  began
+0 0 165 0 nter
+26 152 0 0 you think 
+1 106 0 0 find out
+0 0 76 0 's going to
+3 168 6 0 a ma
+0 0 219 3  see
+0 0 146 8  year
+112 107 0 1 he'll 
+0 0 200 0 ed the
+1 77 138 2 ess
+0 0 187 4  pa
+0 0 144 0 ding to 
+0 0 136 0 rying 
+0 0 157 0  with that
+211 0 0 0 tom thought
+0 6 169 0 tant
+1 1 192 3 ami
+0 0 153 3  soon
+0 0 160 0  tom is
+0 0 108 0  helped
+0 0 163 0  summer
+0 0 122 0 rty
+0 0 206 5  for 
+86 88 0 1 my parents
+2 131 35 0 tend
+0 4 154 0 eti
+0 0 142 1  that he's 
+0 0 143 0 ore 
+76 12 0 0 both tom an
+31 3 0 6 esperanto
+2 118 11 1 vio
+0 0 165 0 ical
+152 1 0 3 i'm sure 
+0 0 192 0 ions.
+60 208 2 5 it is
+0 0 334 2 n 
+0 0 182 0  boston.
+0 0 165 3  with your 
+1 79 14 12 made 
+0 153 36 0 thing 
+84 27 0 0 if you don't
+1 0 144 0 nder
+0 168 60 0 own.
+0 0 107 0 tude
+0 0 156 3  mar
+0 0 120 0 ected
+0 0 172 4  at the
+0 0 181 0  cra
+0 0 92 1  parti
+58 0 0 115 algeria's 
+0 0 218 6  do
+3 127 3 2 lone
+108 53 0 0 there was a 
+75 138 0 0 they didn't 
+104 30 0 0 some people
+0 0 195 4  t
+0 0 242 0 ts 
+0 0 153 0  the way
+16 165 0 0 he'd 
+5 173 57 5 aw
+0 0 129 0 nci
+0 0 173 3  that we
+11 134 0 0 make a 
+0 0 168 32  how 
+5 139 0 0 tell mary
+4 54 140 0 ice 
+144 37 0 2 we can't 
+0 0 162 0  fast
+0 0 126 1  with him
+30 154 0 0 stay 
+109 138 0 0 she didn't 
+0 0 80 0  need to be 
+0 0 172 0  questions.
+0 0 455 146 k.
+0 0 111 94  they 
+0 0 248 1 s with 
+0 0 174 1  with my 
+3 117 11 0 achi
+0 0 86 7  sometimes
+0 0 112 7  algerian
+0 0 198 3  to have 
+0 0 129 1  will never 
+0 0 114 1  hands
+0 0 214 1 , we
+1 116 0 2 earn
+1 107 55 6 ston
+0 0 175 0 ation 
+96 93 0 0 they don't 
+0 0 158 22  minutes.
+0 0 188 1  speak
+0 0 176 0  for your 
+108 39 0 4 do you want
+1 96 5 1 dying
+0 0 142 0 atch
+10 109 0 0 they weren't
+0 0 81 1  definitely 
+0 0 105 0  know why 
+0 0 86 0 rt of 
+0 0 246 3 , it
+0 0 242 0 ious
+0 0 104 0 ry about
+0 0 136 0 tion of 
+1 99 76 26 day 
+0 0 38 0  shouldn't
+0 0 140 15  which 
+0 0 164 0 ed their 
+0 0 167 2  tree
+9 149 16 6 water 
+148 6 0 14 i'm afraid
+0 0 111 1  i have to 
+0 0 170 0  things.
+1 0 361 0 ily
+1 51 93 0 spit
+0 0 116 0  where tom
+0 0 103 1  says she
+0 0 95 0  matter 
+0 0 167 0  problems.
+0 0 213 0 tion.
+114 84 1 0 the doctor
+1 240 40 1 ima
+28 112 31 22 wo
+0 0 140 0  about that
+0 0 163 1  rima 
+1 120 45 0 lim
+0 0 86 2  on monday
+0 0 66 0  seems
+63 77 0 0 if you want
+7 112 12 1 emo
+0 0 274 0 ing?
+0 0 185 0 ater
+9 165 1 6 fat
+0 0 143 0  told mary 
+1 88 16 4 came
+0 0 147 2  next to 
+0 0 179 5  at 
+0 0 137 0  would have 
+0 0 106 0 uc
+1 168 0 0 dat
+0 0 93 0  know who
+0 0 106 0  what they
+0 185 8 0 me to 
+0 0 117 0 ction
+0 0 145 0 ork
+19 61 0 1 won't 
+3 105 0 0 feel
+40 137 0 0 you said 
+0 0 62 0  kabyle
+0 0 240 0 les.
+0 0 111 5  has been
+0 0 138 0  swimming
+161 0 0 47 i don't have
+0 0 140 0  what to do.
+4 152 1 1 see the 
+253 0 0 12 i was
+0 0 255 0 y is 
+191 26 0 1 she has 
+0 0 104 0  lot
+154 9 0 3 what are 
+134 0 0 40 layla was 
+0 0 94 0 , aren't 
+81 131 0 0 the pri
+0 0 132 0  moved 
+115 21 0 0 this isn't 
+64 14 0 0 during 
+0 0 123 0 cking 
+104 45 0 2 there is a 
+0 0 477 0 le.
+0 0 118 0  plan to 
+0 0 158 0 ates
+129 9 5 2 fel
+116 9 0 1 when i 
+5 110 0 0 so much 
+113 2 0 16 i'd like 
+0 0 148 5  take
+0 0 74 0  gir
+0 0 195 6  pi
+196 2 0 21 i really
+0 0 129 5  a man
+3 79 119 2 sent
+0 0 138 1  idea
+0 0 134 0  stayed 
+0 103 214 3 air.
+0 0 38 0  couldn't
+4 43 3 2 information 
+0 18 158 0 ves
+1 47 0 0 practi
+0 0 67 0 selves.
+0 0 40 57  j
+0 0 156 0 ed as 
+0 0 129 2  on the b
+138 36 0 6 do you want 
+0 0 176 0 eral
+0 0 188 0 ing you
+18 0 26 160 ital
+0 0 146 1  world
+0 0 86 46  ye
+0 0 81 0  decided 
+0 99 0 0 want to
+182 1 0 0 tom has a 
+0 0 132 0  became a
+0 0 156 1  of this
+0 119 54 0 gain
+0 0 174 0 ing for 
+3 123 3 1 hir
+0 0 106 1  mary's
+3 123 1 0 reve
+0 0 181 10  gra
+0 0 80 0  allowed to 
+118 53 0 2 we're going
+0 0 191 7  man
+0 0 120 0  noticed 
+0 132 0 0 a real
+0 0 167 3  is still 
+68 151 1 0 it was
+0 0 99 0  to do with 
+0 0 100 2  exper
+0 0 210 0 ed and 
+0 0 110 1 llo
+0 0 193 2  my
+0 0 109 0  says
+2 124 30 5 ener
+0 0 134 0  the money
+0 0 130 1  would have
+14 91 0 4 truth
+0 0 150 0 tter
+29 145 0 1 put the 
+0 0 37 0  kitchen
+0 32 0 0 boston with
+0 0 138 1  killed
+0 101 7 1 thro
+0 0 109 0  really like
+61 103 0 0 my friend
+0 0 119 0  didn't need
+1 112 0 1 say that
+0 0 83 64  that's 
+276 40 0 0 she is 
+0 0 117 0  to be here
+0 105 5 4 gro
+0 0 95 0 tional 
+0 0 101 0  have to do
+0 0 76 0  thr
+0 0 235 25  go
+0 0 172 0 es, 
+0 87 0 0 talk about
+0 0 54 0 ountain
+0 0 136 0  from a 
+0 0 176 0 ife
+2 107 3 19 cour
+1 24 119 0 esti
+0 0 170 0 ly, 
+0 0 82 0  the table.
+0 0 145 0  a lot
+0 0 148 1  for that
+5 87 37 2 lower
+0 0 75 3  polic
+0 0 130 6  if i 
+0 0 123 5 , which 
+139 29 0 10 who's 
+21 135 0 0 you were
+0 0 66 1  relat
+0 0 185 9  la
+0 1 124 0 rant
+10 142 7 0 a g
+0 0 87 0  have been
+0 0 78 2  apart
+0 0 117 0  would've 
+1 114 5 0 owe
+85 49 25 7 by 
+0 0 187 0  plan
+193 5 0 24 i still 
+0 0 159 0  to do 
+0 0 139 2  to give 
+165 0 0 1 tom never
+0 0 109 0  didn't like
+0 0 147 20  everything
+0 0 149 0 ts of 
+0 137 3 4 times 
+0 0 303 0 ial 
+0 0 148 0  to find 
+0 125 3 0 changed
+0 0 88 0  don't have 
+0 0 126 0 y aren't 
+136 1 0 4 mary said
+0 0 68 0  think it's 
+15 42 147 19 yo
+0 0 142 0 ead
+0 0 124 7  wa
+0 57 68 0 tire
+0 0 105 0 partment
+7 36 1 67 east
+134 2 0 9 i want you
+0 0 135 0  left the 
+0 0 142 0  clean
+3 131 3 0 be a
+0 0 100 0  back to
+0 261 39 6 one.
+1 167 0 2 sto
+0 0 125 0 perat
+0 0 180 0  of your 
+0 0 204 1 s in
+0 183 0 0 friend.
+131 60 0 1 he got 
+0 0 147 13  well
+0 0 143 0  is too 
+8 130 0 0 a good
+0 0 82 0  know why 
+0 0 180 3  fi
+0 0 214 0 e 
+33 154 0 0 he had
+184 0 0 6 sami was
+0 0 121 2  the day
+9 19 0 0 wasn't
+0 0 110 0  used to be
+0 0 103 0  went to
+0 0 172 4  va
+0 0 141 2  first
+147 0 0 15 tom wanted
+0 0 126 0 tiv
+119 41 0 2 we've 
+0 0 151 4  all the 
+0 0 151 0  to speak
+0 0 145 2  rec
+0 0 89 2  experi
+0 0 144 0  about it
+0 0 82 0 lves
+0 1 219 0 e is 
+0 0 165 1  things
+0 0 83 0  go out
+0 0 163 5  good
+0 109 1 0 be there
+0 88 31 0 out the 
+0 0 154 1  got
+0 0 134 5  vi
+0 0 126 0  layla
+0 0 136 43  you're 
+23 178 0 0 the country
+0 0 105 0 lled
+0 71 107 10 e
+0 0 195 0 s from 
+108 42 0 1 what time 
+0 0 184 7  an
+0 0 54 0  kept
+0 0 117 0 cie
+0 0 139 0  from his 
+0 0 48 0  arrest
+0 0 115 0  taken 
+1 60 84 1 mist
+0 0 214 0  to you
+0 0 76 0  live in
+33 21 0 0 because of 
+0 0 70 0  trying
+0 0 127 8  c
+0 0 107 0  i was
+152 0 0 14 algeria is 
+0 0 152 1 , he 
+0 0 74 1  go home
+0 0 124 0  told me 
+0 0 154 17  its 
+0 0 333 0 ch.
+0 0 146 0  is
+99 137 0 1 he had 
+5 96 0 0 find out 
+0 0 168 8  con
+210 0 0 4 i know that 
+0 0 156 0  place
+0 0 156 0 d me
+0 0 191 1  to re
+114 0 0 20 i would
+0 0 133 0  the same 
+0 0 175 30  no
+2 143 1 0 a bo
+0 0 78 0  a problem
+0 0 142 0 es of 
+18 148 3 1 a w
+0 0 139 0  set
+150 29 0 2 he's a 
+162 11 0 5 what's the 
+0 0 166 5  his
+2 111 0 2 a long 
+0 0 139 2  food
+5 120 0 0 the one who 
+98 0 0 1 tom couldn't
+2 80 12 18 known 
+0 0 128 1  to keep 
+0 0 96 0  like tom
+14 97 28 4 wis
+0 0 139 49  b
+0 0 142 0 ling 
+34 96 0 0 they are
+0 0 67 2  bla
+91 57 0 2 it wasn't 
+0 0 143 0 ure 
+0 0 118 2  for this
+0 0 143 0 ood 
+0 0 117 0  about tom
+0 0 128 2  sl
+0 0 153 2  leave
+2 102 0 1 driving 
+0 0 87 3  prop
+109 51 0 1 it was a 
+0 0 132 4  stop
+59 0 0 0 tom tried to
+0 0 125 0 ists 
+90 189 0 0 the bo
+0 0 139 2  long
+0 0 132 3  fish
+0 0 151 4  en
+5 169 0 1 someone 
+0 0 154 4  tra
+0 0 156 0  doing that
+0 0 89 0  a bad 
+0 0 118 0 ates 
+1 80 10 0 birth
+0 0 154 5  love
+20 114 0 0 they want
+6 90 1 0 a h
+0 0 126 0  late.
+0 0 128 13  br
+0 0 83 0 ctor
+0 0 89 2  american 
+0 0 181 1  is in
+1 97 20 0 ema
+0 0 74 0 ool 
+0 0 167 8  hi
+193 0 0 7 tom had 
+0 0 158 3  something
+0 0 115 2  dec
+0 0 115 5  i have 
+0 0 91 0  that he was
+0 0 132 1  sal
+9 122 2 1 a li
+0 0 63 4  passe
+0 0 155 14  ma
+51 1 0 0 sometimes
+121 0 0 0 tom should
+155 0 1 5 tom can't 
+0 0 110 29  am
+0 0 152 2  mo
+3 96 0 0 tell mary 
+0 0 120 1  in the w
+9 115 0 2 not a 
+0 0 90 0  why 
+0 0 116 0  fac
+0 0 144 4  war
+0 0 124 0  agree
+0 0 113 0  a car
+111 0 0 14 tom likes 
+0 0 133 7  ju
+0 0 120 1  ski
+0 0 121 0  to wait
+0 0 106 3  the whole 
+0 0 132 2  down 
+6 121 3 0 a n
+4 126 0 0 money 
+0 0 85 0 eria
+0 43 0 0 and mary do
+0 0 138 2  call
+0 0 121 6  both
+0 0 138 4  end
+0 0 121 0 ion of 
+37 137 0 0 the fire
+49 85 0 1 you need
+0 0 116 0  a new 
+49 34 0 2 maybe
+41 129 0 0 he did
+151 2 2 45 i have
+0 0 125 0  late
+0 7 123 0 coming 
+0 0 91 0  isn't going
+27 24 0 2 what happene
+0 0 100 0  can do
+0 0 76 0  would never
+28 120 0 0 tell tom 
+7 94 0 0 a fa
+0 0 70 2  says that 
+0 0 100 0  layla 
+0 0 107 3  enter
+0 0 108 0  to play 
+0 0 39 0 nternational
+0 0 147 0  to tom
+2 68 2 0 rough
+0 0 122 0  brother
+0 0 108 2  less
+18 88 1 0 had 
+0 0 103 1  help.
+31 21 0 0 the last tim
+0 20 0 0 by themselve
+0 0 124 4  lo
+0 0 85 4  another
+0 0 104 1  direct
+0 0 104 0  should
+0 0 48 0  waiting for
+6 105 0 0 a mo
+199 0 0 3 tom said 
+0 0 110 0 ing on 
+0 0 111 2  fr
+0 0 96 0  country.
+0 0 64 0  don't know
+0 0 124 1  sho
+0 0 108 1  short
+0 0 110 1  laugh
+2 77 4 0 watching
+0 0 63 0  important 
+0 0 97 0  doctor
+1 1 81 30 tha
+0 0 114 9  cons
+0 0 98 12  le
+80 117 0 0 everyone 
+0 0 138 3  work
+0 0 103 0  a t
+63 9 2 1 does
+0 0 114 6  life
+0 0 152 10  get 
+0 0 88 6  either
+0 0 85 0  may
+0 0 97 0  appear
+0 0 98 6  once
+0 97 17 0 house 
+0 0 93 1  offer
+0 0 121 2  drive
+0 0 97 0  experience
+0 0 90 14  ta
+0 0 102 1  order
+2 16 82 2 cen
+0 0 117 2  close
+0 0 88 0  finished 
+0 0 107 46  they
+0 0 85 0  changed
+0 0 116 2  jo
+46 84 0 1 you have
+0 0 92 0  berber
+0 0 118 2  look
+0 0 93 1  found
+0 0 101 0  inv
+0 0 170 2  is a
+0 0 110 1  lea
+0 0 125 24  just 
+0 0 99 0  was so 
+27 32 186 4 if
+4 82 38 4 sum
+0 0 97 0  anyone 
+0 0 104 1  cho
+0 0 102 0  trouble
+0 0 103 3  learn
+0 0 111 0  start
+0 0 109 3  light
+0 0 73 0  police
+0 0 72 6  where 
+0 0 73 0  mat
+0 0 47 1  few 
+0 0 89 3  imp
+0 0 96 2  grow
+1 0 76 0 uth
+0 0 88 3  acc
+0 0 88 7  comp
+0 0 102 3  person
+0 0 127 5  help
+0 0 97 1  exam
+0 36 68 1 late 
+0 0 86 1  produc
+0 0 99 0  bad
+0 0 107 1  money
+0 0 87 0  back 
+0 0 87 0  fire
+0 0 98 2  say
+6 83 1 1 a st
+0 0 88 0  tea
+84 2 0 8 tom asked 
+0 0 47 1  glad 
+0 0 107 1  win
+0 0 83 3  fil
+0 0 72 3  translat
+0 0 80 0  told
+0 0 78 3  break
+0 0 103 6  many 
+0 0 90 2  the door
+0 0 64 0  all the
+0 0 51 0  office.
+0 0 86 0 e a
+0 0 72 1  grou
+0 0 90 3  answer
+0 0 84 3  star
+0 0 81 1  better
+0 0 89 2  dra
+0 0 84 1  brea
+0 0 87 1  music
+0 0 83 1  miss
+0 0 85 3  enjoy
+0 0 86 0  rain
+0 0 81 6  ga
+0 0 77 0  paint
+0 0 82 2  what i
+0 0 85 0  talk
+3 82 0 2 help 
+0 0 71 1  was too 
+0 0 75 0  under
+0 0 76 3  boy
+0 0 92 2  young
+0 0 77 2  j
+0 0 58 0  christmas
+0 0 81 1  drink
+0 0 88 3  far
+0 0 54 6  second
+0 0 104 0  always 
+0 0 78 2  follow
+0 0 68 0  child
+0 0 67 0  often
+0 0 63 0  dinner
+37 23 0 2 every
+0 0 74 5  another 
+0 0 64 1  report
+0 0 94 3  hand
+0 0 77 11  only 
+0 0 66 1  travel
+0 0 62 0  surprised 
+0 0 79 1  find 
+0 0 58 1  the next 
+0 0 66 0  clothes
+0 0 67 0  reason
+0 0 63 0  building
+0 0 18 0 n't going to
+0 0 63 9  wait
+0 0 55 0  inten
+0 0 56 0  pain
+0 0 71 7  room
+0 0 62 3  pick
+0 0 107 13  not 
+0 0 58 0  morning
+0 0 86 0  still 
+0 0 61 5  health
+0 0 68 0  came 
+0 0 69 2  change
+0 20 0 0 asked mary 
+0 0 46 1  continue
+0 0 61 0  kiss
+0 0 52 1  restaurant
+0 0 51 7  students
+0 0 52 3  serious
+0 0 63 10  house
+0 0 49 1  such a 
+0 0 53 0  creat
+0 0 75 0  dog
+0 0 51 0  business
+0 0 53 0  dream
+0 0 40 3  american
+0 0 14 0  be able to
+0 0 54 0  job
+0 0 62 2  live
+0 0 76 0  going
+0 0 46 0  country
+0 0 35 0  promise
+0 0 42 2  popula
+0 0 29 0  beautiful.
+0 0 41 0  sha
+0 0 61 0  know
+0 0 27 0  the party.
+0 0 25 5  secret
+0 0 24 1  better 
+0 0 24 1  kind
+0 0 23 0  chance
+0 0 13 0  husband
+0 0 10 0  difference
+0 0 0 0 hat they
+0 0 0 0 you should'v
