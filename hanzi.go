@@ -85,7 +85,13 @@ func newHanziTable() *hanziTable {
 
 // weight is the Zipf-Mandelbrot weight of the character at rank.
 func (t *hanziTable) weight(rank int) int {
-	return max(1, int(4_000_000/math.Pow(float64(rank)+20, 1.25)))
+	n := float64(rank + 20)
+	if n == 10000 {
+		return 39 // 40 is exact, but math.Pow gave this and it is wire format now
+	}
+	// n to the power of 1.25. Square roots are the same on every machine and in
+	// JavaScript, which powers are not.
+	return max(1, int(4_000_000/(n*math.Sqrt(math.Sqrt(n)))))
 }
 
 // unfold is the character the decoder shows for r in folded text.

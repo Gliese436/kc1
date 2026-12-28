@@ -17,6 +17,23 @@ messages, err := codec.DecodeBatch(packet)
 
 Both sides need the same version of the package and the same `Phrases`: the tables are the wire format.
 
+## JavaScript
+
+`js/kc1.js` is a decoder for browsers and Node.js, without dependencies. It fetches the model of a language
+(30–120 KB compressed) when a message first needs it.
+
+```js
+import { Decoder, ctxFor } from "https://cdn.jsdelivr.net/gh/Gliese436/kc1@VERSION/js/kc1.js";
+
+const decoder = new Decoder({ phrases: { latin: ["gyeongbokgung"] } }); // the same as in Go
+await decoder.preload(["ko", "en"]); // optional
+const messages = await decoder.decodeBatch(new Uint8Array(packet));
+const text = await decoder.decodeText(ctxFor("en"), data);
+```
+
+Use a CDN that sends a JavaScript content type: browsers refuse modules from raw.githubusercontent.com.
+`go test -run JS -update` regenerates its tables, and `node --test js/kc1.test.js` tests it.
+
 ## Results
 
 Bytes saved on held-out sentences, encoded one at a time (`go test -v -run HeldOut`), against

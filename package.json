@@ -1,0 +1,11 @@
+{
+  "name": "kc1",
+  "version": "0.3.0",
+  "description": "Decoder for kc1, which compresses short chat messages",
+  "type": "module",
+  "exports": { ".": { "types": "./js/kc1.d.ts", "default": "./js/kc1.js" } },
+  "files": ["js/kc1.js", "js/kc1.d.ts", "js/tables.js", "hanzi.txt", "models/*.txt"],
+  "sideEffects": false,
+  "scripts": { "test": "node --test js/kc1.test.js" },
+  "repository": { "type": "git", "url": "git+https://github.com/Gliese436/kc1.git" }
+}
