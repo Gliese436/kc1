@@ -17,6 +17,17 @@ messages, err := codec.DecodeBatch(packet)
 
 Both sides need the same version of the package and the same `Phrases`: the tables are the wire format.
 
+### Language identifiers
+
+The package uses ISO codes (`tl`, `zh-TW`). Browsers and phones send the identifiers of Unicode (`fil-PH`, `zh-Hant-HK`,
+`ko-KR`). `kc1.NewFacade` gives a codec that takes either, and has only ISO codes inside and on the wire:
+
+```go
+codec := kc1.NewFacade(kc1.Phrases{})
+data := codec.EncodeText("fil-PH", "Gaano katagal ang pila?") // the same as for "tl"
+kc1.ISO("zh-Hant-HK")                                         // "zh-TW"
+```
+
 ## JavaScript
 
 `js/kc1.js` is a decoder for browsers and Node.js, without dependencies. It fetches the model of a language
