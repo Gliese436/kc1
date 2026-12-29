@@ -1,7 +1,7 @@
 // Command kc1train builds a model of kc1 from text, one sentence per line, on
 // standard input.
 //
-//	kc1train -raw ac00:14 -n 4096 -classes 8 < ko.txt > models/ko.txt
+//	kc1train -raw ac00:14 -n 8192 -classes 16 -freq freq_ko.txt < ko.txt > models/ko.txt
 //
 // With -dev it writes no model. It reports how well each combination of the
 // comma-separated -n, -runes, -min and -classes does on the sentences of that file.
@@ -10,6 +10,7 @@
 package main
 
 import (
+	"bufio"
 	"flag"
 	"fmt"
 	"io"
@@ -28,6 +29,8 @@ func main() {
 	mins := flag.String("min", "20", "least number of times a word occurs")
 	classes := flag.String("classes", "4", "number of classes of preceding characters")
 	raw := flag.String("raw", "0:0", "window for characters outside the dictionary: first code point in hex, and bits")
+	freqPath := flag.String("freq", "", "optional word frequency file (one 'word count' per line)")
+	freqWeight := flag.Float64("freq-weight", 0, "weight of external frequency dictionary (0 = auto)")
 	dev := flag.String("dev", "", "file of sentences to compare settings on")
 	flag.Parse()
 
@@ -35,9 +38,15 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	opt := lm.Options{Kind: kind}
+	opt := lm.Options{Kind: kind, FreqWeight: *freqWeight}
 	if _, err := fmt.Sscanf(*raw, "%x:%d", &opt.RawFirst, &opt.RawBits); err != nil {
 		log.Fatalf("bad -raw: %v", err)
+	}
+	if *freqPath != "" {
+		opt.Freq, err = loadFreq(*freqPath)
+		if err != nil {
+			log.Fatalf("load -freq: %v", err)
+		}
 	}
 	text, err := io.ReadAll(os.Stdin)
 	if err != nil {
@@ -74,6 +83,30 @@ func main() {
 			}
 		}
 	}
+}
+
+func loadFreq(path string) (map[string]int, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	out := make(map[string]int, 32768)
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		sp := strings.LastIndexByte(line, ' ')
+		if sp <= 0 {
+			continue
+		}
+		word := line[:sp]
+		cnt, err := strconv.Atoi(line[sp+1:])
+		if err != nil || cnt <= 0 {
+			continue
+		}
+		out[word] += cnt
+	}
+	return out, sc.Err()
 }
 
 func split(s string) []string { return strings.Split(strings.TrimSpace(s), "\n") }

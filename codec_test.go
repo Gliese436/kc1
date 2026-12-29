@@ -91,3 +91,59 @@ func TestEncodeDecodeBatchCoalescingSavings(t *testing.T) {
 		t.Fatalf("expected KC1 batch (%dB) to be smaller than JSON (%dB)", len(packed), len(rawJSON))
 	}
 }
+
+func TestEncodeDecodeBatchSenderTable(t *testing.T) {
+	nowMs := int64(1798435200000)
+	// Alternating senders (A, B, C, A, B, C, A, B) exercise the batch-local sender table.
+	msgs := []BatchMessage{
+		{ID: "1", User: "Mika", Country: "JP", Gender: "F", Age: "20", Lang: "ko", Text: "지금 대기 얼마나 걸려요?", CreatedAtMs: nowMs},
+		{ID: "2", User: "Sofia", Country: "ES", Gender: "F", Age: "20", Lang: "en", Verified: true, Text: "About 20 minutes right now!", CreatedAtMs: nowMs + 1000},
+		{ID: "3", User: "Wei", Country: "CN", Gender: "M", Age: "30", Lang: "zh", Text: "穿韩服可以免费入场吗？😊", CreatedAtMs: nowMs + 2000},
+		{ID: "4", User: "Mika", Country: "JP", Gender: "F", Age: "20", Lang: "ko", Text: "네 무료예요! 한복 줄은 5분이에요 😊", CreatedAtMs: nowMs + 3000},
+		{ID: "5", User: "Sofia", Country: "ES", Gender: "F", Age: "20", Lang: "en", Verified: true, Text: "East gate is super fast!", CreatedAtMs: nowMs + 5000},
+		{ID: "6", User: "Wei", Country: "CN", Gender: "M", Age: "30", Lang: "zh", Text: "谢谢！我马上过去。", CreatedAtMs: nowMs + 6000},
+		{ID: "7", User: "Mika", Country: "JP", Gender: "F", Age: "20", Lang: "ko", Text: "조심히 오세요!", CreatedAtMs: nowMs + 7000},
+		{ID: "8", User: "Sofia", Country: "ES", Gender: "F", Age: "20", Lang: "en", Verified: true, Text: "See you there!", CreatedAtMs: nowMs + 8000},
+	}
+	rawJSON, _ := json.Marshal(msgs)
+	packed := codec.EncodeBatch(CtxKo, msgs)
+	decoded, err := codec.DecodeBatch(packed)
+	if err != nil {
+		t.Fatalf("DecodeBatch: %v", err)
+	}
+	if len(decoded) != len(msgs) {
+		t.Fatalf("got %d messages, want %d", len(decoded), len(msgs))
+	}
+	for i := range msgs {
+		if decoded[i] != msgs[i] {
+			t.Fatalf("msg[%d] mismatch:\n got: %+v\nwant: %+v", i, decoded[i], msgs[i])
+		}
+	}
+	savedPct := (1.0 - float64(len(packed))/float64(len(rawJSON))) * 100.0
+	t.Logf("BATCH alternating senders (8 msgs): JSON=%dB -> KC1=%dB (%.1f%% smaller)", len(rawJSON), len(packed), savedPct)
+}
+
+func BenchmarkDecode(b *testing.B) {
+	for _, bc := range []struct {
+		name string
+		ctx  int
+		text string
+	}{
+		{"zh", CtxChinese, "请问这附近有什么好吃的烤肉店吗？我们一共四个人，想找便宜一点的。"},
+		{"en", CtxEnglish, "Is there a good barbecue place near here? There are four of us."},
+		{"ja", CtxJapanese, "この近くに美味しい焼肉屋さんはありますか？四人です。"},
+		{"ko", CtxKo, "이 근처에 맛있는 고깃집 있나요? 저희 네 명이에요."},
+		{"ru", CtxRussian, "Здесь рядом есть хороший ресторан? Нас четверо."},
+		{"th", CtxThai, "แถวนี้มีร้านหมูย่างอร่อยๆ ไหมคะ เรามากันสี่คน"},
+	} {
+		data := codec.EncodeText(bc.ctx, bc.text)
+		b.Run(bc.name, func(b *testing.B) {
+			b.ReportAllocs()
+			for b.Loop() {
+				if _, err := codec.DecodeText(bc.ctx, data); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}

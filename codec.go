@@ -1,45 +1,52 @@
 package kc1
 
 import (
-	"container/heap"
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"math/bits"
 	"sort"
 	"unicode/utf8"
 )
 
-// bitWriter packs variable-length codes MSB-first and terminates with all-1s padding
-// so no explicit EOF symbol is needed.
+// bitWriter packs variable-length codes MSB-first using a 64-bit accumulator
+// and terminates with all-1s padding so no explicit EOF symbol is needed.
 type bitWriter struct {
 	buf   []byte
-	cur   byte
+	acc   uint64
 	nbits uint8
 }
 
+func (w *bitWriter) reset() {
+	w.buf = w.buf[:0]
+	w.acc = 0
+	w.nbits = 0
+}
+
 func (w *bitWriter) WriteBits(code uint32, length uint8) {
-	for i := int(length) - 1; i >= 0; i-- {
-		w.cur = (w.cur << 1) | byte((code>>uint(i))&1)
-		w.nbits++
-		if w.nbits == 8 {
-			w.buf = append(w.buf, w.cur)
-			w.cur = 0
-			w.nbits = 0
-		}
+	if length == 0 {
+		return
+	}
+	w.acc = (w.acc << length) | uint64(code)
+	w.nbits += length
+	for w.nbits >= 8 {
+		w.nbits -= 8
+		w.buf = append(w.buf, byte(w.acc>>w.nbits))
 	}
 }
 
 func (w *bitWriter) writeByte(b byte) {
-	w.WriteBits(uint32(b), 8)
+	w.acc = (w.acc << 8) | uint64(b)
+	w.buf = append(w.buf, byte(w.acc>>w.nbits))
 }
 
 // FinishAllOnes pads the remaining 0..7 bits with 1s and returns the byte slice.
 func (w *bitWriter) FinishAllOnes() []byte {
 	if w.nbits > 0 {
 		rem := 8 - w.nbits
-		w.cur = (w.cur << rem) | ((1 << rem) - 1)
-		w.buf = append(w.buf, w.cur)
-		w.cur = 0
+		b := byte((w.acc<<rem)&0xFF) | byte((1<<rem)-1)
+		w.buf = append(w.buf, b)
+		w.acc = 0
 		w.nbits = 0
 	}
 	return w.buf
@@ -77,36 +84,73 @@ func (r *bitReader) ReadBit() (uint8, error) {
 }
 
 func (r *bitReader) ReadBits(n uint8) (uint32, error) {
-	if r.Remaining() < int(n) {
+	if n == 0 {
+		return 0, nil
+	}
+	if r.total-r.bitPos < int(n) {
 		return 0, errors.New("unexpected EOF reading bits")
 	}
 	var v uint32
-	for range n {
-		b, _ := r.ReadBit()
-		v = (v << 1) | uint32(b)
+	rem := int(n)
+	for rem > 0 {
+		byteIdx := r.bitPos >> 3
+		bitOff := r.bitPos & 7
+		avail := 8 - bitOff
+		if avail > rem {
+			avail = rem
+		}
+		shift := uint(8 - bitOff - avail)
+		mask := byte((1 << uint(avail)) - 1)
+		v = (v << uint(avail)) | uint32((r.buf[byteIdx]>>shift)&mask)
+		r.bitPos += avail
+		rem -= avail
 	}
 	return v, nil
 }
 
+// peek9 returns the next 9 bits (MSB-aligned, zero-padded past EOF) and how many
+// valid bits were available (0..9), without advancing bitPos.
+func (r *bitReader) peek9() (uint32, int) {
+	rem := r.total - r.bitPos
+	if rem <= 0 {
+		return 0, 0
+	}
+	byteIdx := r.bitPos >> 3
+	bitOff := uint(r.bitPos & 7)
+	var v uint32
+	if byteIdx+2 < len(r.buf) {
+		v = uint32(r.buf[byteIdx])<<16 | uint32(r.buf[byteIdx+1])<<8 | uint32(r.buf[byteIdx+2])
+	} else {
+		for k := 0; k < 3 && byteIdx+k < len(r.buf); k++ {
+			v |= uint32(r.buf[byteIdx+k]) << uint(16-8*k)
+		}
+	}
+	if rem > 9 {
+		rem = 9
+	}
+	return (v >> (15 - bitOff)) & 0x1FF, rem
+}
+
 // IsAllOnesPadding returns true when <= 7 bits remain and every remaining bit is 1.
 func (r *bitReader) IsAllOnesPadding() bool {
-	rem := r.Remaining()
+	rem := r.total - r.bitPos
 	if rem == 0 {
 		return true
 	}
 	if rem > 7 {
 		return false
 	}
-	for i := r.bitPos; i < r.total; i++ {
-		if ((r.buf[i>>3] >> uint(7-(i&7))) & 1) == 0 {
-			return false
-		}
-	}
-	return true
+	mask := byte((1 << uint(rem)) - 1)
+	return (r.buf[len(r.buf)-1] & mask) == mask
 }
 
 // Canonical static Huffman table with a reserved all-1s sentinel so no valid
-// symbol code is composed solely of 1-bits.
+// symbol code is composed solely of 1-bits, accelerated with a 9-bit LUT.
+const (
+	huffLUTBits = 9
+	huffLUTSize = 1 << huffLUTBits
+)
+
 type huffCode struct {
 	code uint32
 	len  uint8
@@ -115,6 +159,8 @@ type huffCode struct {
 type huffTable struct {
 	codes  []huffCode
 	maxLen uint8
+	// Fast 9-bit decode LUT: (sym << 8) | len, or 0 for codes > 9 bits / sentinel.
+	lut [huffLUTSize]uint32
 	// Decode tree arrays: left[node] for bit 0, right[node] for bit 1.
 	// Negative values encode leaf symbol -(sym+1); 0 means invalid/sentinel.
 	left  []int32
@@ -128,23 +174,30 @@ type huffNode struct {
 	right  *huffNode
 }
 
-type nodeHeap []*huffNode
-
-func (h nodeHeap) Len() int { return len(h) }
-func (h nodeHeap) Less(i, j int) bool {
-	if h[i].weight != h[j].weight {
-		return h[i].weight < h[j].weight
+func huffLess(a, b *huffNode) bool {
+	if a.weight != b.weight {
+		return a.weight < b.weight
 	}
-	return h[i].sym < h[j].sym
+	return a.sym < b.sym
 }
-func (h nodeHeap) Swap(i, j int) { h[i], h[j] = h[j], h[i] }
-func (h *nodeHeap) Push(x any)   { *h = append(*h, x.(*huffNode)) }
-func (h *nodeHeap) Pop() any {
-	old := *h
-	n := len(old)
-	x := old[n-1]
-	*h = old[:n-1]
-	return x
+
+func huffSiftDown(h []*huffNode, i, n int) {
+	v := h[i]
+	for {
+		c := 2*i + 1
+		if c >= n {
+			break
+		}
+		if c+1 < n && huffLess(h[c+1], h[c]) {
+			c++
+		}
+		if !huffLess(h[c], v) {
+			break
+		}
+		h[i] = h[c]
+		i = c
+	}
+	h[i] = v
 }
 
 // buildCanonicalHuffman makes the codes for symbols of the given weights. With a
@@ -155,30 +208,49 @@ func buildCanonicalHuffman(weights []int, sentinel bool) *huffTable {
 	// all-1s codeword is consumed by the sentinel and never assigned to a real symbol.
 	nReal := len(weights)
 	sentinelSym := nReal
-	h := make(nodeHeap, 0, nReal+1)
+	totalNodes := nReal
+	if sentinel {
+		totalNodes++
+	}
+	nodes := make([]huffNode, 2*totalNodes)
+	h := make([]*huffNode, totalNodes)
 	for sym, w := range weights {
 		if w <= 0 {
 			w = 1
 		}
-		h = append(h, &huffNode{sym: sym, weight: w})
+		nodes[sym] = huffNode{sym: sym, weight: w}
+		h[sym] = &nodes[sym]
 	}
 	if sentinel {
-		h = append(h, &huffNode{sym: sentinelSym, weight: 1})
+		nodes[sentinelSym] = huffNode{sym: sentinelSym, weight: 1}
+		h[sentinelSym] = &nodes[sentinelSym]
 	}
-	heap.Init(&h)
+	for i := totalNodes/2 - 1; i >= 0; i-- {
+		huffSiftDown(h, i, totalNodes)
+	}
 
-	for len(h) > 1 {
-		a := heap.Pop(&h).(*huffNode)
-		b := heap.Pop(&h).(*huffNode)
-		heap.Push(&h, &huffNode{
+	nextNode := totalNodes
+	n := totalNodes
+	for n > 1 {
+		a := h[0]
+		n--
+		h[0] = h[n]
+		huffSiftDown(h, 0, n)
+
+		b := h[0]
+		nd := &nodes[nextNode]
+		nextNode++
+		*nd = huffNode{
 			sym:    min(a.sym, b.sym),
 			weight: a.weight + b.weight,
 			left:   a,
 			right:  b,
-		})
+		}
+		h[0] = nd
+		huffSiftDown(h, 0, n)
 	}
 
-	lengths := make([]uint8, nReal+1)
+	lengths := make([]uint8, totalNodes)
 	var walk func(n *huffNode, depth uint8)
 	walk = func(n *huffNode, depth uint8) {
 		if n.left == nil && n.right == nil {
@@ -199,10 +271,7 @@ func buildCanonicalHuffman(weights []int, sentinel bool) *huffTable {
 		sym int
 		len uint8
 	}
-	if !sentinel {
-		lengths = lengths[:nReal]
-	}
-	pairs := make([]pair, len(lengths))
+	pairs := make([]pair, totalNodes)
 	var maxLen uint8
 	for sym, l := range lengths {
 		pairs[sym] = pair{sym: sym, len: l}
@@ -210,7 +279,6 @@ func buildCanonicalHuffman(weights []int, sentinel bool) *huffTable {
 			maxLen = l
 		}
 	}
-	// Ensure sentinel is at maxLen so it always occupies the all-1s prefix.
 	sort.Slice(pairs, func(i, j int) bool {
 		if pairs[i].len != pairs[j].len {
 			return pairs[i].len < pairs[j].len
@@ -228,8 +296,8 @@ func buildCanonicalHuffman(weights []int, sentinel bool) *huffTable {
 	t := &huffTable{
 		codes:  codes,
 		maxLen: maxLen,
-		left:   []int32{0},
-		right:  []int32{0},
+		left:   append(make([]int32, 0, totalNodes), 0),
+		right:  append(make([]int32, 0, totalNodes), 0),
 	}
 
 	var curCode uint32
@@ -243,7 +311,17 @@ func buildCanonicalHuffman(weights []int, sentinel bool) *huffTable {
 			continue
 		}
 		codes[p.sym] = huffCode{code: curCode, len: p.len}
-		// Insert into decode tree.
+		// Populate 9-bit fast decode LUT.
+		if p.len <= huffLUTBits {
+			shift := huffLUTBits - p.len
+			entry := (uint32(p.sym) << 8) | uint32(p.len)
+			base := curCode << shift
+			fill := uint32(1) << shift
+			for k := uint32(0); k < fill; k++ {
+				t.lut[base+k] = entry
+			}
+		}
+		// Insert into decode tree for >9-bit codes and EOF edge cases.
 		node := int32(0)
 		for bitIdx := int(p.len) - 1; bitIdx >= 0; bitIdx-- {
 			bit := (curCode >> uint(bitIdx)) & 1
@@ -284,6 +362,17 @@ func (t *huffTable) encode(w *bitWriter, sym int) {
 }
 
 func (t *huffTable) decode(r *bitReader) (int, error) {
+	idx, avail := r.peek9()
+	if avail == 0 {
+		return 0, errors.New("unexpected EOF in bit stream")
+	}
+	if entry := t.lut[idx]; entry != 0 {
+		n := int(entry & 0xFF)
+		if n <= avail {
+			r.bitPos += n
+			return int(entry >> 8), nil
+		}
+	}
 	node := int32(0)
 	for {
 		b, err := r.ReadBit()
@@ -370,19 +459,30 @@ type BatchMessage struct {
 	CreatedAtMs int64
 }
 
+type batchSender struct {
+	user, country, gender, age, lang string
+}
+
+func senderIdxBits(n int) uint8 {
+	if n <= 1 {
+		return 0
+	}
+	return uint8(bits.Len(uint(n - 1)))
+}
+
 // Header of a batch: "KC" and the wire version.
 const (
 	batchMagic0 = 'K'
 	batchMagic1 = 'C'
-	batchVer    = 3 // 2: packed metadata and English and Japanese models, 3: models for 13 languages
+	batchVer    = 4 // 2: packed metadata + en/ja, 3: 13 languages, 4: v2 models (16 classes, batchim, emoji window) + batch sender table
 )
 
 // EncodeBatch packs multiple short chat messages into a single compressed binary
 // payload using:
-//   - Same-sender flag omission (when consecutive messages share the same author)
+//   - Same-sender flag omission and batch-local sender table (up to 16 senders)
 //   - Delta timestamp coding (0s = 1 bit, 1..15s = 6 bits, otherwise varint)
-//   - Single continuous 3-table Huffman + Hangul bit stream across the batch
-//     so per-message byte-alignment padding waste (avg 3.5 bits/msg) is eliminated.
+//   - Single continuous bit stream across the batch so per-message byte-alignment
+//     padding waste (avg 3.5 bits/msg) is eliminated.
 func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 	var header []byte
 	header = append(header, batchMagic0, batchMagic1, batchVer)
@@ -393,13 +493,15 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 	baseSec := msgs[0].CreatedAtMs / 1000
 	header = binary.AppendVarint(header, baseSec)
 
-	bw := &bitWriter{}
+	bw := &bitWriter{buf: make([]byte, 0, len(msgs)*24)}
 	bw.WriteBits(uint32(defaultCtx&15), 4)
 
+	var senders [16]batchSender
+	numSenders := 0
 	prevSec := baseSec
 	for i, m := range msgs {
-		sameSender := i > 0 && m.User == msgs[i-1].User && m.Country == msgs[i-1].Country &&
-			m.Gender == msgs[i-1].Gender && m.Age == msgs[i-1].Age && m.Lang == msgs[i-1].Lang
+		curSender := batchSender{m.User, m.Country, m.Gender, m.Age, m.Lang}
+		sameSender := i > 0 && curSender == batchSender{msgs[i-1].User, msgs[i-1].Country, msgs[i-1].Gender, msgs[i-1].Age, msgs[i-1].Lang}
 		var flags uint32
 		if sameSender {
 			flags |= 1 << 0
@@ -436,11 +538,32 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 		writeID(bw, m.ID)
 
 		if !sameSender {
-			c.encodeMessage(bw, CtxLatin, m.User, true)
-			writeCountry(bw, m.Country)
-			genderCodes.write(bw, m.Gender)
-			ageCodes.write(bw, m.Age)
-			langCodes.write(bw, m.Lang)
+			foundIdx := -1
+			if numSenders > 1 {
+				for si := 0; si < numSenders; si++ {
+					if senders[si] == curSender {
+						foundIdx = si
+						break
+					}
+				}
+				if foundIdx >= 0 {
+					bw.WriteBits(1, 1)
+					bw.WriteBits(uint32(foundIdx), senderIdxBits(numSenders))
+				} else {
+					bw.WriteBits(0, 1)
+				}
+			}
+			if foundIdx < 0 {
+				c.encodeMessage(bw, CtxLatin, m.User, true)
+				writeCountry(bw, m.Country)
+				genderCodes.write(bw, m.Gender)
+				ageCodes.write(bw, m.Age)
+				langCodes.write(bw, m.Lang)
+				if numSenders < len(senders) {
+					senders[numSenders] = curSender
+					numSenders++
+				}
+			}
 		}
 		if m.Wait != nil {
 			writeVarBits(bw, uint32(*m.Wait))
@@ -485,6 +608,8 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 	defaultCtx := int(ctxBits)
 
 	out := make([]BatchMessage, 0, min(count, 256))
+	var senders [16]batchSender
+	numSenders := 0
 	prevSec := baseSec
 	for i := uint64(0); i < count; i++ {
 		flags, err := br.ReadBits(4)
@@ -528,25 +653,49 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 			return nil, err
 		}
 
-		var user, country, gender, age, lang string
+		var s batchSender
 		if sameSender && len(out) > 0 {
 			prev := out[len(out)-1]
-			user, country, gender, age, lang = prev.User, prev.Country, prev.Gender, prev.Age, prev.Lang
+			s = batchSender{prev.User, prev.Country, prev.Gender, prev.Age, prev.Lang}
 		} else {
-			if user, err = c.decodeMessage(br, CtxLatin, true); err != nil {
-				return nil, err
+			fromTable := false
+			if numSenders > 1 {
+				ft, err := br.ReadBit()
+				if err != nil {
+					return nil, err
+				}
+				if ft == 1 {
+					idx, err := br.ReadBits(senderIdxBits(numSenders))
+					if err != nil {
+						return nil, err
+					}
+					if int(idx) >= numSenders {
+						return nil, errors.New("invalid sender table index")
+					}
+					s = senders[idx]
+					fromTable = true
+				}
 			}
-			if country, err = readCountry(br); err != nil {
-				return nil, err
-			}
-			if gender, err = genderCodes.read(br); err != nil {
-				return nil, err
-			}
-			if age, err = ageCodes.read(br); err != nil {
-				return nil, err
-			}
-			if lang, err = langCodes.read(br); err != nil {
-				return nil, err
+			if !fromTable {
+				if s.user, err = c.decodeMessage(br, CtxLatin, true); err != nil {
+					return nil, err
+				}
+				if s.country, err = readCountry(br); err != nil {
+					return nil, err
+				}
+				if s.gender, err = genderCodes.read(br); err != nil {
+					return nil, err
+				}
+				if s.age, err = ageCodes.read(br); err != nil {
+					return nil, err
+				}
+				if s.lang, err = langCodes.read(br); err != nil {
+					return nil, err
+				}
+				if numSenders < len(senders) {
+					senders[numSenders] = s
+					numSenders++
+				}
 			}
 		}
 
@@ -560,18 +709,18 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 			waitPtr = &w
 		}
 
-		txt, err := c.decodeMessage(br, langCtx(lang, defaultCtx), true)
+		txt, err := c.decodeMessage(br, langCtx(s.lang, defaultCtx), true)
 		if err != nil {
 			return nil, err
 		}
 
 		out = append(out, BatchMessage{
 			ID:          id,
-			User:        user,
-			Country:     country,
-			Gender:      gender,
-			Age:         age,
-			Lang:        lang,
+			User:        s.user,
+			Country:     s.country,
+			Gender:      s.gender,
+			Age:         s.age,
+			Lang:        s.lang,
 			Text:        txt,
 			AI:          isAI,
 			Verified:    isVerified,

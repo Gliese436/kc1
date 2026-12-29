@@ -181,6 +181,7 @@ export class Decoder {
     const r = new BitReader(data.subarray(pos));
     const defaultCtx = r.bits(4);
     const out = [];
+    const senders = [];
     for (let i = 0n; i < count; i++) {
       const flags = r.bits(4);
       if (r.bit()) {
@@ -194,13 +195,24 @@ export class Decoder {
       const id = readID(r);
       let sender = out.at(-1);
       if (!(flags & 1) || !sender) {
-        sender = {
-          user: this.#message(r, LATIN, true),
-          country: readCountry(r),
-          gender: readEnum(r, 3, tables.genders),
-          age: readEnum(r, 3, tables.ages),
-          lang: readEnum(r, 4, tables.langCodes),
-        };
+        let fromTable = false;
+        if (senders.length > 1 && r.bit() === 1) {
+          const idxBits = 32 - Math.clz32(senders.length - 1);
+          const idx = r.bits(idxBits);
+          if (idx >= senders.length) throw new Error("kc1: invalid sender table index");
+          sender = senders[idx];
+          fromTable = true;
+        }
+        if (!fromTable) {
+          sender = {
+            user: this.#message(r, LATIN, true),
+            country: readCountry(r),
+            gender: readEnum(r, 3, tables.genders),
+            age: readEnum(r, 3, tables.ages),
+            lang: readEnum(r, 4, tables.langCodes),
+          };
+          if (senders.length < 16) senders.push(sender);
+        }
       }
       const { user, country, gender, age, lang } = sender;
       const wait = flags & 8 ? r.varint() : null;
@@ -238,6 +250,19 @@ class BitReader {
     let v = 0;
     while (n-- > 0) v = (v << 1) | this.bit();
     return v;
+  }
+
+  /** Peeks up to 9 bits (MSB-aligned, zero-padded past EOF) without advancing. */
+  peek9() {
+    const rem = this.end - this.pos;
+    if (rem <= 0) return -1;
+    const byteIdx = this.pos >> 3;
+    const bitOff = this.pos & 7;
+    const b0 = this.data[byteIdx] ?? 0;
+    const b1 = this.data[byteIdx + 1] ?? 0;
+    const b2 = this.data[byteIdx + 2] ?? 0;
+    const v = (b0 << 16) | (b1 << 8) | b2;
+    return (v >>> (15 - bitOff)) & 0x1ff;
   }
 
   varint() {
@@ -361,9 +386,41 @@ class Huffman {
     // Symbols by length. The sentinel is among the longest and comes last.
     this.symbols = new Int32Array(n);
     for (let i = 0; i < n; i++) this.symbols[next[depth[i]]++] = i;
+
+    // 9-bit fast decode lookup table: (sym << 8) | len, or 0 for >9-bit / sentinel.
+    this.lut = new Int32Array(512);
+    let code = 0;
+    let index = 0;
+    const lutMax = Math.min(9, longest);
+    for (let l = 1; l <= lutMax; l++) {
+      const count = this.counts[l];
+      const shift = 9 - l;
+      const fill = 1 << shift;
+      for (let i = 0; i < count; i++) {
+        const sym = this.symbols[index++];
+        if (sym !== this.size) {
+          const entry = (sym << 8) | l;
+          const base = code << shift;
+          for (let k = 0; k < fill; k++) this.lut[base + k] = entry;
+        }
+        code++;
+      }
+      code <<= 1;
+    }
   }
 
   read(r) {
+    const idx = r.peek9();
+    if (idx >= 0) {
+      const entry = this.lut[idx];
+      if (entry !== 0) {
+        const n = entry & 0xff;
+        if (n <= r.end - r.pos) {
+          r.pos += n;
+          return entry >>> 8;
+        }
+      }
+    }
     // Numbers, and not bit operations, as codes may have 32 bits.
     let code = 0;
     let first = 0;
@@ -640,11 +697,21 @@ class Model {
   constructor(text, phrases) {
     const lines = text.split("\n");
     if (lines.at(-1) === "") lines.pop();
-    const [magic, kind, classes, letters, others, rawFirst, rawBits] = lines[0].split(" ");
-    if (magic !== "kc1model") throw new Error("kc1: not a model file");
+    const header = lines[0].split(" ");
+    const magic = header[0];
+    let kind, classes, letters, others, batchim, rawFirst, rawBits;
+    if (magic === "kc1model" && header.length === 7) {
+      [, kind, classes, letters, others, rawFirst, rawBits] = header;
+      batchim = letters;
+    } else if (magic === "kc1model2" && header.length === 8) {
+      [, kind, classes, letters, others, batchim, rawFirst, rawBits] = header;
+    } else {
+      throw new Error("kc1: not a model file");
+    }
     this.kana = kind === "kana";
     this.letters = Number(letters);
     this.others = Number(others);
+    this.batchim = Number(batchim);
     this.rawFirst = parseInt(rawFirst, 16);
     this.rawBits = Number(rawBits);
     this.classes = new Map();
@@ -715,7 +782,8 @@ class Model {
     if (!huff) {
       if (t < KANA_TABLES) {
         const column = this.counts[t];
-        huff = new Huffman(this.totals.map((total, i) => 1 + 20 * column[i] + total));
+        const scale = Math.max(20, 4 * this.counts.length);
+        huff = new Huffman(this.totals.map((total, i) => 1 + scale * column[i] + total));
       } else {
         const base = KANA_FIRST + ((t - KANA_TABLES) >> 2);
         const size = kanaMarks.get(base).length;
@@ -729,11 +797,17 @@ class Model {
   }
 
   classOf(prev) {
-    return this.classes.get(prev) ?? (isLetter(prev) ? this.letters : this.others);
+    const c = this.classes.get(prev);
+    if (c !== undefined) return c;
+    if (prev >= 0xac00 && prev <= 0xd7a3) {
+      return (prev - 0xac00) % 28 !== 0 ? this.batchim : this.letters;
+    }
+    return isLetter(prev) ? this.letters : this.others;
   }
 
   readRaw(r) {
     if (this.rawBits > 0 && r.bit() === 1) return this.rawFirst + r.bits(this.rawBits);
+    if (r.bit() === 1) return 0x1f300 + r.bits(11);
     return r.rune();
   }
 

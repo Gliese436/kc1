@@ -14,29 +14,32 @@ import (
 
 // Options are what differs between languages.
 type Options struct {
-	Kind     Kind
-	Size     int // words in the dictionary, besides single characters
-	MaxRunes int // of a word
-	MinCount int // of a word in the text
-	RawFirst rune
-	RawBits  int
+	Kind       Kind
+	Size       int // words in the dictionary, besides single characters
+	MaxRunes   int // of a word
+	MinCount   int // of a word in the text
+	RawFirst   rune
+	RawBits    int
+	Freq       map[string]int // optional external word-frequency dictionary (e.g. OpenSubtitles)
+	FreqWeight float64        // relative weight of Freq prior (0 = auto)
 }
 
 // Trainer builds a model from text. It starts from the most frequent character
 // sequences, and repeatedly splits the text with the current dictionary and keeps
 // the words that save the most.
 type Trainer struct {
-	m       *Model
-	texts   [][]rune
-	singles int // the tokens before this are single characters
+	m         *Model
+	texts     [][]rune
+	singles   int            // the tokens before this are single characters
+	freqPrior map[string]int // gentle conversational prior for pruning
 }
 
 // NewTrainer trains the dictionary. Finish chooses the classes.
 func NewTrainer(opt Options, lines []string) *Trainer {
 	m := &Model{Kind: opt.Kind, RawFirst: opt.RawFirst, RawBits: opt.RawBits}
-	t := &Trainer{m: m}
+	t := &Trainer{m: m, freqPrior: map[string]int{}}
 	for _, line := range lines {
-		if in, ok := m.prepare(line); ok && len(in) > 0 {
+		if in, ok := m.prepare(line, nil); ok && len(in) > 0 {
 			t.texts = append(t.texts, in)
 		}
 	}
@@ -57,6 +60,55 @@ func NewTrainer(opt Options, lines []string) *Trainer {
 		for tok, c := range longer {
 			if n == 1 || c >= opt.MinCount {
 				count[tok] = c
+			}
+		}
+	}
+
+	// Blend external conversational word frequency data (e.g. OpenSubtitles)
+	// so common chat vocabulary is represented even for smaller sentence corpora.
+	if len(opt.Freq) > 0 {
+		maxFreq := 1
+		for _, f := range opt.Freq {
+			if f > maxFreq {
+				maxFreq = f
+			}
+		}
+		weight := opt.FreqWeight
+		if weight <= 0 {
+			// Stronger prior when sentence corpus is small (e.g. th, ms, ko, hi).
+			weight = math.Max(15.0, math.Min(120.0, float64(len(t.texts))/400.0))
+		}
+		// Check whether this language uses ASCII spaces frequently.
+		hasSpaces := count[" "] > len(t.texts)/2
+		for rawWord, f := range opt.Freq {
+			if f <= 0 {
+				continue
+			}
+			in, ok := m.prepare(rawWord, nil)
+			if !ok {
+				continue
+			}
+			if len(in) > 0 && in[0] == noShift {
+				in = in[1:]
+			}
+			if len(in) < 2 || len(in) > opt.MaxRunes {
+				continue
+			}
+			w := string(in)
+			if strings.ContainsRune(w, '\n') {
+				continue
+			}
+			// Power-law compressed prior so top words boost smoothly without dominating.
+			prior := int(math.Round(math.Pow(float64(f)/float64(maxFreq), 0.45) * weight))
+			if prior < 1 {
+				continue
+			}
+			count[w] += prior
+			t.freqPrior[w] += max(1, prior/3)
+			if hasSpaces && len(in)+1 <= opt.MaxRunes {
+				sw := " " + w
+				count[sw] += max(1, prior/2)
+				t.freqPrior[sw] += max(1, prior/5)
 			}
 		}
 	}
@@ -114,6 +166,9 @@ func NewTrainer(opt Options, lines []string) *Trainer {
 			for _, row := range seen.rows {
 				counts[tok] += row[i]
 			}
+			if p := t.freqPrior[tok]; p > 0 {
+				counts[tok] += p
+			}
 		}
 		t.setup(append(slices.Clone(m.Tokens[:t.singles]), words...))
 		for i, tok := range m.Tokens {
@@ -129,7 +184,7 @@ func NewTrainer(opt Options, lines []string) *Trainer {
 func (t *Trainer) setup(tokens []string) {
 	m := t.m
 	m.Tokens = tokens
-	m.classes, m.letters, m.others = nil, 0, 0
+	m.classes, m.letters, m.others, m.batchim = nil, 0, 0, 0
 	m.Counts = [][]int{make([]int, len(tokens))}
 	m.Marks = map[int][]int{}
 	m.fillMarks()
@@ -242,7 +297,8 @@ func (t *Trainer) valuable(seen usage, n int) []string {
 	words := slices.Clone(m.Tokens[t.singles:])
 	for i, tok := range words {
 		sym := i + t.singles
-		if used[sym] == 0 {
+		effUsed := used[sym] + t.freqPrior[tok]
+		if effUsed == 0 {
 			continue
 		}
 		spelled := 0.0
@@ -254,7 +310,7 @@ func (t *Trainer) valuable(seen usage, n int) []string {
 		}) {
 			spelled += bits[s.Table][s.Sym]
 		}
-		saves[tok] = float64(used[sym]) * (spelled - bits[0][sym])
+		saves[tok] = float64(effUsed) * (spelled - bits[0][sym])
 	}
 	return best(words, func(tok string) float64 { return saves[tok] }, n)
 }
@@ -263,8 +319,8 @@ func (t *Trainer) valuable(seen usage, n int) []string {
 // them, and returns the model. It can be called again with another number.
 func (t *Trainer) Finish(classes int) *Model {
 	m := *t.m
-	f := &Trainer{m: &m, texts: t.texts, singles: t.singles}
-	for range 2 {
+	f := &Trainer{m: &m, texts: t.texts, singles: t.singles, freqPrior: t.freqPrior}
+	for range 3 {
 		seen := f.parse()
 		m.classify(seen.rows, classes)
 		m.Counts = make([][]int, classes)
@@ -276,6 +332,24 @@ func (t *Trainer) Finish(classes int) *Model {
 				m.Counts[m.class(prev)][sym] += n
 			}
 		}
+		// Add gentle conversational prior ONLY for tokens with low/zero sentence counts
+		// so we enrich chat vocabulary without flattening sharp sentence-level transitions.
+		if len(t.freqPrior) > 0 {
+			for i, tok := range m.Tokens {
+				if p := t.freqPrior[tok]; p > 0 {
+					obs := 0
+					for c := range m.Counts {
+						obs += m.Counts[c][i]
+					}
+					if obs < p {
+						perClass := max(1, (p-obs)/classes)
+						for c := range m.Counts {
+							m.Counts[c][i] += perClass
+						}
+					}
+				}
+			}
+		}
 		m.Marks = seen.marks
 		m.fillMarks()
 	}
@@ -283,8 +357,8 @@ func (t *Trainer) Finish(classes int) *Model {
 }
 
 // maxOwnRows is how many characters are considered on their own. The rest go by
-// whether they are letters.
-const maxOwnRows = 96
+// whether they are letters (and for Hangul, whether they have a final consonant).
+const maxOwnRows = 256
 
 // classify merges the characters whose followers are most alike until there are
 // n classes.
@@ -293,6 +367,7 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 		chars   []rune
 		letters bool // has the letters that are not on their own
 		others  bool
+		batchim bool // Hangul syllables with final consonant (jongseong)
 		row     map[int]int
 		total   int
 		cost    float64
@@ -320,8 +395,12 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 		return n
 	}
 	sizes := map[rune]int{}
+	hasHangulBatchim := false
 	for r := range rows {
 		sizes[r] = size(r)
+		if r >= 0xAC00 && r <= 0xD7A3 && (r-0xAC00)%28 != 0 {
+			hasHangulBatchim = true
+		}
 	}
 	chars := slices.SortedFunc(maps.Keys(rows), func(a, b rune) int {
 		return cmp.Or(cmp.Compare(sizes[b], sizes[a]), cmp.Compare(a, b))
@@ -329,15 +408,22 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 	letters := &cluster{letters: true, row: map[int]int{}}
 	others := &cluster{others: true, row: map[int]int{}}
 	clusters := []*cluster{letters, others}
+	var batchim *cluster
+	if hasHangulBatchim {
+		batchim = &cluster{batchim: true, row: map[int]int{}}
+		clusters = append(clusters, batchim)
+	}
 	own := 0
 	for _, r := range chars {
-		if own < maxOwnRows && sizes[r] >= 50 {
+		if own < maxOwnRows && sizes[r] >= 30 {
 			own++
 			clusters = append(clusters, &cluster{chars: []rune{r}, row: rows[r], total: sizes[r]})
 			continue
 		}
 		pool := others
-		if isLetter(r) {
+		if batchim != nil && r >= 0xAC00 && r <= 0xD7A3 && (r-0xAC00)%28 != 0 {
+			pool = batchim
+		} else if isLetter(r) {
 			pool = letters
 		}
 		for sym, c := range rows[r] {
@@ -354,8 +440,12 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 			row[sym] += c
 		}
 		return &cluster{
-			chars: append(slices.Clone(a.chars), b.chars...), letters: a.letters || b.letters, others: a.others || b.others,
-			row: row, total: a.total + b.total,
+			chars:   append(slices.Clone(a.chars), b.chars...),
+			letters: a.letters || b.letters,
+			others:  a.others || b.others,
+			batchim: a.batchim || b.batchim,
+			row:     row,
+			total:   a.total + b.total,
 		}
 	}
 	loss := func(a, b *cluster) float64 {
@@ -393,6 +483,7 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 		clusters = append(clusters, merged)
 	}
 	m.classes = map[rune]int{}
+	m.batchim = -1
 	for i, c := range clusters {
 		for _, r := range c.chars {
 			m.classes[r] = i
@@ -403,7 +494,14 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 		if c.others {
 			m.others = i
 		}
+		if c.batchim {
+			m.batchim = i
+		}
 	}
+	if m.batchim < 0 {
+		m.batchim = m.letters
+	}
+	m.rebuildClassCache()
 }
 
 // Bytes is the size of lines encoded one by one, if codes had no rounding.
@@ -411,7 +509,7 @@ func (m *Model) Bytes(lines []string) int {
 	bits := m.idealBits()
 	total := 0
 	for _, line := range lines {
-		in, ok := m.prepare(line)
+		in, ok := m.prepare(line, nil)
 		if !ok {
 			total += len(line)
 			continue
@@ -431,7 +529,7 @@ func (m *Model) Bytes(lines []string) int {
 // String is the model file.
 func (m *Model) String() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "kc1model %s %d %d %d %x %d\n", kindNames[m.Kind], len(m.Counts), m.letters, m.others, m.RawFirst, m.RawBits)
+	fmt.Fprintf(&b, "kc1model2 %s %d %d %d %d %x %d\n", kindNames[m.Kind], len(m.Counts), m.letters, m.others, m.batchim, m.RawFirst, m.RawBits)
 	for c := range m.Counts {
 		fmt.Fprintf(&b, "class %d", c)
 		for _, r := range slices.Sorted(maps.Keys(m.classes)) {

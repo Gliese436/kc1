@@ -48,23 +48,23 @@ Use a CDN that sends a JavaScript content type: browsers refuse modules from raw
 ## Results
 
 Bytes saved on held-out sentences, encoded one at a time (`go test -v -run HeldOut`), against
-v0.1.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
+v0.4.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 
-| Text | Lines | UTF-8 | kc1 | v0.1.0 | rmw-utf8 |
+| Text | Lines | UTF-8 | kc1 | v0.4.0 | rmw-utf8 |
 | :-- | --: | --: | --: | --: | --: |
-| Simplified Chinese | 57 | 4,790 B | **1,356 B (71.7%)** | 58.5% | 68.8% |
-| Traditional Chinese | 30 | 2,313 B | **702 B (69.6%)** | 60.6% | 57.4% |
-| Filipino | 200 | 7,984 B | **2,292 B (71.3%)** | 33.6% | 9.4% |
-| Indonesian | 200 | 8,526 B | **2,155 B (74.7%)** | 30.7% | 8.3% |
-| Malay | 200 | 8,592 B | **2,226 B (74.1%)** | 26.6% | 6.6% |
-| English | 200 | 9,738 B | **2,993 B (69.3%)** | 67.3% | 54.5% |
-| Japanese | 200 | 12,706 B | **3,104 B (75.6%)** | 73.3% | 54.4% |
-| Russian | 200 | 15,785 B | **2,959 B (81.3%)** | 48.0% | 26.9% |
-| French | 200 | 10,142 B | **2,728 B (73.1%)** | 32.6% | 15.5% |
-| Hindi | 200 | 18,347 B | **2,345 B (87.2%)** | 63.5% | 4.1% |
-| Vietnamese | 200 | 11,326 B | **2,581 B (77.2%)** | 35.7% | -7.0% |
-| Thai | 200 | 13,212 B | **1,524 B (88.5%)** | 66.7% | 1.7% |
-| Korean | 200 | 8,471 B | **2,094 B (75.3%)** | 54.6% | -0.3% |
+| Simplified Chinese | 57 | 4,790 B | **1,336 B (72.1%)** | 71.7% | 68.8% |
+| Traditional Chinese | 30 | 2,313 B | **705 B (69.5%)** | 69.6% | 57.4% |
+| Filipino | 200 | 7,984 B | **2,291 B (71.3%)** | 71.3% | 9.4% |
+| Indonesian | 200 | 8,526 B | **2,106 B (75.3%)** | 74.7% | 8.3% |
+| Malay | 200 | 8,592 B | **2,225 B (74.1%)** | 74.1% | 6.6% |
+| English | 200 | 9,738 B | **2,956 B (69.6%)** | 69.3% | 54.5% |
+| Japanese | 200 | 12,706 B | **3,029 B (76.2%)** | 75.6% | 54.4% |
+| Russian | 200 | 15,785 B | **2,876 B (81.8%)** | 81.3% | 26.9% |
+| French | 200 | 10,142 B | **2,655 B (73.8%)** | 73.1% | 15.5% |
+| Hindi | 200 | 18,347 B | **2,324 B (87.3%)** | 87.2% | 4.1% |
+| Vietnamese | 200 | 11,326 B | **2,540 B (77.6%)** | 77.2% | -7.0% |
+| Thai | 200 | 13,212 B | **1,541 B (88.3%)** | 88.5% | 1.7% |
+| Korean | 200 | 8,471 B | **2,046 B (75.8%)** | 75.3% | -0.3% |
 
 The Chinese sentences were written by an LLM. The others are from Tatoeba, like the training text,
 though without sentences that nearly repeat one in it. Expect less on text of another kind.
@@ -72,9 +72,10 @@ though without sentences that nearly repeat one in it. Expect less on text of an
 ## How it works
 
 Each of the 13 languages has a model: a static dictionary of words and word parts, split over the text by
-dynamic programming so that the result is the shortest there is. There are eight sets of Huffman codes, and
-the preceding character selects one. Training decides which characters go together: in Korean, for example,
-those that end in a consonant tend to be apart from those that do not.
+dynamic programming over a compact CSR trie so that the result is the shortest there is. There are 8–12 sets
+of canonical Huffman codes (decoded with a 9-bit lookup table), and the preceding character selects one.
+Training decides which characters go together; in Korean, all 11,172 Hangul syllables are split by whether they
+end in a final consonant (batchim).
 
 What differs between languages was chosen on sentences kept out of training:
 
@@ -84,7 +85,8 @@ What differs between languages was chosen on sentences kept out of training:
 - **Japanese.** Kana outside the dictionary are split into a base letter, its mark (dakuten, handakuten or small),
   and hiragana or katakana. A mark is only coded after a base that can carry one, with codes that depend on
   the base and on what is before it (a small ょ is likely after き).
-- **Characters outside the dictionary** take 15 more bits in Chinese and 14 in Korean, instead of 21.
+- **Characters outside the dictionary** take compact window bits (15 in Chinese/Japanese, 14 in Korean, 7–8 in
+  Russian, Hindi, Thai, and Vietnamese) and 11 bits for common emoji (U+1F300–U+1FAFF), instead of 21.
 - Splitting Korean syllables into jamo, and Vietnamese letters from their tones, both made messages longer, so
   neither is done.
 
@@ -98,8 +100,8 @@ One bit says whether the model or the script tables were shorter. Those cover ev
 ## Building the tables
 
 ```sh
-models/train.sh DIR   # with en.txt, ko.txt... of one sentence per line
-go run ./cmd/kc1train -n 2048,4096 -classes 4,8 -dev held-out.txt < sentences.txt   # compare settings
+models/train.sh DIR [FREQ_DIR]   # with en.txt, ko.txt... and optional OpenSubtitles frequency lists
+go run ./cmd/kc1train -n 2048,4096 -classes 8,12 -dev held-out.txt < sentences.txt   # compare settings
 (cd tools && go run ./hanzic -freq dict.txt -out ../hanzi.txt)
 ```
 
@@ -107,8 +109,9 @@ Replacing a table changes the wire format, and needs a new `batchVer`.
 
 Sources of the data:
 
-- `models/`: made from sentences of [Tatoeba](https://tatoeba.org), CC BY 2.0 FR. All of `testdata/heldout_*.txt`
-  but the Chinese ones are such sentences too.
+- `models/`: made from sentences of [Tatoeba](https://tatoeba.org), CC BY 2.0 FR, enriched with conversational
+  word frequencies from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles 2018).
+  All of `testdata/heldout_*.txt` but the Chinese ones are Tatoeba sentences kept out of training.
 - `hanzi.txt`: character pairs of [OpenCC](https://github.com/BYVoid/OpenCC) through
   [longbridgeapp/opencc](https://github.com/longbridgeapp/opencc), Apache-2.0, ordered by the word
   frequencies of [jieba](https://github.com/fxsjy/jieba), MIT.

@@ -184,6 +184,7 @@ func newJSVectors(t *testing.T, perFile int) jsVectors {
 	for _, l := range langCodes.values[1:] {
 		msgs = append(msgs, BatchMessage{ID: l, User: "u", Lang: l, Text: "Hi, 5!", CreatedAtMs: at + 86401000})
 	}
+	msgs = append(msgs, BatchMessage{ID: "m7", User: "Mika", Country: "JP", Gender: "F", Age: "20", Lang: "ja", Text: "また来たよ！😊", CreatedAtMs: at + 86402000})
 	v.Batch.Data = base64.StdEncoding.EncodeToString(c.EncodeBatch(CtxKo, msgs))
 	for _, m := range msgs {
 		v.Batch.Messages = append(v.Batch.Messages, jsMessage(m))

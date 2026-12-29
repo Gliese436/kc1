@@ -93,12 +93,13 @@ type Codec struct {
 	}
 }
 
-// Models are built by models/train.sh from sentences of tatoeba.org (CC BY 2.0 FR).
+// Models are built by models/train.sh from sentences of tatoeba.org (CC BY 2.0 FR)
+// and OpenSubtitles word frequencies.
 //
 //go:embed models/*.txt
 var modelFiles embed.FS
 
-// New builds a codec. The model of a language takes some tens of milliseconds and
+// New builds a codec. The model of a language takes a few milliseconds and
 // a few megabytes when it is first used, so make one codec and keep it.
 func New(p Phrases) *Codec {
 	return &Codec{t: newCodecTables(p), phrases: Phrases{
@@ -141,13 +142,27 @@ func (c *Codec) model(ctx int) *modelCoder {
 	return slot.coder
 }
 
+var (
+	stepPool = sync.Pool{
+		New: func() any {
+			s := make([]lm.Step, 0, 64)
+			return &s
+		},
+	}
+	bwPool = sync.Pool{
+		New: func() any {
+			return &bitWriter{buf: make([]byte, 0, 128)}
+		},
+	}
+)
+
 // EncodeText compresses one message.
 func (c *Codec) EncodeText(ctx int, text string) []byte {
 	if text == "" {
 		return nil
 	}
-	w := &bitWriter{}
-	c.encodeMessage(w, ctx, text, false)
+	w := bitWriter{buf: make([]byte, 0, max(16, len(text)/2))}
+	c.encodeMessage(&w, ctx, text, false)
 	return w.FinishAllOnes()
 }
 
@@ -174,20 +189,40 @@ func scriptOf(ctx int) int {
 // tables, whichever is shorter. A bit says which, if there is a model. A framed
 // message says where it ends, so that more can follow.
 func (c *Codec) encodeMessage(w *bitWriter, ctx int, text string, framed bool) {
-	scripts := &bitWriter{}
-	if framed {
-		writeVarBits(scripts, uint32(utf8.RuneCountInString(text)))
-	}
-	c.t.encodeTextInto(scripts, scriptOf(ctx), text)
 	if m := c.model(ctx); m != nil {
-		if steps, ok := m.lm.Encode(text, m.costs, framed); ok && m.bits(steps) <= scripts.BitLen() {
+		sp := stepPool.Get().(*[]lm.Step)
+		steps, mBits, escapes, ok := m.lm.EncodeInto(text, m.costs, framed, *sp)
+		if ok && ((escapes == 0 && mBits <= len(text)*5) || mBits <= len(text)*3) {
+			// Fast path: when the language model has zero escapes and achieves
+			// <= 5 bits/UTF-8-byte, the script fallback cannot beat it.
 			w.WriteBits(0, 1)
 			m.write(w, steps)
+			*sp = steps[:0]
+			stepPool.Put(sp)
 			return
 		}
-		w.WriteBits(1, 1)
+		scripts := bwPool.Get().(*bitWriter)
+		scripts.reset()
+		if framed {
+			writeVarBits(scripts, uint32(utf8.RuneCountInString(text)))
+		}
+		c.t.encodeTextInto(scripts, scriptOf(ctx), text)
+		if ok && mBits <= scripts.BitLen() {
+			w.WriteBits(0, 1)
+			m.write(w, steps)
+		} else {
+			w.WriteBits(1, 1)
+			w.append(scripts)
+		}
+		*sp = steps[:0]
+		stepPool.Put(sp)
+		bwPool.Put(scripts)
+		return
 	}
-	w.append(scripts)
+	if framed {
+		writeVarBits(w, uint32(utf8.RuneCountInString(text)))
+	}
+	c.t.encodeTextInto(w, scriptOf(ctx), text)
 }
 
 func (c *Codec) decodeMessage(r *bitReader, ctx int, framed bool) (string, error) {
@@ -215,7 +250,9 @@ func (w *bitWriter) append(o *bitWriter) {
 	for _, b := range o.buf {
 		w.writeByte(b)
 	}
-	w.WriteBits(uint32(o.cur), o.nbits)
+	if o.nbits > 0 {
+		w.WriteBits(uint32(o.acc&((1<<o.nbits)-1)), o.nbits)
+	}
 }
 
 // modelCoder is a language model with a code for every symbol.
@@ -250,32 +287,33 @@ func newModelCoder(data string, phrases []string) *modelCoder {
 	return m
 }
 
-func (m *modelCoder) bits(steps []lm.Step) int {
-	n := 0
-	for _, s := range steps {
-		n += int(m.costs[s.Table][s.Sym])
-		if s.Escaped {
-			n += m.lm.RawCost(s.Raw)
-		}
-	}
-	return n
-}
-
 func (m *modelCoder) write(w *bitWriter, steps []lm.Step) {
+	rawBits := m.lm.RawBits
 	for _, s := range steps {
 		m.tables[s.Table].encode(w, s.Sym)
 		if !s.Escaped {
 			continue
 		}
-		if m.lm.InWindow(s.Raw) {
-			w.WriteBits(1, 1)
-			w.WriteBits(uint32(s.Raw-m.lm.RawFirst), uint8(m.lm.RawBits))
+		if rawBits > 0 {
+			if m.lm.InWindow(s.Raw) {
+				w.WriteBits(1, 1)
+				w.WriteBits(uint32(s.Raw-m.lm.RawFirst), uint8(rawBits))
+			} else if lm.InEmoji(s.Raw) {
+				w.WriteBits(0b01, 2)
+				w.WriteBits(uint32(s.Raw-lm.EmojiFirst), lm.EmojiBits)
+			} else {
+				w.WriteBits(0b00, 2)
+				writeRawRune(w, s.Raw)
+			}
 			continue
 		}
-		if m.lm.RawBits > 0 {
+		if lm.InEmoji(s.Raw) {
+			w.WriteBits(1, 1)
+			w.WriteBits(uint32(s.Raw-lm.EmojiFirst), lm.EmojiBits)
+		} else {
 			w.WriteBits(0, 1)
+			writeRawRune(w, s.Raw)
 		}
-		writeRawRune(w, s.Raw)
 	}
 }
 
@@ -289,6 +327,14 @@ func (m *modelCoder) readRaw(r *bitReader) (rune, error) {
 			v, err := r.ReadBits(uint8(m.lm.RawBits))
 			return m.lm.RawFirst + rune(v), err
 		}
+	}
+	emoji, err := r.ReadBit()
+	if err != nil {
+		return 0, err
+	}
+	if emoji == 1 {
+		v, err := r.ReadBits(lm.EmojiBits)
+		return lm.EmojiFirst + rune(v), err
 	}
 	return readRawRune(r)
 }

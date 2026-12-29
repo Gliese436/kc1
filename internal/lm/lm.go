@@ -7,10 +7,10 @@
 package lm
 
 import (
-	"bufio"
 	"fmt"
 	"math"
 	"strings"
+	"sync"
 	"unicode"
 	"unicode/utf8"
 )
@@ -42,6 +42,17 @@ func ParseKind(name string) (Kind, error) {
 // before it are for tokens, one for each class of preceding character.
 const MarkTables = 64
 
+// Emoji window for compact raw escapes (U+1F300..U+1FAFF, 11 bits).
+const (
+	EmojiFirst rune = 0x1F300
+	EmojiBits       = 11
+)
+
+// InEmoji reports whether r fits in the compact 11-bit emoji escape window.
+func InEmoji(r rune) bool {
+	return r >= EmojiFirst && r < EmojiFirst+1<<EmojiBits
+}
+
 const notToken = -1
 
 // Control characters of prepared text. Text that has them is not encodable.
@@ -71,99 +82,235 @@ type Model struct {
 	Marks  map[int][]int // by table, in the order of kanaMarks
 
 	// A character outside the dictionary that is in the window takes RawBits
-	// bits, and 21 otherwise. A bit says which, if RawBits is not zero.
+	// bits, and 21 otherwise.
 	RawFirst rune
 	RawBits  int
 
-	classes  map[rune]int
-	letters  int            // the class of letters that are not in classes
-	others   int            // and of everything else
-	index    map[string]int // tokens, and at notToken what only begins one
-	maxRunes int
-	escSym   int
-	endSym   int
-	kata     int
+	classes    map[rune]int
+	classASCII [128]uint8
+	letters    int // the class of letters that are not in classes
+	others     int // and of everything else
+	batchim    int // the class of Hangul syllables with a final consonant (jongseong)
+	tr         *trie
+	maxRunes   int
+	escSym     int
+	endSym     int
+	kata       int
+}
+
+func parseIntASCII(s string) (int, bool) {
+	if len(s) == 0 {
+		return 0, false
+	}
+	v := 0
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c < '0' || c > '9' {
+			return 0, false
+		}
+		v = v*10 + int(c-'0')
+	}
+	return v, true
+}
+
+func parseHexASCII(s string) (rune, bool) {
+	if len(s) == 0 {
+		return 0, false
+	}
+	var v rune
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		var d rune
+		switch {
+		case c >= '0' && c <= '9':
+			d = rune(c - '0')
+		case c >= 'a' && c <= 'f':
+			d = rune(c-'a') + 10
+		case c >= 'A' && c <= 'F':
+			d = rune(c-'A') + 10
+		default:
+			return 0, false
+		}
+		v = (v << 4) | d
+	}
+	return v, true
+}
+
+// nextLine yields the next line from s and the remainder.
+func nextLine(s string) (line, rest string, ok bool) {
+	if len(s) == 0 {
+		return "", "", false
+	}
+	if i := strings.IndexByte(s, '\n'); i >= 0 {
+		line = s[:i]
+		if len(line) > 0 && line[len(line)-1] == '\r' {
+			line = line[:len(line)-1]
+		}
+		return line, s[i+1:], true
+	}
+	return s, "", true
 }
 
 // Load reads a model file, and adds phrases to its dictionary.
 func Load(data string, phrases []string) (*Model, error) {
 	m := &Model{Marks: map[int][]int{}, classes: map[rune]int{}}
-	sc := bufio.NewScanner(strings.NewReader(data))
-	var kind string
-	var classes int
-	if !sc.Scan() {
+	header, rest, ok := nextLine(data)
+	if !ok {
 		return nil, fmt.Errorf("the model is empty")
 	}
-	if _, err := fmt.Sscanf(sc.Text(), "kc1model %s %d %d %d %x %d", &kind, &classes, &m.letters, &m.others, &m.RawFirst, &m.RawBits); err != nil {
-		return nil, fmt.Errorf("bad header %q: %w", sc.Text(), err)
+	hfields := strings.Fields(header)
+	var kind string
+	var classes int
+	switch {
+	case len(hfields) == 7 && hfields[0] == "kc1model":
+		kind = hfields[1]
+		var ok1, ok2, ok3, ok4, ok5 bool
+		classes, ok1 = parseIntASCII(hfields[2])
+		m.letters, ok2 = parseIntASCII(hfields[3])
+		m.others, ok3 = parseIntASCII(hfields[4])
+		m.RawFirst, ok4 = parseHexASCII(hfields[5])
+		m.RawBits, ok5 = parseIntASCII(hfields[6])
+		if !ok1 || !ok2 || !ok3 || !ok4 || !ok5 {
+			return nil, fmt.Errorf("bad header %q", header)
+		}
+		m.batchim = m.letters
+	case len(hfields) == 8 && hfields[0] == "kc1model2":
+		kind = hfields[1]
+		var ok1, ok2, ok3, ok4, ok5, ok6 bool
+		classes, ok1 = parseIntASCII(hfields[2])
+		m.letters, ok2 = parseIntASCII(hfields[3])
+		m.others, ok3 = parseIntASCII(hfields[4])
+		m.batchim, ok4 = parseIntASCII(hfields[5])
+		m.RawFirst, ok5 = parseHexASCII(hfields[6])
+		m.RawBits, ok6 = parseIntASCII(hfields[7])
+		if !ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6 {
+			return nil, fmt.Errorf("bad header %q", header)
+		}
+	default:
+		return nil, fmt.Errorf("bad header %q", header)
 	}
 	var err error
 	if m.Kind, err = ParseKind(kind); err != nil {
 		return nil, err
 	}
-	if classes < 1 || classes > MarkTables || max(m.letters, m.others) >= classes {
-		return nil, fmt.Errorf("bad classes in header %q", sc.Text())
+	if classes < 1 || classes > MarkTables || max(m.letters, m.others, m.batchim) >= classes {
+		return nil, fmt.Errorf("bad classes in header %q", header)
 	}
+	estTokens := max(64, len(data)/24)
+	m.Tokens = make([]string, 0, estTokens)
 	m.Counts = make([][]int, classes)
-	for sc.Scan() {
-		line := sc.Text()
-		if rest, ok := strings.CutPrefix(line, "class "); ok {
-			var class int
-			for i, f := range strings.Fields(rest) {
-				if i == 0 {
-					_, err = fmt.Sscan(f, &class)
-				} else {
-					var r rune
-					_, err = fmt.Sscanf(f, "%x", &r)
-					m.classes[r] = class
+	for c := range classes {
+		m.Counts[c] = make([]int, 0, estTokens)
+	}
+
+	total := 0
+	for len(rest) > 0 {
+		var line string
+		line, rest, _ = nextLine(rest)
+		if len(line) == 0 {
+			continue
+		}
+		if strings.HasPrefix(line, "class ") {
+			s := line[6:]
+			sp := strings.IndexByte(s, ' ')
+			var clsStr string
+			if sp < 0 {
+				clsStr, s = s, ""
+			} else {
+				clsStr, s = s[:sp], s[sp+1:]
+			}
+			class, ok := parseIntASCII(clsStr)
+			if !ok || class < 0 || class >= classes {
+				return nil, fmt.Errorf("bad class line %q", line)
+			}
+			for len(s) > 0 {
+				for len(s) > 0 && s[0] == ' ' {
+					s = s[1:]
 				}
-				if err != nil || class < 0 || class >= classes {
+				if len(s) == 0 {
+					break
+				}
+				endIdx := strings.IndexByte(s, ' ')
+				var hexStr string
+				if endIdx < 0 {
+					hexStr, s = s, ""
+				} else {
+					hexStr, s = s[:endIdx], s[endIdx+1:]
+				}
+				r, ok := parseHexASCII(hexStr)
+				if !ok {
 					return nil, fmt.Errorf("bad class line %q", line)
 				}
+				m.classes[r] = class
 			}
 			continue
 		}
-		if rest, ok := strings.CutPrefix(line, "mark "); ok {
-			var table int
-			counts := make([]int, 3)
-			n, _ := fmt.Sscan(rest, &table, &counts[0], &counts[1], &counts[2])
-			if n < 3 {
+		if strings.HasPrefix(line, "mark ") {
+			fields := strings.Fields(line[5:])
+			if len(fields) < 3 || len(fields) > 4 {
 				return nil, fmt.Errorf("bad mark line %q", line)
 			}
-			m.Marks[table] = counts[:n-1]
+			table, ok := parseIntASCII(fields[0])
+			if !ok {
+				return nil, fmt.Errorf("bad mark line %q", line)
+			}
+			counts := make([]int, len(fields)-1)
+			for i := 1; i < len(fields); i++ {
+				v, ok := parseIntASCII(fields[i])
+				if !ok {
+					return nil, fmt.Errorf("bad mark line %q", line)
+				}
+				counts[i-1] = v
+			}
+			m.Marks[table] = counts
 			continue
 		}
-		counts, tok, ok := strings.Cut(line, " ")
-		fields := strings.Split(counts, ",")
-		if !ok || len(fields) > classes {
+		sp := strings.IndexByte(line, ' ')
+		if sp < 0 {
 			return nil, fmt.Errorf("bad token line %q", line)
 		}
+		countsStr := line[:sp]
+		tok := line[sp+1:]
 		m.Tokens = append(m.Tokens, tok)
-		for c := range classes {
+		c := 0
+		p := 0
+		for p <= len(countsStr) {
+			if c >= classes {
+				return nil, fmt.Errorf("bad token line %q", line)
+			}
+			comma := strings.IndexByte(countsStr[p:], ',')
+			var numStr string
+			if comma < 0 {
+				numStr = countsStr[p:]
+				p = len(countsStr) + 1
+			} else {
+				numStr = countsStr[p : p+comma]
+				p += comma + 1
+			}
 			v := 0
-			if c < len(fields) && fields[c] != "" {
-				if _, err := fmt.Sscan(fields[c], &v); err != nil {
-					return nil, fmt.Errorf("bad token line %q: %w", line, err)
+			if len(numStr) > 0 {
+				var ok bool
+				v, ok = parseIntASCII(numStr)
+				if !ok {
+					return nil, fmt.Errorf("bad token line %q", line)
 				}
 			}
 			m.Counts[c] = append(m.Counts[c], v)
-		}
-	}
-	if err := sc.Err(); err != nil {
-		return nil, err
-	}
-	m.reindex()
-	if m.escSym < 0 || m.endSym < 0 {
-		return nil, fmt.Errorf("the model has no escape or no end symbol")
-	}
-	total := 0
-	for _, counts := range m.Counts {
-		for _, v := range counts {
 			total += v
+			c++
+		}
+		for ; c < classes; c++ {
+			m.Counts[c] = append(m.Counts[c], 0)
 		}
 	}
+	// Add phrases before building the trie so buildTrie runs once.
+	seen := make(map[string]struct{}, len(m.Tokens))
+	for _, t := range m.Tokens {
+		seen[t] = struct{}{}
+	}
+	phraseWeight := total / classes / 2000
 	for _, p := range phrases {
-		in, ok := m.prepare(p)
+		in, ok := m.prepare(p, nil)
 		if len(in) > 0 && in[0] == noShift {
 			in = in[1:]
 		}
@@ -171,14 +318,18 @@ func Load(data string, phrases []string) (*Model, error) {
 		if !ok || len(in) < 2 || strings.ContainsRune(p, '\n') {
 			continue
 		}
-		if _, dup := m.token(p); dup {
+		if _, dup := seen[p]; dup {
 			continue
 		}
-		m.addToken(p, len(m.Tokens))
+		seen[p] = struct{}{}
 		m.Tokens = append(m.Tokens, p)
 		for c := range m.Counts {
-			m.Counts[c] = append(m.Counts[c], total/classes/2000)
+			m.Counts[c] = append(m.Counts[c], phraseWeight)
 		}
+	}
+	m.reindex()
+	if m.escSym < 0 || m.endSym < 0 {
+		return nil, fmt.Errorf("the model has no escape or no end symbol")
 	}
 	m.fillMarks()
 	return m, nil
@@ -202,10 +353,7 @@ func (m *Model) fillMarks() {
 func isControl(r rune) bool { return r >= shift && r <= end }
 
 func (m *Model) reindex() {
-	m.index = make(map[string]int, 2*len(m.Tokens))
-	for i, t := range m.Tokens {
-		m.addToken(t, i)
-	}
+	m.tr, m.maxRunes = buildTrie(m.Tokens)
 	find := func(r rune) int {
 		if i, ok := m.token(string(r)); ok {
 			return i
@@ -213,22 +361,24 @@ func (m *Model) reindex() {
 		return -1
 	}
 	m.escSym, m.endSym, m.kata = find(escape), find(end), find(kataMode)
+	m.rebuildClassCache()
 }
 
-func (m *Model) addToken(t string, sym int) {
-	for i := range t {
-		if _, ok := m.index[t[:i]]; !ok && i > 0 {
-			m.index[t[:i]] = notToken
+func (m *Model) rebuildClassCache() {
+	for r := rune(0); r < 128; r++ {
+		if c, ok := m.classes[r]; ok {
+			m.classASCII[r] = uint8(c)
+		} else if isLetter(r) {
+			m.classASCII[r] = uint8(m.letters)
+		} else {
+			m.classASCII[r] = uint8(m.others)
 		}
 	}
-	m.index[t] = sym
-	m.maxRunes = max(m.maxRunes, utf8.RuneCountInString(t))
 }
 
 // token is the symbol of t, if it is in the dictionary.
 func (m *Model) token(t string) (int, bool) {
-	sym, ok := m.index[t]
-	return sym, ok && sym != notToken
+	return m.tr.lookup(t)
 }
 
 // Weights are the symbol weights of every table, with nothing at zero. A table
@@ -240,11 +390,14 @@ func (m *Model) Weights() map[int][]int {
 			totals[i] += v
 		}
 	}
+	// Dirichlet smoothing scaled with number of classes so sharper classes
+	// are not drowned out by the global distribution.
+	scale := max(20, 4*len(m.Counts))
 	w := make(map[int][]int, len(m.Counts)+len(m.Marks))
 	for c, counts := range m.Counts {
 		w[c] = make([]int, len(m.Tokens))
 		for i, v := range counts {
-			w[c][i] = 1 + 20*v + totals[i]
+			w[c][i] = 1 + scale*v + totals[i]
 		}
 	}
 	for t, counts := range m.Marks {
@@ -258,8 +411,17 @@ func (m *Model) Weights() map[int][]int {
 
 // class is the token table to use after prev, which is 0 at the start of text.
 func (m *Model) class(prev rune) int {
+	if uint32(prev) < 128 {
+		return int(m.classASCII[prev])
+	}
 	if c, ok := m.classes[prev]; ok {
 		return c
+	}
+	if prev >= 0xAC00 && prev <= 0xD7A3 {
+		if (prev-0xAC00)%28 != 0 {
+			return m.batchim
+		}
+		return m.letters
 	}
 	if isLetter(prev) {
 		return m.letters
@@ -270,8 +432,27 @@ func (m *Model) class(prev rune) int {
 func isLetter(r rune) bool { return unicode.IsLetter(r) || unicode.IsMark(r) }
 
 // Letters whose case does not survive a round trip count as neither.
-func isLower(r rune) bool { u := unicode.ToUpper(r); return u != r && unicode.ToLower(u) == r }
-func isUpper(r rune) bool { l := unicode.ToLower(r); return l != r && unicode.ToUpper(l) == r }
+func isLower(r rune) bool {
+	if r >= 'a' && r <= 'z' {
+		return true
+	}
+	if r < 128 {
+		return false
+	}
+	u := unicode.ToUpper(r)
+	return u != r && unicode.ToLower(u) == r
+}
+
+func isUpper(r rune) bool {
+	if r >= 'A' && r <= 'Z' {
+		return true
+	}
+	if r < 128 {
+		return false
+	}
+	l := unicode.ToLower(r)
+	return l != r && unicode.ToUpper(l) == r
+}
 
 // sentence tracks whether the next letter would start a sentence.
 type sentence struct{ inside bool }
@@ -286,15 +467,36 @@ func (s *sentence) next(r rune) {
 	}
 }
 
-func (m *Model) prepare(text string) ([]rune, bool) {
-	out := make([]rune, 0, len(text)+4)
+func (m *Model) prepare(text string, buf []rune) ([]rune, bool) {
+	out := buf[:0]
+	if cap(out) < len(text)+4 {
+		out = make([]rune, 0, len(text)+4)
+	}
 	var s sentence
+	if m.Kind == Kana {
+		for _, r := range text {
+			if isControl(r) {
+				return nil, false
+			}
+			out = append(out, r)
+		}
+		return out, true
+	}
 	for _, r := range text {
 		if isControl(r) {
 			return nil, false
 		}
-		if m.Kind != Kana {
-			start := !s.inside
+		start := !s.inside
+		if r < 128 {
+			if start && r >= 'a' && r <= 'z' {
+				out = append(out, noShift)
+			} else if !start && r >= 'A' && r <= 'Z' {
+				out = append(out, shift)
+			}
+			if r >= 'A' && r <= 'Z' {
+				r += 'a' - 'A'
+			}
+		} else {
 			switch {
 			case start && isLower(r):
 				out = append(out, noShift)
@@ -304,25 +506,79 @@ func (m *Model) prepare(text string) ([]rune, bool) {
 			if isUpper(r) {
 				r = unicode.ToLower(r)
 			}
-			s.next(r)
 		}
+		s.next(r)
 		out = append(out, r)
 	}
 	return out, true
 }
 
+// Scratch buffers pooled across EncodeInto calls to eliminate per-message heap allocations.
+type encodeScratch struct {
+	in    []rune
+	dp1   []fastNode
+	dp2   []kanaNode
+	steps []Step
+}
+
+type fastNode struct {
+	cost    int32
+	from    int32
+	sym     int32
+	table   uint16
+	escaped bool
+	raw     rune
+}
+
+type kanaNode struct {
+	cost  int32
+	from  int32
+	steps [3]Step
+	n     int8
+}
+
+var scratchPool = sync.Pool{
+	New: func() any {
+		return &encodeScratch{
+			in:    make([]rune, 0, 128),
+			dp1:   make([]fastNode, 0, 130),
+			dp2:   make([]kanaNode, 0, 260),
+			steps: make([]Step, 0, 64),
+		}
+	},
+}
+
+const infCost int32 = 1 << 29
+
 // Encode splits text into the steps that cost least, with the end symbol after
 // them if ended is set. ok is false if text cannot be encoded with this model.
 func (m *Model) Encode(text string, costs Costs, ended bool) (steps []Step, ok bool) {
-	in, ok := m.prepare(text)
+	s, _, _, ok := m.EncodeInto(text, costs, ended, nil)
+	return s, ok
+}
+
+// EncodeInto is like Encode, appending steps into dst and also returning the
+// exact bit cost and number of escaped runes.
+func (m *Model) EncodeInto(text string, costs Costs, ended bool, dst []Step) (steps []Step, totalBits int, escapes int, ok bool) {
+	sc := scratchPool.Get().(*encodeScratch)
+	in, ok := m.prepare(text, sc.in)
 	if !ok {
-		return nil, false
+		scratchPool.Put(sc)
+		return nil, 0, 0, false
 	}
-	steps = m.split(in, func(table, sym int) float64 { return float64(costs[table][sym]) })
+	sc.in = in
+	if m.Kind != Kana {
+		steps, totalBits, escapes = m.splitFast(in, costs, sc, dst)
+	} else {
+		steps, totalBits, escapes = m.splitKanaFast(in, costs, sc, dst)
+	}
 	if ended {
-		steps = append(steps, m.endStep(in))
+		es := m.endStep(in)
+		steps = append(steps, es)
+		totalBits += int(costs[es.Table][es.Sym])
 	}
-	return steps, true
+	scratchPool.Put(sc)
+	return steps, totalBits, escapes, true
 }
 
 func (m *Model) endStep(in []rune) Step {
@@ -335,13 +591,19 @@ func (m *Model) endStep(in []rune) Step {
 
 // RawCost is the number of bits of a bare character.
 func (m *Model) RawCost(r rune) int {
-	switch {
-	case m.RawBits == 0:
-		return 21
-	case m.InWindow(r):
-		return 1 + m.RawBits
+	if m.RawBits > 0 {
+		if m.InWindow(r) {
+			return 1 + m.RawBits
+		}
+		if InEmoji(r) {
+			return 2 + EmojiBits
+		}
+		return 2 + 21
 	}
-	return 22
+	if InEmoji(r) {
+		return 1 + EmojiBits
+	}
+	return 1 + 21
 }
 
 // InWindow reports whether the short form of a bare character can be used for r.
@@ -349,13 +611,219 @@ func (m *Model) InWindow(r rune) bool {
 	return m.RawBits > 0 && r >= m.RawFirst && r < m.RawFirst+1<<m.RawBits
 }
 
-// split finds the cheapest path through the text. A state is a position and
-// whether kana are currently katakana; the class of the preceding character
-// follows from the position, so the path is the true optimum.
+// splitFast is the zero-allocation integer DP for non-Kana models (12 of 13 languages).
+func (m *Model) splitFast(in []rune, costs Costs, sc *encodeScratch, dst []Step) ([]Step, int, int) {
+	n := len(in)
+	if cap(sc.dp1) < n+1 {
+		sc.dp1 = make([]fastNode, n+1)
+	}
+	best := sc.dp1[:n+1]
+	for i := range best {
+		best[i].cost = infCost
+	}
+	best[0].cost = 0
+
+	tr := m.tr
+	maxRunes := m.maxRunes
+	escSym := int32(m.escSym)
+
+	for i := 0; i < n; i++ {
+		baseCost := best[i].cost
+		if baseCost >= infCost {
+			continue
+		}
+		var prev rune
+		if i > 0 {
+			prev = in[i-1]
+		}
+		class := m.class(prev)
+		cRow := costs[class]
+		node := int32(0)
+		limit := min(maxRunes, n-i)
+		hasSingle := false
+		for l := 0; l < limit; l++ {
+			node = tr.step(node, in[i+l])
+			if node == 0 {
+				break
+			}
+			sym := tr.symAt(node)
+			if sym != notToken {
+				if l == 0 {
+					hasSingle = true
+				}
+				nc := baseCost + int32(cRow[sym])
+				to := i + l + 1
+				if nc < best[to].cost {
+					best[to] = fastNode{cost: nc, from: int32(i), sym: sym, table: uint16(class)}
+				}
+			}
+		}
+		if !hasSingle {
+			r := in[i]
+			nc := baseCost + int32(cRow[escSym]) + int32(m.RawCost(r))
+			to := i + 1
+			if nc < best[to].cost {
+				best[to] = fastNode{cost: nc, from: int32(i), sym: escSym, table: uint16(class), escaped: true, raw: r}
+			}
+		}
+	}
+
+	steps := dst[:0]
+	escapes := 0
+	for at := n; at > 0; {
+		nd := best[at]
+		if nd.escaped {
+			escapes++
+		}
+		steps = append(steps, Step{Table: int(nd.table), Sym: int(nd.sym), Escaped: nd.escaped, Raw: nd.raw})
+		at = int(nd.from)
+	}
+	for i, j := 0, len(steps)-1; i < j; i, j = i+1, j-1 {
+		steps[i], steps[j] = steps[j], steps[i]
+	}
+	return steps, int(best[n].cost), escapes
+}
+
+// splitKanaFast is the zero-allocation integer DP for Kana models.
+func (m *Model) splitKanaFast(in []rune, costs Costs, sc *encodeScratch, dst []Step) ([]Step, int, int) {
+	n := len(in)
+	states := 2 * (n + 1)
+	if cap(sc.dp2) < states {
+		sc.dp2 = make([]kanaNode, states)
+	}
+	best := sc.dp2[:states]
+	for i := range best {
+		best[i].cost = infCost
+	}
+	best[0].cost = 0
+
+	tr := m.tr
+	maxRunes := m.maxRunes
+	escSym := m.escSym
+	kataSym := m.kata
+
+	for i, r := range in {
+		var prev rune
+		if i > 0 {
+			prev = in[i-1]
+		}
+		class := m.class(prev)
+		cRow := costs[class]
+		k, kata, isKana := split(r)
+		limit := min(maxRunes, n-i)
+
+		for mode := range 2 {
+			at := 2*i + mode
+			baseCost := best[at].cost
+			if baseCost >= infCost {
+				continue
+			}
+			node := int32(0)
+			hasSingle := false
+			for l := 0; l < limit; l++ {
+				node = tr.step(node, in[i+l])
+				if node == 0 {
+					if l == 0 && isKana {
+						// Still cannot extend longer tokens if root has no transition for r.
+						break
+					}
+					break
+				}
+				if l == 0 && isKana {
+					continue // single kana coded via base+mark below
+				}
+				sym := tr.symAt(node)
+				if sym != notToken {
+					if l == 0 {
+						hasSingle = true
+					}
+					nc := baseCost + int32(cRow[sym])
+					to := 2*(i+l+1) + mode
+					if nc < best[to].cost {
+						best[to].cost = nc
+						best[to].from = int32(at)
+						best[to].n = 1
+						best[to].steps[0] = Step{Table: class, Sym: int(sym)}
+					}
+				}
+			}
+			if !isKana {
+				if !hasSingle {
+					nc := baseCost + int32(cRow[escSym]) + int32(m.RawCost(r))
+					to := 2*(i+1) + mode
+					if nc < best[to].cost {
+						best[to].cost = nc
+						best[to].from = int32(at)
+						best[to].n = 1
+						best[to].steps[0] = Step{Table: class, Sym: escSym, Escaped: true, Raw: r}
+					}
+				}
+				continue
+			}
+			var tmp [3]Step
+			c, toMode := 0, 0
+			if kata {
+				toMode = 1
+			}
+			nc := baseCost
+			if toMode != mode {
+				tmp[c] = Step{Table: class, Sym: kataSym}
+				nc += int32(cRow[kataSym])
+				c++
+			}
+			baseSym := int(tr.symAt(tr.step(0, k.base)))
+			tmp[c] = Step{Table: class, Sym: baseSym}
+			nc += int32(cRow[baseSym])
+			c++
+			if marks := kanaMarks[k.base]; marks != nil {
+				mt := markTable(k.base, prev, kata)
+				for j, mark := range marks {
+					if mark == k.mark {
+						tmp[c] = Step{Table: mt, Sym: j}
+						nc += int32(costs[mt][j])
+						break
+					}
+				}
+				c++
+			}
+			to := 2*(i+1) + toMode
+			if nc < best[to].cost {
+				best[to].cost = nc
+				best[to].from = int32(at)
+				best[to].n = int8(c)
+				best[to].steps = tmp
+			}
+		}
+	}
+
+	at := 2 * n
+	if best[at+1].cost < best[at].cost {
+		at++
+	}
+	totalBits := int(best[at].cost)
+	steps := dst[:0]
+	escapes := 0
+	for at > 0 && !(at == 1 && best[1].n == 0) {
+		nd := best[at]
+		for j := int(nd.n) - 1; j >= 0; j-- {
+			if nd.steps[j].Escaped {
+				escapes++
+			}
+			steps = append(steps, nd.steps[j])
+		}
+		at = int(nd.from)
+	}
+	for i, j := 0, len(steps)-1; i < j; i, j = i+1, j-1 {
+		steps[i], steps[j] = steps[j], steps[i]
+	}
+	return steps, totalBits, escapes
+}
+
+// split finds the cheapest path through the text using float64 costs (used by Trainer).
 func (m *Model) split(in []rune, cost func(table, sym int) float64) []Step {
 	type node struct {
 		cost  float64
-		from  int // the state before
+		from  int
 		steps [3]Step
 		n     int
 	}
@@ -373,11 +841,12 @@ func (m *Model) split(in []rune, cost func(table, sym int) float64) []Step {
 			}
 		}
 		if total < best[to].cost {
-			best[to] = node{cost: total, from: from, n: copy(best[to].steps[:], steps)}
-			copy(best[to].steps[:], steps)
+			var arr [3]Step
+			n := copy(arr[:], steps)
+			best[to] = node{cost: total, from: from, steps: arr, n: n}
 		}
 	}
-	buf := make([]byte, m.maxRunes*utf8.UTFMax)
+	tr := m.tr
 	for i, r := range in {
 		var prev rune
 		if i > 0 {
@@ -388,27 +857,31 @@ func (m *Model) split(in []rune, cost func(table, sym int) float64) []Step {
 		if m.Kind == Kana {
 			k, kata, isKana = split(r)
 		}
+		limit := min(m.maxRunes, len(in)-i)
 		for mode := range 2 {
 			at := 2*i + mode
 			if math.IsInf(best[at].cost, 1) {
 				continue
 			}
-			n := 0
-			for l := 0; l < m.maxRunes && i+l < len(in); l++ {
-				n += utf8.EncodeRune(buf[n:], in[i+l])
-				sym, ok := m.index[string(buf[:n])]
-				if !ok && !(l == 0 && isKana) {
-					break // nor does anything longer start like this
+			tn := int32(0)
+			hasSingle := false
+			for l := 0; l < limit; l++ {
+				tn = tr.step(tn, in[i+l])
+				if tn == 0 {
+					break
 				}
 				if l == 0 && isKana {
-					continue // below
+					continue
 				}
-				if sym != notToken {
-					relax(at, 2*(i+l+1)+mode, Step{Table: class, Sym: sym})
+				if sym := tr.symAt(tn); sym != notToken {
+					if l == 0 {
+						hasSingle = true
+					}
+					relax(at, 2*(i+l+1)+mode, Step{Table: class, Sym: int(sym)})
 				}
 			}
 			if !isKana {
-				if math.IsInf(best[2*(i+1)+mode].cost, 1) || m.missing(r) {
+				if !hasSingle {
 					relax(at, 2*(i+1)+mode, Step{Table: class, Sym: m.escSym, Escaped: true, Raw: r})
 				}
 				continue
@@ -422,12 +895,13 @@ func (m *Model) split(in []rune, cost func(table, sym int) float64) []Step {
 				steps[c] = Step{Table: class, Sym: m.kata}
 				c++
 			}
-			steps[c] = Step{Table: class, Sym: m.index[string(k.base)]}
+			steps[c] = Step{Table: class, Sym: int(tr.symAt(tr.step(0, k.base)))}
 			c++
 			if marks := kanaMarks[k.base]; marks != nil {
 				for j, mark := range marks {
 					if mark == k.mark {
 						steps[c] = Step{Table: markTable(k.base, prev, kata), Sym: j}
+						break
 					}
 				}
 				c++
@@ -451,11 +925,6 @@ func (m *Model) split(in []rune, cost func(table, sym int) float64) []Step {
 		steps[i], steps[j] = steps[j], steps[i]
 	}
 	return steps
-}
-
-func (m *Model) missing(r rune) bool {
-	_, ok := m.token(string(r))
-	return !ok
 }
 
 // Decoder turns symbols back into text.
