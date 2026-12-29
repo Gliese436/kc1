@@ -41,7 +41,7 @@ skinparam arrow {
   FontSize 10
 }
 
-title <size:24><color:#58A6FF><b>kc1 v0.10.0: Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 30 Modeled Languages (17 at 12,288/16-class) | Abugida, Classical & Algebraic Fallback | Wire Format v9 (batchVer=9, kc1model2)</color></size>
+title <size:24><color:#58A6FF><b>kc1 v0.11.0: Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 30 Modeled Languages (20 at 12,288/16-class) | 5-Way Hangul Phonology (kc1model3) | Wire Format v10 (batchVer=10)</color></size>
 
 ' ============================================================================
 ' LAYER 1: PUBLIC API & LANGUAGE FACADE
@@ -102,8 +102,8 @@ package "2. Wire Format v5 (codec.go, meta.go, kc1.go)" as L2 #161B26 {
     Zero EOF symbol overhead (all-1s reserved sentinel)
   }
 
-  class "Batch Packet Frame (EncodeBatch, batchVer = 9)" as BatchWire {
-    [2B] Magic: 'K','C' | [1B] Version: 0x09
+  class "Batch Packet Frame (EncodeBatch, batchVer = 10)" as BatchWire {
+    [2B] Magic: 'K','C' | [1B] Version: 0x0A
     [uvarint] msgCount | [varint] baseSec (epoch/1000)
     [5b] defaultCtx (0..31)
     == Per Message (Continuous Bitstream, Zero Inter-Msg Padding) ==
@@ -142,12 +142,12 @@ package "3. High-Speed Language Model Engine (internal/lm/)" as L3 #121D24 {
     + RawFirst: rune, RawBits: int
     - classASCII: [128]uint8 (1-cycle ASCII class cache)
     - classes: map[rune]int (top 256 individually clustered runes)
-    - letters, others, batchim: int
+    - letters, others, batchim, koYangOpen, koYangBatchim, koRieul: int
     - tr: *trie
     --
-    + Load(data, phrases): zero-Sscanf ASCII parser
+    + Load(data, phrases): zero-Sscanf ASCII parser (kc1model/2/3)
     + Weights(): w[c][i] = 1 + max(20, 4*C)*v + totals[i]
-    + class(prev): ASCII LUT -> classes map -> Hangul batchim -> isLetter
+    + class(prev): ASCII LUT -> classes map -> 5-way Hangul phonology -> isLetter
     + EncodeInto(text, costs, ended, dst): (steps, bits, escapes, ok)
   }
 

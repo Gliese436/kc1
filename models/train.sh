@@ -23,9 +23,9 @@ train() {
 
 train en    -classes 16 -n 12288 -runes 12 -min 10 -freq-weight 8
 train ja    -classes 16 -n 12288 -runes 8  -min 10 -raw 4e00:15 -kind kana -freq-weight 8
-train zh    -classes 12 -n 8192  -runes 8  -min 5  -raw 4e00:15 -freq-weight 12
-train zh-TW -classes 12 -n 8192  -runes 8  -min 5  -raw 4e00:15 -freq-weight 12
-train ko    -classes 12 -n 8192  -runes 12 -min 5  -raw ac00:14 -freq-weight 8
+train zh    -classes 16 -n 12288 -runes 8  -min 8  -raw 4e00:15 -freq-weight 12
+train zh-TW -classes 16 -n 12288 -runes 8  -min 8  -raw 4e00:15 -freq-weight 12
+train ko    -classes 16 -n 12288 -runes 12 -min 8  -raw ac00:14 -freq-weight 8
 train tl    -classes 16 -n 12288 -runes 18 -min 10 -freq-weight 8
 train id    -classes 12 -n 8192  -runes 12 -min 15 -freq-weight 8
 train ms    -classes 8  -n 8192  -runes 12 -min 5  -freq-weight 8

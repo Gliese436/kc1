@@ -896,12 +896,20 @@ class Model {
     if (lines.at(-1) === "") lines.pop();
     const header = lines[0].split(" ");
     const magic = header[0];
-    let kind, classes, letters, others, batchim, rawFirst, rawBits;
+    let kind, classes, letters, others, batchim, koYangOpen, koYangBatchim, koRieul, rawFirst, rawBits;
     if (magic === "kc1model" && header.length === 7) {
       [, kind, classes, letters, others, rawFirst, rawBits] = header;
       batchim = letters;
+      koYangOpen = letters;
+      koYangBatchim = batchim;
+      koRieul = batchim;
     } else if (magic === "kc1model2" && header.length === 8) {
       [, kind, classes, letters, others, batchim, rawFirst, rawBits] = header;
+      koYangOpen = letters;
+      koYangBatchim = batchim;
+      koRieul = batchim;
+    } else if (magic === "kc1model3" && header.length === 11) {
+      [, kind, classes, letters, others, batchim, koYangOpen, koYangBatchim, koRieul, rawFirst, rawBits] = header;
     } else {
       throw new Error("kc1: not a model file");
     }
@@ -909,6 +917,9 @@ class Model {
     this.letters = Number(letters);
     this.others = Number(others);
     this.batchim = Number(batchim);
+    this.koYangOpen = Number(koYangOpen);
+    this.koYangBatchim = Number(koYangBatchim);
+    this.koRieul = Number(koRieul);
     this.rawFirst = parseInt(rawFirst, 16);
     this.rawBits = Number(rawBits);
     this.classes = new Map();
@@ -997,7 +1008,13 @@ class Model {
     const c = this.classes.get(prev);
     if (c !== undefined) return c;
     if (prev >= 0xac00 && prev <= 0xd7a3) {
-      return (prev - 0xac00) % 28 !== 0 ? this.batchim : this.letters;
+      const off = prev - 0xac00;
+      const jong = off % 28;
+      if (jong === 8) return this.koRieul;
+      const jung = Math.floor(off / 28) % 21;
+      const yang = jung === 0 || jung === 2 || jung === 8 || jung === 9 || jung === 12;
+      if (jong !== 0) return yang ? this.koYangBatchim : this.batchim;
+      return yang ? this.koYangOpen : this.letters;
     }
     return isLetter(prev) ? this.letters : this.others;
   }

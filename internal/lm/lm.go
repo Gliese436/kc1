@@ -86,12 +86,15 @@ type Model struct {
 	RawFirst rune
 	RawBits  int
 
-	classes    map[rune]int
-	classASCII [128]uint8
-	letters    int // the class of letters that are not in classes
-	others     int // and of everything else
-	batchim    int // the class of Hangul syllables with a final consonant (jongseong)
-	tr         *trie
+	classes       map[rune]int
+	classASCII    [128]uint8
+	letters       int // letters not in classes (and Hangul yin-vowel open syllables)
+	others        int // everything else
+	batchim       int // Hangul yin-vowel closed syllables (with jongseong)
+	koYangOpen    int // Hangul yang-vowel (ㅏ,ㅑ,ㅗ,ㅘ,ㅛ) open syllables
+	koYangBatchim int // Hangul yang-vowel closed syllables
+	koRieul       int // Hangul rieul-batchim (jong==8) syllables
+	tr            *trie
 	maxRunes   int
 	escSym     int
 	endSym     int
@@ -174,6 +177,9 @@ func Load(data string, phrases []string) (*Model, error) {
 			return nil, fmt.Errorf("bad header %q", header)
 		}
 		m.batchim = m.letters
+		m.koYangOpen = m.letters
+		m.koYangBatchim = m.batchim
+		m.koRieul = m.batchim
 	case len(hfields) == 8 && hfields[0] == "kc1model2":
 		kind = hfields[1]
 		var ok1, ok2, ok3, ok4, ok5, ok6 bool
@@ -186,6 +192,24 @@ func Load(data string, phrases []string) (*Model, error) {
 		if !ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6 {
 			return nil, fmt.Errorf("bad header %q", header)
 		}
+		m.koYangOpen = m.letters
+		m.koYangBatchim = m.batchim
+		m.koRieul = m.batchim
+	case len(hfields) == 11 && hfields[0] == "kc1model3":
+		kind = hfields[1]
+		var ok1, ok2, ok3, ok4, ok5, ok6, ok7, ok8, ok9 bool
+		classes, ok1 = parseIntASCII(hfields[2])
+		m.letters, ok2 = parseIntASCII(hfields[3])
+		m.others, ok3 = parseIntASCII(hfields[4])
+		m.batchim, ok4 = parseIntASCII(hfields[5])
+		m.koYangOpen, ok5 = parseIntASCII(hfields[6])
+		m.koYangBatchim, ok6 = parseIntASCII(hfields[7])
+		m.koRieul, ok7 = parseIntASCII(hfields[8])
+		m.RawFirst, ok8 = parseHexASCII(hfields[9])
+		m.RawBits, ok9 = parseIntASCII(hfields[10])
+		if !ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6 || !ok7 || !ok8 || !ok9 {
+			return nil, fmt.Errorf("bad header %q", header)
+		}
 	default:
 		return nil, fmt.Errorf("bad header %q", header)
 	}
@@ -193,7 +217,7 @@ func Load(data string, phrases []string) (*Model, error) {
 	if m.Kind, err = ParseKind(kind); err != nil {
 		return nil, err
 	}
-	if classes < 1 || classes > MarkTables || max(m.letters, m.others, m.batchim) >= classes {
+	if classes < 1 || classes > MarkTables || max(m.letters, m.others, m.batchim, m.koYangOpen, m.koYangBatchim, m.koRieul) >= classes {
 		return nil, fmt.Errorf("bad classes in header %q", header)
 	}
 	estTokens := max(64, len(data)/24)
@@ -409,6 +433,10 @@ func (m *Model) Weights() map[int][]int {
 	return w
 }
 
+func isHangulYang(jung rune) bool {
+	return jung == 0 || jung == 2 || jung == 8 || jung == 9 || jung == 12 // ㅏ, ㅑ, ㅗ, ㅘ, ㅛ
+}
+
 // class is the token table to use after prev, which is 0 at the start of text.
 func (m *Model) class(prev rune) int {
 	if uint32(prev) < 128 {
@@ -418,8 +446,20 @@ func (m *Model) class(prev rune) int {
 		return c
 	}
 	if prev >= 0xAC00 && prev <= 0xD7A3 {
-		if (prev-0xAC00)%28 != 0 {
+		off := prev - 0xAC00
+		jong := off % 28
+		if jong == 8 {
+			return m.koRieul
+		}
+		yang := isHangulYang((off / 28) % 21)
+		if jong != 0 {
+			if yang {
+				return m.koYangBatchim
+			}
 			return m.batchim
+		}
+		if yang {
+			return m.koYangOpen
 		}
 		return m.letters
 	}

@@ -184,7 +184,7 @@ func NewTrainer(opt Options, lines []string) *Trainer {
 func (t *Trainer) setup(tokens []string) {
 	m := t.m
 	m.Tokens = tokens
-	m.classes, m.letters, m.others, m.batchim = nil, 0, 0, 0
+	m.classes, m.letters, m.others, m.batchim, m.koYangOpen, m.koYangBatchim, m.koRieul = nil, 0, 0, 0, 0, 0, 0
 	m.Counts = [][]int{make([]int, len(tokens))}
 	m.Marks = map[int][]int{}
 	m.fillMarks()
@@ -364,13 +364,16 @@ const maxOwnRows = 256
 // n classes.
 func (m *Model) classify(rows map[rune]map[int]int, n int) {
 	type cluster struct {
-		chars   []rune
-		letters bool // has the letters that are not on their own
-		others  bool
-		batchim bool // Hangul syllables with final consonant (jongseong)
-		row     map[int]int
-		total   int
-		cost    float64
+		chars         []rune
+		letters       bool // has the letters that are not on their own (and Hangul yin open)
+		others        bool
+		batchim       bool // Hangul yin-vowel closed syllables
+		koYangOpen    bool // Hangul yang-vowel open syllables
+		koYangBatchim bool // Hangul yang-vowel closed syllables
+		koRieul       bool // Hangul rieul-batchim (jong==8) syllables
+		row           map[int]int
+		total         int
+		cost          float64
 	}
 	xlog := func(v int) float64 {
 		if v == 0 {
@@ -408,10 +411,13 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 	letters := &cluster{letters: true, row: map[int]int{}}
 	others := &cluster{others: true, row: map[int]int{}}
 	clusters := []*cluster{letters, others}
-	var batchim *cluster
+	var batchim, koYangOpen, koYangBatchim, koRieul *cluster
 	if hasHangulBatchim {
 		batchim = &cluster{batchim: true, row: map[int]int{}}
-		clusters = append(clusters, batchim)
+		koYangOpen = &cluster{koYangOpen: true, row: map[int]int{}}
+		koYangBatchim = &cluster{koYangBatchim: true, row: map[int]int{}}
+		koRieul = &cluster{koRieul: true, row: map[int]int{}}
+		clusters = append(clusters, batchim, koYangOpen, koYangBatchim, koRieul)
 	}
 	own := 0
 	for _, r := range chars {
@@ -421,8 +427,22 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 			continue
 		}
 		pool := others
-		if batchim != nil && r >= 0xAC00 && r <= 0xD7A3 && (r-0xAC00)%28 != 0 {
-			pool = batchim
+		if batchim != nil && r >= 0xAC00 && r <= 0xD7A3 {
+			off := r - 0xAC00
+			jong := off % 28
+			yang := isHangulYang((off / 28) % 21)
+			switch {
+			case jong == 8:
+				pool = koRieul
+			case jong != 0 && yang:
+				pool = koYangBatchim
+			case jong != 0:
+				pool = batchim
+			case yang:
+				pool = koYangOpen
+			default:
+				pool = letters
+			}
 		} else if isLetter(r) {
 			pool = letters
 		}
@@ -440,12 +460,15 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 			row[sym] += c
 		}
 		return &cluster{
-			chars:   append(slices.Clone(a.chars), b.chars...),
-			letters: a.letters || b.letters,
-			others:  a.others || b.others,
-			batchim: a.batchim || b.batchim,
-			row:     row,
-			total:   a.total + b.total,
+			chars:         append(slices.Clone(a.chars), b.chars...),
+			letters:       a.letters || b.letters,
+			others:        a.others || b.others,
+			batchim:       a.batchim || b.batchim,
+			koYangOpen:    a.koYangOpen || b.koYangOpen,
+			koYangBatchim: a.koYangBatchim || b.koYangBatchim,
+			koRieul:       a.koRieul || b.koRieul,
+			row:           row,
+			total:         a.total + b.total,
 		}
 	}
 	loss := func(a, b *cluster) float64 {
@@ -483,7 +506,7 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 		clusters = append(clusters, merged)
 	}
 	m.classes = map[rune]int{}
-	m.batchim = -1
+	m.batchim, m.koYangOpen, m.koYangBatchim, m.koRieul = -1, -1, -1, -1
 	for i, c := range clusters {
 		for _, r := range c.chars {
 			m.classes[r] = i
@@ -497,9 +520,27 @@ func (m *Model) classify(rows map[rune]map[int]int, n int) {
 		if c.batchim {
 			m.batchim = i
 		}
+		if c.koYangOpen {
+			m.koYangOpen = i
+		}
+		if c.koYangBatchim {
+			m.koYangBatchim = i
+		}
+		if c.koRieul {
+			m.koRieul = i
+		}
 	}
 	if m.batchim < 0 {
 		m.batchim = m.letters
+	}
+	if m.koYangOpen < 0 {
+		m.koYangOpen = m.letters
+	}
+	if m.koYangBatchim < 0 {
+		m.koYangBatchim = m.batchim
+	}
+	if m.koRieul < 0 {
+		m.koRieul = m.batchim
 	}
 	m.rebuildClassCache()
 }
@@ -529,7 +570,12 @@ func (m *Model) Bytes(lines []string) int {
 // String is the model file.
 func (m *Model) String() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "kc1model2 %s %d %d %d %d %x %d\n", kindNames[m.Kind], len(m.Counts), m.letters, m.others, m.batchim, m.RawFirst, m.RawBits)
+	if m.koYangOpen != m.letters || m.koYangBatchim != m.batchim || m.koRieul != m.batchim {
+		fmt.Fprintf(&b, "kc1model3 %s %d %d %d %d %d %d %d %x %d\n",
+			kindNames[m.Kind], len(m.Counts), m.letters, m.others, m.batchim, m.koYangOpen, m.koYangBatchim, m.koRieul, m.RawFirst, m.RawBits)
+	} else {
+		fmt.Fprintf(&b, "kc1model2 %s %d %d %d %d %x %d\n", kindNames[m.Kind], len(m.Counts), m.letters, m.others, m.batchim, m.RawFirst, m.RawBits)
+	}
 	for c := range m.Counts {
 		fmt.Fprintf(&b, "class %d", c)
 		for _, r := range slices.Sorted(maps.Keys(m.classes)) {
