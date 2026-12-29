@@ -474,7 +474,7 @@ func senderIdxBits(n int) uint8 {
 const (
 	batchMagic0 = 'K'
 	batchMagic1 = 'C'
-	batchVer    = 4 // 2: packed metadata + en/ja, 3: 13 languages, 4: v2 models (16 classes, batchim, emoji window) + batch sender table
+	batchVer    = 5 // 2: packed metadata + en/ja, 3: 13 languages, 4: v2 models + batch sender table, 5: 21 languages (5-bit ctx/lang) + universal Unicode fallback
 )
 
 // EncodeBatch packs multiple short chat messages into a single compressed binary
@@ -494,7 +494,7 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 	header = binary.AppendVarint(header, baseSec)
 
 	bw := &bitWriter{buf: make([]byte, 0, len(msgs)*24)}
-	bw.WriteBits(uint32(defaultCtx&15), 4)
+	bw.WriteBits(uint32(defaultCtx&31), 5)
 
 	var senders [16]batchSender
 	numSenders := 0
@@ -601,7 +601,7 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 	pos += n
 
 	br := newBitReader(data[pos:])
-	ctxBits, err := br.ReadBits(4)
+	ctxBits, err := br.ReadBits(5)
 	if err != nil {
 		return nil, err
 	}

@@ -1,0 +1,331 @@
+@startuml architecture
+!pragma layout smetana
+skinparam dpi 160
+skinparam backgroundColor #0D1117
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontColor #E6EDF3
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam linetype ortho
+
+skinparam package {
+  BackgroundColor #161B22
+  BorderColor #30363D
+  FontColor #58A6FF
+  FontStyle bold
+  FontSize 14
+}
+skinparam component {
+  BackgroundColor #1F2937
+  BorderColor #4B5563
+  FontColor #F3F4F6
+  FontSize 11
+}
+skinparam class {
+  BackgroundColor #1C2128
+  BorderColor #444C56
+  HeaderBackgroundColor #2D333B
+  FontColor #E6EDF3
+  AttributeFontColor #ADB5BD
+  FontSize 11
+}
+skinparam note {
+  BackgroundColor #1B263B
+  BorderColor #3B82F6
+  FontColor #DBEAFE
+  FontSize 10
+}
+skinparam arrow {
+  Color #58A6FF
+  FontColor #93C5FD
+  FontSize 10
+}
+
+title <size:24><color:#58A6FF><b>kc1 v0.6.0 — Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 21 Modeled Languages | Algebraic Universal Unicode Fallback | Wire Format v5 (batchVer=5, kc1model2)</color></size>
+
+' ============================================================================
+' LAYER 1: PUBLIC API & LANGUAGE FACADE
+' ============================================================================
+package "1. Public API & Language Facade (kc1.go, lang.go)" as L1 #131B26 {
+  class Facade {
+    - codec: *Codec
+    --
+    + NewFacade(Phrases): *Facade
+    + ISO(bcp47Tag string): string
+    + Warm()
+    + EncodeText(lang, text): []byte
+    + DecodeText(lang, data): (string, error)
+    + EncodeBatch(defaultLang, []BatchMessage): []byte
+    + DecodeBatch(data): ([]BatchMessage, error)
+  }
+
+  class Codec {
+    - t: *codecTables
+    - phrases: Phrases
+    - models: [23]{once sync.Once, coder *modelCoder}
+    --
+    + New(Phrases): *Codec
+    + Warm() [parallel wg.Go]
+    + EncodeText(ctx int, text string): []byte
+    + DecodeText(ctx int, data []byte): (string, error)
+    + EncodeBatch(defaultCtx int, msgs []BatchMessage): []byte
+    + DecodeBatch(data []byte): ([]BatchMessage, error)
+    - encodeMessage(w, ctx, text, framed)
+    - decodeMessage(r, ctx, framed)
+  }
+
+  class "Language Context Registry (numCtx = 23)" as LangReg {
+    CtxLatin (0), CtxKo (1), CtxHanja (2)
+    --
+    13 Original: ko, en, ja, zh, zh-TW, tl, id, ms, ru, fr, hi, vi, th
+    8 Tourist v0.6: es, de, it, pt, tr, ar, nl, pl
+    --
+    UnicodeToISO: fil->tl, zh-Hant/HK/MO->zh-TW, in->id, zsm->ms
+  }
+
+  Facade --> Codec : delegates with ISO()
+  Facade --> LangReg : CtxFor(ISO(tag))
+  Codec --> LangReg : model(ctx) / scriptOf(ctx)
+}
+
+' ============================================================================
+' LAYER 2: WIRE FORMAT v5 (SINGLE & BATCH)
+' ============================================================================
+package "2. Wire Format v5 (codec.go, meta.go, kc1.go)" as L2 #161B26 {
+  class "Single Message Frame (EncodeText)" as SingleWire {
+    [1 bit] mode: 0 = LM, 1 = Script Tables (if ctx has model)
+    [N bits] encoded token stream
+    [0..7 bits] all-1s tail padding (FinishAllOnes)
+    --
+    Zero EOF symbol overhead (all-1s reserved sentinel)
+  }
+
+  class "Batch Packet Frame (EncodeBatch, batchVer = 5)" as BatchWire {
+    [2B] Magic: 'K','C' | [1B] Version: 0x05
+    [uvarint] msgCount | [varint] baseSec (epoch/1000)
+    [5b] defaultCtx (0..31)
+    == Per Message (Continuous Bitstream, Zero Inter-Msg Padding) ==
+    [4b] flags: bit0=samePrev, bit1=AI, bit2=Verified, bit3=hasWait
+    [1b|6b|2b+varint] deltaSec: 0->'0', 1..15->'10'+4b, else '11'+zigzag
+    [1b+payload] ID: 0->shortStr, 1->16B raw UUID (meta.go)
+    [Sender]: if !samePrev:
+      - if numSenders>1: [1b] fromTable -> 1..4b idx (LRU max 16)
+      - else: User(CtxLatin) + Country(2b+10b) + Gender(3b) + Age(3b) + Lang(5b)
+    [varint?] Wait (if flags & 8)
+    [framed] Text (LM ends with endSym; Script prefixed with runeCount)
+    --
+    [0..7 bits] single FinishAllOnes tail padding for entire batch
+  }
+
+  class "Metadata Codecs (meta.go)" as MetaCodecs {
+    + writeID / readID (16B UUID vs varint+bytes)
+    + writeCountry / readCountry (2x5b ISO-3166 alpha-2)
+    + genderCodes (3b enum: "",F,M,X)
+    + ageCodes (3b enum: "",10..50)
+    + langCodes (5b enum: 22 ISO codes + raw fallback)
+  }
+
+  BatchWire --> MetaCodecs
+}
+
+' ============================================================================
+' LAYER 3: HIGH-SPEED LANGUAGE MODEL ENGINE
+' ============================================================================
+package "3. High-Speed Language Model Engine (internal/lm/)" as L3 #121D24 {
+  class "Model & Loader (lm.go)" as LMModel {
+    + Kind: Letters | Kana
+    + Tokens: []string (4,096 .. 12,288 + singles + Phrases)
+    + Counts: [][]int (8..16 context classes)
+    + Marks: map[int][]int (Japanese kana mark tables >= 64)
+    + RawFirst: rune, RawBits: int
+    - classASCII: [128]uint8 (1-cycle ASCII class cache)
+    - classes: map[rune]int (top 256 individually clustered runes)
+    - letters, others, batchim: int
+    - tr: *trie
+    --
+    + Load(data, phrases): zero-Sscanf ASCII parser
+    + Weights(): w[c][i] = 1 + max(20, 4*C)*v + totals[i]
+    + class(prev): ASCII LUT -> classes map -> Hangul batchim -> isLetter
+    + EncodeInto(text, costs, ended, dst): (steps, bits, escapes, ok)
+  }
+
+  class "CSR Flat Trie (trie.go)" as CSRTrie {
+    - rootASCII: [128]int32 (1-cycle root ASCII transition)
+    - rootMap: []trieEdge (power-of-2 open-addressed root non-ASCII)
+    - nodes: []trieNode {edgeStart uint32, edgeLen uint16, sym int32}
+    - edges: []trieEdge {r rune, next int32} (sorted per node)
+    --
+    + buildTrie(tokens): O(total runes), L1/L2 cache dense
+    + step(node, r): linear scan (len<=8) / binary search (len>8)
+    + Zero UTF-8 re-encoding, Zero map[string]int hashing
+  }
+
+  class "DP Optimal Splitter (lm.go)" as DPSplit {
+    [Fast Path: Kind != Kana (20 of 21 langs)]
+    + splitFast(): 1 state/pos, int32 costs, zero float64/closures
+    + sync.Pool: encodeScratch{in, dp1, dp2, steps} -> 1 alloc/op
+    --
+    [Kana Path: Kind == Kana (ja)]
+    + splitKanaFast(): 2 modes (hira/kata) + base + kanaMarks
+    + markTable(base, prev, kata): context-aware dakuten/small-kana
+  }
+
+  class "Raw Escape Windows (kc1.go, lm.go)" as RawEsc {
+    If RawBits > 0:
+      '1'  + RawBits: Language Window
+        (zh/zh-TW/ja: 4e00:15, ko: ac00:14, ar: 0600:8,
+         vi: 1e00:8, ru: 0400:7, hi: 0900:7, th: 0e00:7, tr/pl: 0100:7)
+      '01' + 11b: Universal Emoji Window (U+1F300..U+1FAFF)
+      '00' + 21b: Full Unicode Codepoint
+    If RawBits == 0:
+      '1'  + 11b: Universal Emoji Window (U+1F300..U+1FAFF)
+      '0'  + 21b: Full Unicode Codepoint
+  }
+
+  LMModel *-- CSRTrie
+  LMModel --> DPSplit
+  DPSplit --> RawEsc : on missing single rune
+}
+
+' ============================================================================
+' LAYER 4: SCRIPT TABLES & ALGEBRAIC UNIVERSAL UNICODE FALLBACK
+' ============================================================================
+package "4. Script Tables & Algebraic Universal Unicode Fallback (tables.go, scripts.go, hanzi.go)" as L4 #1E1726 {
+  class "Fast-Path Router (kc1.go)" as Router {
+    {field} 1. Run LM EncodeInto() first (pooled []Step)
+    {field} 2. If ok && ((escapes==0 && mBits<=5*len) || mBits<=3*len):
+    {field}      emit '0' + LM immediately (SKIP script fallback!)
+    {field} 3. Else: run codecTables into pooled bitWriter & pick shorter
+  }
+
+  class "3-Context Script Tables (tables.go, hanzi.go)" as ScriptTables {
+    + CtxLatin: greedy bigrams/phrases/words + SHIFT TitleCase
+    + CtxKo: particles+space, top syllables, positional Jamo (cho/jung/jong)
+    + CtxHanja: OpenCC Traditional/Simplified lossless folding
+      (4,105 pairs + U+4E00..U+9FFF + Zipf-Mandelbrot weights)
+  }
+
+  class "3-bit Script Run Dispatcher (scripts.go)" as ScriptDisp {
+    Header: escScript + 3-bit scriptID
+    --
+    id=0 (000): Kana (8b/char, 0xFF=end)
+    id=1 (001): Cyrillic (7b/char, 0x7F=end)
+    id=2 (010): Devanagari (7b/char, 0x7F=end)
+    id=3 (011): Thai (7b/char, 0x7F=end)
+    --
+    == Algebraic Universal Unicode Fallback (Zero Tables) ==
+    id=4 (100): scriptUnicodeTight
+      [2b] width (5/6/7/8b) | [1b] isSMP | [16b|21b] exact minRune
+      [width*N] offsets (0..2^w-3=base+v, 2^w-2=' ', 2^w-1=end)
+    id=5 (101): scriptUnicodeMTF (Adaptive-Width MTF-16)
+      Same header + MTF[16] initialized to [' ']
+      Hit:  '1' + ceil(log2(mtfLen)) bits (0..4b) -> move-to-front
+      Miss: '0' + width bits (offset / space / terminator) -> insert front
+    --
+    planUnicodeWindow(): O(N) scan picks min(Tight, MTF-16, Raw)
+    Saves 46%..68% on Greek/Hebrew/Bengali/Tamil/Khmer/Myanmar/Georgian/Lao
+  }
+
+  Router --> ScriptTables : fallback / unmodeled ctx
+  ScriptTables --> ScriptDisp : non-Latin/Ko/Hanja runs
+}
+
+' ============================================================================
+' LAYER 5: BITSTREAM & CANONICAL HUFFMAN ENGINE
+' ============================================================================
+package "5. Bitstream & Canonical Huffman Engine (codec.go)" as L5 #1A231E {
+  class "bitWriter & bitReader" as BitIO {
+    [bitWriter]
+    - acc: uint64, nbits: uint8, buf: []byte
+    + WriteBits(code, len): 64-bit accumulator, byte flush
+    + FinishAllOnes(): 0..7b all-1s padding
+    --
+    [bitReader]
+    - buf: []byte, bitPos, total: int
+    + peek9(): single 24-bit load -> next 9 bits (MSB)
+    + ReadBits(n): multi-bit chunk extraction
+    + IsAllOnesPadding(): O(1) mask check
+  }
+
+  class "huffTable (Canonical Huffman + 9-bit LUT)" as HuffTable {
+    - codes: []huffCode {code uint32, len uint8}
+    - lut: [512]uint32  // (sym << 8) | len for codes <= 9b
+    - left, right: []int32  // binary tree fallback for >9b codes
+    --
+    + buildCanonicalHuffman(weights, sentinel):
+      Typed binary min-heap (zero any boxing)
+      All-1s codeword absorbed by virtual sentinel
+    + encode(w, sym): O(1) bitWriter.WriteBits
+    + decode(r): O(1) peek9()->lut[idx] (>90% hits), else tree walk
+  }
+
+  HuffTable --> BitIO
+}
+
+' ============================================================================
+' LAYER 6: OFFLINE TRAINING PIPELINE
+' ============================================================================
+package "6. Offline Model Training Pipeline (cmd/kc1train, internal/lm/train.go, models/train.sh)" as L6 #241D15 {
+  class "Corpora Sources" as Corpora {
+    Tatoeba Sentences (21 langs, held-out excluded)
+    OpenSubtitles 2018 FrequencyWords (50k words/lang)
+  }
+
+  class "Trainer (train.go)" as Trainer {
+    + NewTrainer(opt, lines):
+      1. Count n-grams (up to MaxRunes) + blend power-law Freq prior
+      2. Iterative DP pruning: 8N -> 4N -> 2N -> 1.5N -> 1.25N -> N
+    + Finish(classes):
+      3. 3x EM iterations: parse() -> classify()
+      4. Agglomerative info-loss clustering (maxOwnRows=256)
+      5. Dedicated Hangul batchim cluster pool
+      6. Gentle prior floor for unseen-in-Tatoeba chat words
+    + String(): emits kc1model2 text format -> models/*.txt
+  }
+
+  Corpora --> Trainer : kc1train -freq -classes -n -raw
+}
+
+' ============================================================================
+' LAYER 7: PORTABLE JAVASCRIPT DECODER
+' ============================================================================
+package "7. Zero-Dependency JavaScript Decoder (js/kc1.js, js/tables.js, js/testdata/vectors.json)" as L7 #221826 {
+  class "JS Decoder (ESM)" as JSDec {
+    - #models: Map<code, Model> (lazy fetch + preload)
+    - #hanja: Hanja (lazy fetch hanzi.txt)
+    - #scripts: {latin, ko}
+    --
+    + decodeText(ctx, Uint8Array): Promise<string>
+    + decodeBatch(Uint8Array): Promise<Message[]>
+    --
+    Bit-for-bit Parity with Go:
+    - BitReader.peek9() + 9-bit Huffman.lut (Int32Array(512))
+    - kc1model2 header + Hangul batchim + Dirichlet smoothing
+    - 11-bit Emoji window + v5 5-bit ctx/lang + 16-sender LRU
+    - Algebraic Unicode Tight (id=4) & Adaptive MTF-16 (id=5)
+  }
+
+  class "Cross-Language Verification (js_test.go)" as JSVerify {
+    + go test -run JS -update -> js/tables.js + vectors.json
+    + node --test js/kc1.test.js
+  }
+
+  JSVerify --> JSDec : validates wire parity
+}
+
+' ============================================================================
+' CROSS-LAYER CONNECTIONS
+' ============================================================================
+Codec --> SingleWire : EncodeText / DecodeText
+Codec --> BatchWire : EncodeBatch / DecodeBatch
+SingleWire --> Router
+BatchWire --> Router
+Router --> LMModel : modelCoder
+LMModel --> HuffTable : 8..16 class tables + mark tables
+ScriptTables --> HuffTable : Latin / Ko / Hanja tables
+ScriptDisp --> BitIO : raw packed script runs
+Trainer ..> LMModel : embeds models/*.txt (//go:embed)
+BatchWire ..> JSDec : identical v5 wire format
+SingleWire ..> JSDec : identical v5 wire format
+
+@enduml

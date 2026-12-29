@@ -34,3 +34,11 @@ train fr    -classes 12 -n 8192 -runes 12 -min 15 -freq-weight 8
 train hi    -classes 8  -n 8192 -runes 7  -min 5  -raw 0900:7  -freq-weight 8
 train vi    -classes 12 -n 8192 -runes 12 -min 15 -raw 1e00:8  -freq-weight 8
 train th    -classes 8  -n 4096 -runes 18 -min 5  -raw 0e00:7  -freq-weight 10
+train es    -classes 12 -n 8192 -runes 12 -min 15 -freq-weight 8
+train de    -classes 12 -n 8192 -runes 14 -min 15 -freq-weight 8
+train it    -classes 12 -n 8192 -runes 12 -min 15 -freq-weight 8
+train pt    -classes 16 -n 12288 -runes 12 -min 10 -freq-weight 8
+train tr    -classes 12 -n 8192 -runes 14 -min 15 -raw 0100:7  -freq-weight 8
+train ar    -classes 12 -n 8192 -runes 12 -min 10 -raw 0600:8  -freq-weight 10
+train nl    -classes 12 -n 8192 -runes 14 -min 15 -freq-weight 8
+train pl    -classes 16 -n 12288 -runes 14 -min 8  -raw 0100:7  -freq-weight 8

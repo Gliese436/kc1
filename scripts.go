@@ -2,16 +2,22 @@ package kc1
 
 import (
 	"errors"
+	"math/bits"
 	"strings"
+	"unicode/utf8"
 )
 
-// Compact zero-table script window modes for first-class non-Latin/non-Hangul scripts:
-// Japanese Kana, Russian Cyrillic, Hindi Devanagari, and Thai.
+// Compact zero-table script window modes for non-Latin/non-Hangul/non-Hanja scripts:
+// fixed windows for Kana, Cyrillic, Devanagari, Thai, plus algebraic universal
+// Unicode block windows (Tight min..max 5..8-bit packing and Adaptive-Width MTF-16)
+// so ANY Unicode script compresses at 50-70% without language tables.
 const (
-	scriptKana       = 0 // Hiragana U+3040..U+309F (0..95), Katakana U+30A0..U+30FF (96..191), 8 bits/char, 0xFF=end
-	scriptCyrillic   = 1 // Cyrillic U+0410..U+044F (0..63), ё=64, Ё=65, space=66, .=67, ,=68, ?=69, !=70, 7 bits/char, 127=end
-	scriptDevanagari = 2 // Devanagari U+0900..U+097F (0..125), space=126, 7 bits/char, 127=end
-	scriptThai       = 3 // Thai U+0E01..U+0E7E (1..126), space=0, 7 bits/char, 127=end
+	scriptKana         = 0 // Hiragana U+3040..U+309F (0..95), Katakana U+30A0..U+30FF (96..191), 8 bits/char, 0xFF=end
+	scriptCyrillic     = 1 // Cyrillic U+0410..U+044F (0..63), ё=64, Ё=65, space=66, .=67, ,=68, ?=69, !=70, 7 bits/char, 127=end
+	scriptDevanagari   = 2 // Devanagari U+0900..U+097F (0..125), space=126, 7 bits/char, 127=end
+	scriptThai         = 3 // Thai U+0E01..U+0E7E (1..126), space=0, 7 bits/char, 127=end
+	scriptUnicodeTight = 4 // Algebraic min..max tight window (5..8 bits/char)
+	scriptUnicodeMTF   = 5 // Algebraic min..max + Adaptive-Width MTF-16 (1..5 bits/hit)
 )
 
 func detectCompactScript(r rune) int {
@@ -27,6 +33,191 @@ func detectCompactScript(r rune) int {
 	default:
 		return -1
 	}
+}
+
+type unicodeRunPlan struct {
+	scriptID int   // scriptUnicodeTight or scriptUnicodeMTF
+	base     rune  // exact min rune of the run
+	width    uint8 // 5, 6, 7, or 8 bits
+	byteLen  int
+}
+
+func widthForSpan(span rune) uint8 {
+	// Need span + 2 values (space + terminator).
+	switch {
+	case span+2 <= 32:
+		return 5
+	case span+2 <= 64:
+		return 6
+	case span+2 <= 128:
+		return 7
+	default:
+		return 8
+	}
+}
+
+// planUnicodeWindow scans text[0:] for a contiguous run of non-ASCII runes
+// within a 254-codepoint span (allowing ASCII spaces between them), computes the
+// exact algebraic min..max bit width (5..8 bits), and chooses the shorter of
+// Tight packing vs Adaptive-Width MTF-16.
+func planUnicodeWindow(text string) (unicodeRunPlan, bool) {
+	r0, _ := utf8.DecodeRuneInString(text)
+	if r0 < 0x80 || !utf8.ValidRune(r0) {
+		return unicodeRunPlan{}, false
+	}
+
+	// Greedily collect runes whose [minR..maxR] span stays <= 253 (fits in 8 bits).
+	minR, maxR := r0, r0
+	pos := 0
+	lastGoodPos := 0
+	nonSpace := 0
+	for pos < len(text) {
+		r, sz := utf8.DecodeRuneInString(text[pos:])
+		if r == ' ' {
+			pos += sz
+			continue
+		}
+		if r < 0x80 || !utf8.ValidRune(r) {
+			break
+		}
+		nMin, nMax := min(minR, r), max(maxR, r)
+		if nMax-nMin >= 254 {
+			break
+		}
+		minR, maxR = nMin, nMax
+		pos += sz
+		nonSpace++
+		lastGoodPos = pos
+	}
+	if nonSpace < 2 {
+		return unicodeRunPlan{}, false
+	}
+
+	run := text[:lastGoodPos]
+	w := widthForSpan(maxR - minR + 1)
+
+	// Compare exact body bit costs of Tight vs Adaptive-Width MTF-16.
+	// Header bits are identical for both modes.
+	runRunes := 0
+	for range run {
+		runRunes++
+	}
+	tightBits := (runRunes + 1) * int(w)
+
+	var mtf [16]rune
+	mtf[0] = ' '
+	mtfLen := 1
+	mtfBits := 1 + int(w) // terminator
+	for _, r := range run {
+		idx := -1
+		for i := 0; i < mtfLen; i++ {
+			if mtf[i] == r {
+				idx = i
+				break
+			}
+		}
+		if idx >= 0 {
+			idxBits := 0
+			if mtfLen > 1 {
+				idxBits = bits.Len(uint(mtfLen - 1))
+			}
+			mtfBits += 1 + idxBits
+			for i := idx; i > 0; i-- {
+				mtf[i] = mtf[i-1]
+			}
+			mtf[0] = r
+		} else {
+			mtfBits += 1 + int(w)
+			if mtfLen < 16 {
+				mtfLen++
+			}
+			for i := mtfLen - 1; i > 0; i-- {
+				mtf[i] = mtf[i-1]
+			}
+			mtf[0] = r
+		}
+	}
+
+	sid := scriptUnicodeTight
+	bestBody := tightBits
+	if mtfBits < tightBits {
+		sid = scriptUnicodeMTF
+		bestBody = mtfBits
+	}
+	// Only use block window if it beats raw escapes (~27 bits per non-ASCII rune).
+	hdrBits := 22
+	if minR > 0xFFFF {
+		hdrBits = 27
+	}
+	if hdrBits+bestBody >= nonSpace*27 {
+		return unicodeRunPlan{}, false
+	}
+	return unicodeRunPlan{scriptID: sid, base: minR, width: w, byteLen: lastGoodPos}, true
+}
+
+func encodeUnicodeWindow(w *bitWriter, plan unicodeRunPlan, run string) {
+	w.WriteBits(uint32(plan.width-5), 2)
+	if plan.base <= 0xFFFF {
+		w.WriteBits(0, 1)
+		w.WriteBits(uint32(plan.base), 16)
+	} else {
+		w.WriteBits(1, 1)
+		w.WriteBits(uint32(plan.base), 21)
+	}
+	spaceCode := uint32((1 << plan.width) - 2)
+	termCode := uint32((1 << plan.width) - 1)
+
+	if plan.scriptID == scriptUnicodeTight {
+		for _, r := range run {
+			if r == ' ' {
+				w.WriteBits(spaceCode, plan.width)
+			} else {
+				w.WriteBits(uint32(r-plan.base), plan.width)
+			}
+		}
+		w.WriteBits(termCode, plan.width)
+		return
+	}
+
+	// Adaptive-Width MTF-16
+	var mtf [16]rune
+	mtf[0] = ' '
+	mtfLen := 1
+	for _, r := range run {
+		idx := -1
+		for i := 0; i < mtfLen; i++ {
+			if mtf[i] == r {
+				idx = i
+				break
+			}
+		}
+		if idx >= 0 {
+			w.WriteBits(1, 1)
+			if mtfLen > 1 {
+				w.WriteBits(uint32(idx), uint8(bits.Len(uint(mtfLen-1))))
+			}
+			for i := idx; i > 0; i-- {
+				mtf[i] = mtf[i-1]
+			}
+			mtf[0] = r
+		} else {
+			w.WriteBits(0, 1)
+			if r == ' ' {
+				w.WriteBits(spaceCode, plan.width)
+			} else {
+				w.WriteBits(uint32(r-plan.base), plan.width)
+			}
+			if mtfLen < 16 {
+				mtfLen++
+			}
+			for i := mtfLen - 1; i > 0; i-- {
+				mtf[i] = mtf[i-1]
+			}
+			mtf[0] = r
+		}
+	}
+	w.WriteBits(0, 1)
+	w.WriteBits(termCode, plan.width)
 }
 
 func encodeScriptRune(scriptID int, r rune) (uint32, uint8, bool) {
@@ -99,11 +290,113 @@ func scriptTerminator(scriptID int) (uint32, uint8) {
 }
 
 func decodeScriptRun(r *bitReader) (string, error) {
-	id, err := r.ReadBits(2)
+	id, err := r.ReadBits(3)
 	if err != nil {
 		return "", err
 	}
 	scriptID := int(id)
+	if scriptID == scriptUnicodeTight || scriptID == scriptUnicodeMTF {
+		wc, err := r.ReadBits(2)
+		if err != nil {
+			return "", err
+		}
+		width := uint8(5 + wc)
+		isSMP, err := r.ReadBit()
+		if err != nil {
+			return "", err
+		}
+		var baseBits uint8 = 16
+		if isSMP == 1 {
+			baseBits = 21
+		}
+		b, err := r.ReadBits(baseBits)
+		if err != nil {
+			return "", err
+		}
+		base := rune(b)
+		spaceCode := uint32((1 << width) - 2)
+		termCode := uint32((1 << width) - 1)
+		var out strings.Builder
+
+		if scriptID == scriptUnicodeTight {
+			for {
+				v, err := r.ReadBits(width)
+				if err != nil {
+					return "", err
+				}
+				if v == termCode {
+					return out.String(), nil
+				}
+				if v == spaceCode {
+					out.WriteByte(' ')
+					continue
+				}
+				ru := base + rune(v)
+				if !utf8.ValidRune(ru) {
+					return "", errors.New("invalid unicode block rune")
+				}
+				out.WriteRune(ru)
+			}
+		}
+
+		// Adaptive-Width MTF-16
+		var mtf [16]rune
+		mtf[0] = ' '
+		mtfLen := 1
+		for {
+			hit, err := r.ReadBit()
+			if err != nil {
+				return "", err
+			}
+			var ru rune
+			if hit == 1 {
+				idx := 0
+				if mtfLen > 1 {
+					v, err := r.ReadBits(uint8(bits.Len(uint(mtfLen - 1))))
+					if err != nil {
+						return "", err
+					}
+					idx = int(v)
+					if idx >= mtfLen {
+						return "", errors.New("invalid mtf index")
+					}
+				}
+				ru = mtf[idx]
+				for i := idx; i > 0; i-- {
+					mtf[i] = mtf[i-1]
+				}
+				mtf[0] = ru
+			} else {
+				v, err := r.ReadBits(width)
+				if err != nil {
+					return "", err
+				}
+				if v == termCode {
+					return out.String(), nil
+				}
+				if v == spaceCode {
+					ru = ' '
+				} else {
+					ru = base + rune(v)
+					if !utf8.ValidRune(ru) {
+						return "", errors.New("invalid unicode block rune")
+					}
+				}
+				if mtfLen < 16 {
+					mtfLen++
+				}
+				for i := mtfLen - 1; i > 0; i-- {
+					mtf[i] = mtf[i-1]
+				}
+				mtf[0] = ru
+			}
+			out.WriteRune(ru)
+		}
+	}
+	if scriptID > scriptThai {
+		return "", errors.New("unknown script id")
+	}
+
 	term, width := scriptTerminator(scriptID)
 
 	var b strings.Builder

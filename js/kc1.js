@@ -6,16 +6,24 @@ import * as tables from "./tables.js";
 
 const files = {
   hanzi: () => new URL("../hanzi.txt", import.meta.url),
+  ar: () => new URL("../models/ar.txt", import.meta.url),
+  de: () => new URL("../models/de.txt", import.meta.url),
   en: () => new URL("../models/en.txt", import.meta.url),
+  es: () => new URL("../models/es.txt", import.meta.url),
   fr: () => new URL("../models/fr.txt", import.meta.url),
   hi: () => new URL("../models/hi.txt", import.meta.url),
   id: () => new URL("../models/id.txt", import.meta.url),
+  it: () => new URL("../models/it.txt", import.meta.url),
   ja: () => new URL("../models/ja.txt", import.meta.url),
   ko: () => new URL("../models/ko.txt", import.meta.url),
   ms: () => new URL("../models/ms.txt", import.meta.url),
+  nl: () => new URL("../models/nl.txt", import.meta.url),
+  pl: () => new URL("../models/pl.txt", import.meta.url),
+  pt: () => new URL("../models/pt.txt", import.meta.url),
   ru: () => new URL("../models/ru.txt", import.meta.url),
   th: () => new URL("../models/th.txt", import.meta.url),
   tl: () => new URL("../models/tl.txt", import.meta.url),
+  tr: () => new URL("../models/tr.txt", import.meta.url),
   vi: () => new URL("../models/vi.txt", import.meta.url),
   zh: () => new URL("../models/zh.txt", import.meta.url),
   "zh-TW": () => new URL("../models/zh-TW.txt", import.meta.url),
@@ -179,7 +187,7 @@ export class Decoder {
     let sec = Number(zigzag & 1n ? -(zigzag >> 1n) - 1n : zigzag >> 1n);
 
     const r = new BitReader(data.subarray(pos));
-    const defaultCtx = r.bits(4);
+    const defaultCtx = r.bits(5);
     const out = [];
     const senders = [];
     for (let i = 0n; i < count; i++) {
@@ -209,7 +217,7 @@ export class Decoder {
             country: readCountry(r),
             gender: readEnum(r, 3, tables.genders),
             age: readEnum(r, 3, tables.ages),
-            lang: readEnum(r, 4, tables.langCodes),
+            lang: readEnum(r, 5, tables.langCodes),
           };
           if (senders.length < 16) senders.push(sender);
         }
@@ -601,7 +609,50 @@ const windows = [
 ];
 
 function readScriptRun(r) {
-  const { width, chars } = windows[r.bits(2)];
+  const id = r.bits(3);
+  if (id === 4 || id === 5) {
+    const width = 5 + r.bits(2);
+    const isSMP = r.bit();
+    const base = r.bits(isSMP ? 21 : 16);
+    const space = (1 << width) - 2;
+    const term = (1 << width) - 1;
+    let out = "";
+    if (id === 4) {
+      for (;;) {
+        const v = r.bits(width);
+        if (v === term) return out;
+        if (v === space) {
+          out += " ";
+          continue;
+        }
+        const cp = base + v;
+        if (cp > 0x10ffff || (cp >= 0xd800 && cp < 0xe000)) throw new Error("kc1: invalid unicode block rune");
+        out += chr(cp);
+      }
+    }
+    const mtf = [0x20];
+    for (;;) {
+      let cp;
+      if (r.bit() === 1) {
+        const idx = mtf.length > 1 ? r.bits(32 - Math.clz32(mtf.length - 1)) : 0;
+        if (idx >= mtf.length) throw new Error("kc1: invalid mtf index");
+        cp = mtf[idx];
+        mtf.splice(idx, 1);
+        mtf.unshift(cp);
+      } else {
+        const v = r.bits(width);
+        if (v === term) return out;
+        cp = v === space ? 0x20 : base + v;
+        if (cp > 0x10ffff || (cp >= 0xd800 && cp < 0xe000)) throw new Error("kc1: invalid unicode block rune");
+        mtf.unshift(cp);
+        if (mtf.length > 16) mtf.pop();
+      }
+      out += chr(cp);
+    }
+  }
+  const win = windows[id];
+  if (!win) throw new Error("kc1: unknown script id");
+  const { width, chars } = win;
   let out = "";
   for (;;) {
     const v = r.bits(width);

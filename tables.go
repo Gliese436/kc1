@@ -328,7 +328,7 @@ func (t *codecTables) encodeEscScript(w *bitWriter, curCtx int, scriptID int) {
 	case CtxHanja:
 		t.hanjaHuff.encode(w, t.hanjaSymEscScript)
 	}
-	w.WriteBits(uint32(scriptID&3), 2)
+	w.WriteBits(uint32(scriptID&7), 3)
 }
 
 func (t *codecTables) encodeRaw(w *bitWriter, curCtx int, r rune) {
@@ -527,7 +527,18 @@ func (t *codecTables) encodeTextInto(w *bitWriter, startCtx int, text string) {
 			}
 		}
 
-		// 5. Fallback raw rune (emojis, Japanese kana, rare symbols) — 100% lossless.
+		// 5. Algebraic universal Unicode window fallback (Tight 5..8-bit or Adaptive-MTF-16)
+		// for any unsupported script (Greek, Hebrew, Bengali, Tamil, Khmer, Myanmar, Georgian, etc.).
+		if r >= 0x80 {
+			if plan, ok := planUnicodeWindow(text[i:]); ok {
+				t.encodeEscScript(w, ctx, plan.scriptID)
+				encodeUnicodeWindow(w, plan, text[i:i+plan.byteLen])
+				i += plan.byteLen
+				continue
+			}
+		}
+
+		// 6. Fallback raw rune (isolated emoji, rare symbols) — 100% lossless.
 		t.encodeRaw(w, ctx, r)
 		i += size
 	}

@@ -48,38 +48,67 @@ Use a CDN that sends a JavaScript content type: browsers refuse modules from raw
 ## Results
 
 Bytes saved on held-out sentences, encoded one at a time (`go test -v -run HeldOut`), against
-v0.4.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
+v0.5.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 
-| Text | Lines | UTF-8 | kc1 | v0.4.0 | rmw-utf8 |
+| Text | Lines | UTF-8 | kc1 | v0.5.0 | rmw-utf8 |
 | :-- | --: | --: | --: | --: | --: |
-| Simplified Chinese | 57 | 4,790 B | **1,336 B (72.1%)** | 71.7% | 68.8% |
-| Traditional Chinese | 30 | 2,313 B | **705 B (69.5%)** | 69.6% | 57.4% |
+| Simplified Chinese | 57 | 4,790 B | **1,336 B (72.1%)** | 72.1% | 68.8% |
+| Traditional Chinese | 30 | 2,313 B | **705 B (69.5%)** | 69.5% | 57.4% |
 | Filipino | 200 | 7,984 B | **2,291 B (71.3%)** | 71.3% | 9.4% |
-| Indonesian | 200 | 8,526 B | **2,106 B (75.3%)** | 74.7% | 8.3% |
+| Indonesian | 200 | 8,526 B | **2,106 B (75.3%)** | 75.3% | 8.3% |
 | Malay | 200 | 8,592 B | **2,225 B (74.1%)** | 74.1% | 6.6% |
-| English | 200 | 9,738 B | **2,956 B (69.6%)** | 69.3% | 54.5% |
-| Japanese | 200 | 12,706 B | **3,029 B (76.2%)** | 75.6% | 54.4% |
-| Russian | 200 | 15,785 B | **2,876 B (81.8%)** | 81.3% | 26.9% |
-| French | 200 | 10,142 B | **2,655 B (73.8%)** | 73.1% | 15.5% |
-| Hindi | 200 | 18,347 B | **2,324 B (87.3%)** | 87.2% | 4.1% |
-| Vietnamese | 200 | 11,326 B | **2,540 B (77.6%)** | 77.2% | -7.0% |
-| Thai | 200 | 13,212 B | **1,541 B (88.3%)** | 88.5% | 1.7% |
-| Korean | 200 | 8,471 B | **2,046 B (75.8%)** | 75.3% | -0.3% |
+| English | 200 | 9,738 B | **2,956 B (69.6%)** | 69.6% | 54.5% |
+| Japanese | 200 | 12,706 B | **3,029 B (76.2%)** | 76.2% | 54.4% |
+| Russian | 200 | 15,785 B | **2,876 B (81.8%)** | 81.8% | 26.9% |
+| French | 200 | 10,142 B | **2,655 B (73.8%)** | 73.8% | 15.5% |
+| Hindi | 200 | 18,347 B | **2,324 B (87.3%)** | 87.3% | 4.1% |
+| Vietnamese | 200 | 11,326 B | **2,540 B (77.6%)** | 77.6% | -7.0% |
+| Thai | 200 | 13,212 B | **1,541 B (88.3%)** | 88.3% | 1.7% |
+| Korean | 200 | 8,471 B | **2,046 B (75.8%)** | 75.8% | -0.3% |
+| Spanish | 200 | 7,675 B | **2,087 B (72.8%)** | new | — |
+| German | 200 | 8,510 B | **2,254 B (73.5%)** | new | — |
+| Italian | 200 | 7,703 B | **2,119 B (72.5%)** | new | — |
+| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | new | — |
+| Turkish | 200 | 8,032 B | **2,220 B (72.4%)** | new | — |
+| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | new | — |
+| Dutch | 200 | 7,893 B | **2,164 B (72.6%)** | new | — |
+| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | new | — |
+
+### Universal Unicode Fallback (Unmodeled Scripts)
+
+Languages without a dedicated model still compress cleanly via a zero-table **algebraic Unicode window fallback**
+(`go test -v -run TestUniversalUnicodeFallback`). For any contiguous non-ASCII Unicode run, the encoder computes
+the exact `min..max` codepoint span (5–8 bits/char) and automatically picks the shorter of tight bit-packing or
+**Adaptive-Width Move-To-Front (MTF-16, 1–5 bits/hit)**:
+
+| Unmodeled Script | UTF-8 | kc1 Fallback | Saved |
+| :-- | --: | --: | --: |
+| Bengali | 126 B | **41 B** | **67.5%** |
+| Tamil | 117 B | **39 B** | **66.7%** |
+| Myanmar | 113 B | **38 B** | **66.4%** |
+| Khmer | 109 B | **37 B** | **66.1%** |
+| Lao | 106 B | **36 B** | **66.0%** |
+| Georgian | 118 B | **41 B** | **65.3%** |
+| Hebrew | 84 B | **38 B** | **54.8%** |
+| Greek | 98 B | **51 B** | **48.0%** |
+| Armenian | 76 B | **41 B** | **46.1%** |
 
 The Chinese sentences were written by an LLM. The others are from Tatoeba, like the training text,
 though without sentences that nearly repeat one in it. Expect less on text of another kind.
 
 ## How it works
 
-Each of the 13 languages has a model: a static dictionary of words and word parts, split over the text by
-dynamic programming over a compact CSR trie so that the result is the shortest there is. There are 8–12 sets
+See [blueprints/architecture.png](blueprints/architecture.png) ([PlantUML source](blueprints/architecture.puml)) for the full system architecture diagram.
+
+Each of the 21 languages has a model: a static dictionary of words and word parts, split over the text by
+dynamic programming over a compact CSR trie so that the result is the shortest there is. There are 8–16 sets
 of canonical Huffman codes (decoded with a 9-bit lookup table), and the preceding character selects one.
 Training decides which characters go together; in Korean, all 11,172 Hangul syllables are split by whether they
 end in a final consonant (batchim).
 
 What differs between languages was chosen on sentences kept out of training:
 
-- **Dictionary.** 8,192 words, but 4,096 for Thai, which has too little training text for more. Words are up to
+- **Dictionary.** 8,192 words (4,096 for Thai; 12,288 for Portuguese and Polish). Words are up to
   7 (Hindi) to 18 (Filipino, Thai) characters.
 - **Capitals** are a shift and a small letter, and the one at the start of a sentence is left out.
 - **Japanese.** Kana outside the dictionary are split into a base letter, its mark (dakuten, handakuten or small),
@@ -95,7 +124,8 @@ One bit says whether the model or the script tables were shorter. Those cover ev
 - One table for both Chinese scripts, in Traditional form. Simplified text is folded: sent as Traditional
   characters after a symbol that has the decoder turn them back. It has all 4,105 character pairs of
   OpenCC and the whole CJK basic block (U+4E00–U+9FFF).
-- Korean syllables and particles, Latin letters, and windows for Cyrillic, Devanagari, Thai and kana.
+- Korean syllables and particles, Latin letters, fixed windows for Cyrillic, Devanagari, Thai and kana, and
+  algebraic universal Unicode windows (Tight 5–8-bit or Adaptive-Width MTF-16) for every other Unicode script.
 
 ## Building the tables
 

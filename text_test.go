@@ -42,7 +42,15 @@ func TestHeldOutCompression(t *testing.T) {
 		{"testdata/heldout_hi.txt", CtxHindi, 0.86},
 		{"testdata/heldout_vi.txt", CtxVietnamese, 0.75},
 		{"testdata/heldout_th.txt", CtxThai, 0.87},
-		{"testdata/heldout_ko.txt", CtxKo, 0.73}} {
+		{"testdata/heldout_ko.txt", CtxKo, 0.73},
+		{"testdata/heldout_es.txt", CtxSpanish, 0.72},
+		{"testdata/heldout_de.txt", CtxGerman, 0.72},
+		{"testdata/heldout_it.txt", CtxItalian, 0.72},
+		{"testdata/heldout_pt.txt", CtxPortuguese, 0.72},
+		{"testdata/heldout_tr.txt", CtxTurkish, 0.72},
+		{"testdata/heldout_ar.txt", CtxArabic, 0.78},
+		{"testdata/heldout_nl.txt", CtxDutch, 0.72},
+		{"testdata/heldout_pl.txt", CtxPolish, 0.71}} {
 		data, err := os.ReadFile(tc.file)
 		if err != nil {
 			t.Fatal(err)
@@ -59,6 +67,34 @@ func TestHeldOutCompression(t *testing.T) {
 		t.Logf("%s: UTF-8=%dB -> KC1=%dB (%.1f%% saved, worst line %.1f%%)", tc.file, raw, packed, saved*100, worst*100)
 		if saved < tc.minSaved {
 			t.Errorf("%s: saved %.1f%%, want at least %.0f%%", tc.file, saved*100, tc.minSaved*100)
+		}
+	}
+}
+
+// Unsupported Unicode scripts must still compress cleanly via the universal
+// Unicode block window fallback, losslessly.
+func TestUniversalUnicodeFallback(t *testing.T) {
+	cases := []struct {
+		name     string
+		text     string
+		minSaved float64
+	}{
+		{"greek", "Καλημέρα σας, πού είναι το παλάτι Γκιόνγκμποκγκουνγκ;", 0.35},
+		{"hebrew", "שלום, כמה זמן ההמתנה לארמון גיונגבוקונג עכשיו?", 0.35},
+		{"bengali", "এই কাছাকাছি ভালো কোনো রেস্তোরাঁ আছে কি না বলবেন?", 0.55},
+		{"tamil", "இங்கே அருகில் நல்ல உணவகம் எங்கே இருக்கிறது?", 0.55},
+		{"khmer", "តើនៅជិតនេះមានភោជនីយដ្ឋានឆ្ងាញ់ដែរឬទេ?", 0.55},
+		{"myanmar", "ဒီနားမှာ စားကောင်းတဲ့ ဆိုင်ရှိလားခင်ဗျာ", 0.55},
+		{"georgian", "გამარჯობა, სად არის უახლოესი მეტროს სადგური?", 0.55},
+		{"armenian", "Բարև ձեզ, որտեղ է մոտակա մետրոյի կայարանը:", 0.35},
+		{"lao", "ສະບາຍດີ ຢູ່ໃກ້ໆນີ້ມີຮ້ານອາຫານແຊບໆບໍ່", 0.55},
+	}
+	for _, tc := range cases {
+		n := roundTrip(t, CtxLatin, tc.text)
+		saved := 1 - float64(n)/float64(len(tc.text))
+		t.Logf("[%s] UTF-8=%dB -> KC1=%dB (%.1f%% saved)", tc.name, len(tc.text), n, saved*100)
+		if saved < tc.minSaved {
+			t.Errorf("%s: saved %.1f%%, want at least %.0f%%", tc.name, saved*100, tc.minSaved*100)
 		}
 	}
 }
