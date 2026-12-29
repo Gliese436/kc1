@@ -41,7 +41,7 @@ skinparam arrow {
   FontSize 10
 }
 
-title <size:24><color:#58A6FF><b>kc1 v0.6.0 — Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 21 Modeled Languages | Algebraic Universal Unicode Fallback | Wire Format v5 (batchVer=5, kc1model2)</color></size>
+title <size:24><color:#58A6FF><b>kc1 v0.7.0 — Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 21 Modeled Languages | Classical & Algebraic Unicode Fallback | Wire Format v6 (batchVer=6, kc1model2)</color></size>
 
 ' ============================================================================
 ' LAYER 1: PUBLIC API & LANGUAGE FACADE
@@ -100,8 +100,8 @@ package "2. Wire Format v5 (codec.go, meta.go, kc1.go)" as L2 #161B26 {
     Zero EOF symbol overhead (all-1s reserved sentinel)
   }
 
-  class "Batch Packet Frame (EncodeBatch, batchVer = 5)" as BatchWire {
-    [2B] Magic: 'K','C' | [1B] Version: 0x05
+  class "Batch Packet Frame (EncodeBatch, batchVer = 6)" as BatchWire {
+    [2B] Magic: 'K','C' | [1B] Version: 0x06
     [uvarint] msgCount | [varint] baseSec (epoch/1000)
     [5b] defaultCtx (0..31)
     == Per Message (Continuous Bitstream, Zero Inter-Msg Padding) ==
@@ -221,9 +221,11 @@ package "4. Script Tables & Algebraic Universal Unicode Fallback (tables.go, scr
       Same header + MTF[16] initialized to [' ']
       Hit:  '1' + ceil(log2(mtfLen)) bits (0..4b) -> move-to-front
       Miss: '0' + width bits (offset / space / terminator) -> insert front
+    id=6 (110): scriptClassical (Zero-Table Frequency Huffman)
+      [2b] cid: 0=Greek, 1=Armenian, 2=Hebrew, 3=Georgian
+      Frequency-ordered alphabet + Zipf Huffman + bicameral SHIFT + punct
     --
-    planUnicodeWindow(): O(N) scan picks min(Tight, MTF-16, Raw)
-    Saves 46%..68% on Greek/Hebrew/Bengali/Tamil/Khmer/Myanmar/Georgian/Lao
+    Zero-table fallback saves 60.5%..75.4% across all 9 tested unmodeled scripts
   }
 
   Router --> ScriptTables : fallback / unmodeled ctx

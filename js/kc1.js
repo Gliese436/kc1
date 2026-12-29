@@ -608,8 +608,79 @@ const windows = [
   { width: 7, chars: [" ", ...range(0x0e01, 0x0e7e)] },
 ];
 
+const classicalAlphabets = [
+  " αεοιντσρηυπκμλδγάωέίόύήώςχθφβξζψϋϊ",
+  " անեիրսոկտմըդհլւվգպյբզէցշքչթխծձղճջռփժօֆև",
+  " יוהלמרתאנבשעכדקפצגסחטזךםןףץ",
+  " აიესრნომთლდკბგუვზცწხშჩტპყძჭჯღფქჟჰ",
+];
+const classicalPunct = ",.?!;:-";
+const greekAccentUpper = new Map([["ά", "Ά"], ["έ", "Έ"], ["ή", "Ή"], ["ί", "Ί"], ["ό", "Ό"], ["ύ", "Ύ"], ["ώ", "Ώ"]]);
+const classicalCoders = classicalAlphabets.map((alpha) => {
+  const seen = new Set();
+  const syms = [];
+  const weights = [];
+  const add = (c, w) => {
+    if (seen.has(c)) return;
+    seen.add(c);
+    syms.push(c);
+    weights.push(w);
+  };
+  let rank = 0;
+  for (const c of alpha) {
+    if (c === " ") add(c, 180);
+    else {
+      add(c, Math.max(2, Math.floor(1400 / (rank * 10 + 15))));
+      rank++;
+    }
+  }
+  for (const c of classicalPunct) add(c, 12);
+  const shiftSym = syms.length;
+  syms.push("");
+  weights.push(18);
+  const endSym = syms.length;
+  syms.push("");
+  weights.push(12);
+  return { syms, shiftSym, endSym, huff: new Huffman(weights, false) };
+});
+
+function readClassicalRun(r) {
+  const cid = r.bits(2);
+  const cc = classicalCoders[cid];
+  let out = "";
+  let shifted = false;
+  for (;;) {
+    const sym = cc.huff.read(r);
+    if (sym === cc.endSym) {
+      if (shifted) throw new Error("kc1: dangling shift in classical run");
+      return out;
+    }
+    if (sym === cc.shiftSym) {
+      if (shifted) throw new Error("kc1: duplicate shift in classical run");
+      shifted = true;
+      continue;
+    }
+    let ch = cc.syms[sym];
+    if (shifted) {
+      const cp = ch.codePointAt(0);
+      if (cid === 0) {
+        if (cp >= 0x03b1 && cp <= 0x03c9 && cp !== 0x03c2) ch = chr(cp - 0x20);
+        else if (greekAccentUpper.has(ch)) ch = greekAccentUpper.get(ch);
+        else throw new Error("kc1: invalid shifted classical symbol");
+      } else if (cid === 1 && cp >= 0x0561 && cp <= 0x0586) {
+        ch = chr(cp - 0x30);
+      } else {
+        throw new Error("kc1: invalid shifted classical symbol");
+      }
+      shifted = false;
+    }
+    out += ch;
+  }
+}
+
 function readScriptRun(r) {
   const id = r.bits(3);
+  if (id === 6) return readClassicalRun(r);
   if (id === 4 || id === 5) {
     const width = 5 + r.bits(2);
     const isSMP = r.bit();

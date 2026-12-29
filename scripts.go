@@ -18,7 +18,222 @@ const (
 	scriptThai         = 3 // Thai U+0E01..U+0E7E (1..126), space=0, 7 bits/char, 127=end
 	scriptUnicodeTight = 4 // Algebraic min..max tight window (5..8 bits/char)
 	scriptUnicodeMTF   = 5 // Algebraic min..max + Adaptive-Width MTF-16 (1..5 bits/hit)
+	scriptClassical    = 6 // Zero-table frequency-ordered Huffman for classical alphabets (Greek, Armenian, Hebrew, Georgian)
 )
+
+const (
+	classicalGreek    = 0
+	classicalArmenian = 1
+	classicalHebrew   = 2
+	classicalGeorgian = 3
+)
+
+const classicalPunct = ",.?!;:-"
+
+var classicalAlphabets = [4]string{
+	classicalGreek:    " αεοιντσρηυπκμλδγάωέίόύήώςχθφβξζψϋϊ",
+	classicalArmenian: " անեիրսոկտմըդհլւվգպյբզէցշքչթխծձղճջռփժօֆև",
+	classicalHebrew:   " יוהלמרתאנבשעכדקפצגסחטזךםןףץ",
+	classicalGeorgian: " აიესრნომთლდკბგუვზცწხშჩტპყძჭჯღფქჟჰ",
+}
+
+type classicalCoder struct {
+	syms     []rune
+	symMap   map[rune]int
+	shiftSym int
+	endSym   int
+	huff     *huffTable
+}
+
+var classicalCoders [4]*classicalCoder
+
+func init() {
+	for id, alpha := range classicalAlphabets {
+		seen := make(map[rune]bool, 64)
+		var syms []rune
+		var weights []int
+		add := func(r rune, w int) {
+			if seen[r] {
+				return
+			}
+			seen[r] = true
+			syms = append(syms, r)
+			weights = append(weights, w)
+		}
+		rank := 0
+		for _, r := range alpha {
+			if r == ' ' {
+				add(r, 180)
+			} else {
+				// Exact integer approximation of Zipf decay (mirrors JS identically).
+				w := max(2, 1400/(rank*10+15))
+				add(r, w)
+				rank++
+			}
+		}
+		for _, r := range classicalPunct {
+			add(r, 12)
+		}
+		shiftSym := len(syms)
+		syms = append(syms, 0)
+		weights = append(weights, 18)
+		endSym := len(syms)
+		syms = append(syms, 0)
+		weights = append(weights, 12)
+
+		sm := make(map[rune]int, len(syms))
+		for i, r := range syms {
+			if r != 0 {
+				sm[r] = i
+			}
+		}
+		classicalCoders[id] = &classicalCoder{
+			syms:     syms,
+			symMap:   sm,
+			shiftSym: shiftSym,
+			endSym:   endSym,
+			huff:     buildCanonicalHuffman(weights, false),
+		}
+	}
+}
+
+func classicalFold(id int, r rune) (base rune, shifted bool) {
+	switch id {
+	case classicalGreek:
+		if r >= 0x0391 && r <= 0x03A9 && r != 0x03A2 {
+			return r + 0x20, true
+		}
+		switch r {
+		case 'Ά':
+			return 'ά', true
+		case 'Έ':
+			return 'έ', true
+		case 'Ή':
+			return 'ή', true
+		case 'Ί':
+			return 'ί', true
+		case 'Ό':
+			return 'ό', true
+		case 'Ύ':
+			return 'ύ', true
+		case 'Ώ':
+			return 'ώ', true
+		}
+	case classicalArmenian:
+		if r >= 0x0531 && r <= 0x0556 {
+			return r + 0x30, true
+		}
+	}
+	return r, false
+}
+
+func classicalUnfold(id int, r rune) (rune, bool) {
+	switch id {
+	case classicalGreek:
+		if r >= 0x03B1 && r <= 0x03C9 && r != 0x03C2 {
+			return r - 0x20, true
+		}
+		switch r {
+		case 'ά':
+			return 'Ά', true
+		case 'έ':
+			return 'Έ', true
+		case 'ή':
+			return 'Ή', true
+		case 'ί':
+			return 'Ί', true
+		case 'ό':
+			return 'Ό', true
+		case 'ύ':
+			return 'Ύ', true
+		case 'ώ':
+			return 'Ώ', true
+		}
+	case classicalArmenian:
+		if r >= 0x0561 && r <= 0x0586 {
+			return r - 0x30, true
+		}
+	}
+	return 0, false
+}
+
+func detectClassicalScript(r rune) int {
+	switch {
+	case (r >= 0x0386 && r <= 0x03CE):
+		if base, _ := classicalFold(classicalGreek, r); classicalCoders[classicalGreek].symMap[base] > 0 {
+			return classicalGreek
+		}
+	case (r >= 0x0531 && r <= 0x0587):
+		if base, _ := classicalFold(classicalArmenian, r); classicalCoders[classicalArmenian].symMap[base] > 0 {
+			return classicalArmenian
+		}
+	case (r >= 0x05D0 && r <= 0x05EA):
+		return classicalHebrew
+	case (r >= 0x10D0 && r <= 0x10FA):
+		return classicalGeorgian
+	}
+	return -1
+}
+
+func encodeClassicalRun(w *bitWriter, cid int, text string) int {
+	cc := classicalCoders[cid]
+	w.WriteBits(uint32(cid&3), 2)
+	pos := 0
+	for pos < len(text) {
+		r, sz := utf8.DecodeRuneInString(text[pos:])
+		base, shifted := classicalFold(cid, r)
+		sym, ok := cc.symMap[base]
+		if !ok {
+			break
+		}
+		if shifted {
+			cc.huff.encode(w, cc.shiftSym)
+		}
+		cc.huff.encode(w, sym)
+		pos += sz
+	}
+	cc.huff.encode(w, cc.endSym)
+	return pos
+}
+
+func decodeClassicalRun(r *bitReader) (string, error) {
+	cid, err := r.ReadBits(2)
+	if err != nil {
+		return "", err
+	}
+	cc := classicalCoders[cid]
+	var out strings.Builder
+	shifted := false
+	for {
+		sym, err := cc.huff.decode(r)
+		if err != nil {
+			return "", err
+		}
+		if sym == cc.endSym {
+			if shifted {
+				return "", errors.New("dangling shift in classical run")
+			}
+			return out.String(), nil
+		}
+		if sym == cc.shiftSym {
+			if shifted {
+				return "", errors.New("duplicate shift in classical run")
+			}
+			shifted = true
+			continue
+		}
+		ru := cc.syms[sym]
+		if shifted {
+			up, ok := classicalUnfold(int(cid), ru)
+			if !ok {
+				return "", errors.New("invalid shifted classical symbol")
+			}
+			ru = up
+			shifted = false
+		}
+		out.WriteRune(ru)
+	}
+}
 
 func detectCompactScript(r rune) int {
 	switch {
@@ -392,6 +607,9 @@ func decodeScriptRun(r *bitReader) (string, error) {
 			}
 			out.WriteRune(ru)
 		}
+	}
+	if scriptID == scriptClassical {
+		return decodeClassicalRun(r)
 	}
 	if scriptID > scriptThai {
 		return "", errors.New("unknown script id")

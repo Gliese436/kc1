@@ -474,7 +474,7 @@ func senderIdxBits(n int) uint8 {
 const (
 	batchMagic0 = 'K'
 	batchMagic1 = 'C'
-	batchVer    = 5 // 2: packed metadata + en/ja, 3: 13 languages, 4: v2 models + batch sender table, 5: 21 languages (5-bit ctx/lang) + universal Unicode fallback
+	batchVer    = 6 // 5: 21 languages + universal Unicode fallback, 6: classical alphabet fallback (Greek, Armenian, Hebrew, Georgian)
 )
 
 // EncodeBatch packs multiple short chat messages into a single compressed binary

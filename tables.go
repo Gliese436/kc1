@@ -527,8 +527,15 @@ func (t *codecTables) encodeTextInto(w *bitWriter, startCtx int, text string) {
 			}
 		}
 
-		// 5. Algebraic universal Unicode window fallback (Tight 5..8-bit or Adaptive-MTF-16)
-		// for any unsupported script (Greek, Hebrew, Bengali, Tamil, Khmer, Myanmar, Georgian, etc.).
+		// 5. Classical alphabet zero-table Huffman fallback (Greek, Armenian, Hebrew, Georgian).
+		if cid := detectClassicalScript(r); cid >= 0 {
+			t.encodeEscScript(w, ctx, scriptClassical)
+			i += encodeClassicalRun(w, cid, text[i:])
+			continue
+		}
+
+		// 5.5. Algebraic universal Unicode window fallback (Tight 5..8-bit or Adaptive-MTF-16)
+		// for any other unsupported script (Bengali, Tamil, Khmer, Myanmar, Lao, etc.).
 		if r >= 0x80 {
 			if plan, ok := planUnicodeWindow(text[i:]); ok {
 				t.encodeEscScript(w, ctx, plan.scriptID)

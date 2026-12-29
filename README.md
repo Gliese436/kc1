@@ -74,24 +74,27 @@ v0.5.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 | Dutch | 200 | 7,893 B | **2,164 B (72.6%)** | new | — |
 | Polish | 200 | 8,089 B | **2,265 B (72.0%)** | new | — |
 
-### Universal Unicode Fallback (Unmodeled Scripts)
+### Universal Unicode & Classical Alphabet Fallback (Unmodeled Scripts)
 
-Languages without a dedicated model still compress cleanly via a zero-table **algebraic Unicode window fallback**
-(`go test -v -run TestUniversalUnicodeFallback`). For any contiguous non-ASCII Unicode run, the encoder computes
-the exact `min..max` codepoint span (5–8 bits/char) and automatically picks the shorter of tight bit-packing or
-**Adaptive-Width Move-To-Front (MTF-16, 1–5 bits/hit)**:
+Languages without a dedicated model still compress at **60–75%** with zero model files (`go test -v -run TestUniversalUnicodeFallback`):
 
-| Unmodeled Script | UTF-8 | kc1 Fallback | Saved |
-| :-- | --: | --: | --: |
-| Bengali | 126 B | **41 B** | **67.5%** |
-| Tamil | 117 B | **39 B** | **66.7%** |
-| Myanmar | 113 B | **38 B** | **66.4%** |
-| Khmer | 109 B | **37 B** | **66.1%** |
-| Lao | 106 B | **36 B** | **66.0%** |
-| Georgian | 118 B | **41 B** | **65.3%** |
-| Hebrew | 84 B | **38 B** | **54.8%** |
-| Greek | 98 B | **51 B** | **48.0%** |
-| Armenian | 76 B | **41 B** | **46.1%** |
+- **Classical alphabets** (Greek, Armenian, Hebrew, Georgian): routed to a compact zero-table frequency-ordered
+  canonical Huffman coder (`id=6`) with bicameral `SHIFT` case folding and inline punctuation.
+- **All other Unicode scripts** (Bengali, Tamil, Myanmar, Khmer, Lao, etc.): compressed via an **algebraic
+  Unicode window** computing the exact `min..max` codepoint span (5–8 bits/char) and automatically picking the
+  shorter of tight bit-packing (`id=4`) or **Adaptive-Width Move-To-Front (MTF-16, 1–5 bits/hit, `id=5`)**.
+
+| Unmodeled Script | Mode | UTF-8 | kc1 Fallback | Saved |
+| :-- | :-- | --: | --: | --: |
+| Georgian | Classical Huffman | 118 B | **29 B** | **75.4%** |
+| Bengali | Algebraic MTF-16 | 126 B | **41 B** | **67.5%** |
+| Tamil | Algebraic MTF-16 | 117 B | **39 B** | **66.7%** |
+| Myanmar | Algebraic MTF-16 | 113 B | **38 B** | **66.4%** |
+| Khmer | Algebraic Tight | 109 B | **37 B** | **66.1%** |
+| Lao | Algebraic MTF-16 | 106 B | **36 B** | **66.0%** |
+| Hebrew | Classical Huffman | 84 B | **31 B** | **63.1%** |
+| Greek | Classical Huffman | 98 B | **38 B** | **61.2%** |
+| Armenian | Classical Huffman | 76 B | **30 B** | **60.5%** |
 
 The Chinese sentences were written by an LLM. The others are from Tatoeba, like the training text,
 though without sentences that nearly repeat one in it. Expect less on text of another kind.
@@ -124,8 +127,9 @@ One bit says whether the model or the script tables were shorter. Those cover ev
 - One table for both Chinese scripts, in Traditional form. Simplified text is folded: sent as Traditional
   characters after a symbol that has the decoder turn them back. It has all 4,105 character pairs of
   OpenCC and the whole CJK basic block (U+4E00–U+9FFF).
-- Korean syllables and particles, Latin letters, fixed windows for Cyrillic, Devanagari, Thai and kana, and
-  algebraic universal Unicode windows (Tight 5–8-bit or Adaptive-Width MTF-16) for every other Unicode script.
+- Korean syllables and particles, Latin letters, fixed windows for Cyrillic, Devanagari, Thai and kana,
+  zero-table classical alphabet Huffman (Greek, Armenian, Hebrew, Georgian), and algebraic universal Unicode
+  windows (Tight 5–8-bit or Adaptive-Width MTF-16) for every other Unicode script.
 
 ## Building the tables
 
