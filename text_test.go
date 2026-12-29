@@ -50,7 +50,16 @@ func TestHeldOutCompression(t *testing.T) {
 		{"testdata/heldout_tr.txt", CtxTurkish, 0.72},
 		{"testdata/heldout_ar.txt", CtxArabic, 0.78},
 		{"testdata/heldout_nl.txt", CtxDutch, 0.72},
-		{"testdata/heldout_pl.txt", CtxPolish, 0.71}} {
+		{"testdata/heldout_pl.txt", CtxPolish, 0.71},
+		{"testdata/heldout_hu.txt", CtxHungarian, 0.71},
+		{"testdata/heldout_fi.txt", CtxFinnish, 0.71},
+		{"testdata/heldout_cs.txt", CtxCzech, 0.70},
+		{"testdata/heldout_sv.txt", CtxSwedish, 0.70},
+		{"testdata/heldout_ro.txt", CtxRomanian, 0.70},
+		{"testdata/heldout_uk.txt", CtxUkrainian, 0.79},
+		{"testdata/heldout_he.txt", CtxHebrew, 0.76},
+		{"testdata/heldout_el.txt", CtxGreek, 0.76},
+		{"testdata/heldout_fa.txt", CtxPersian, 0.76}} {
 		data, err := os.ReadFile(tc.file)
 		if err != nil {
 			t.Fatal(err)

@@ -48,9 +48,9 @@ Use a CDN that sends a JavaScript content type: browsers refuse modules from raw
 ## Results
 
 Bytes saved on held-out sentences, encoded one at a time (`go test -v -run HeldOut`), against
-v0.5.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
+v0.8.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 
-| Text | Lines | UTF-8 | kc1 | v0.5.0 | rmw-utf8 |
+| Text | Lines | UTF-8 | kc1 | v0.8.0 | rmw-utf8 |
 | :-- | --: | --: | --: | --: | --: |
 | Simplified Chinese | 57 | 4,790 B | **1,336 B (72.1%)** | 72.1% | 68.8% |
 | Traditional Chinese | 30 | 2,313 B | **705 B (69.5%)** | 69.5% | 57.4% |
@@ -65,14 +65,23 @@ v0.5.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 | Vietnamese | 200 | 11,326 B | **2,540 B (77.6%)** | 77.6% | -7.0% |
 | Thai | 200 | 13,212 B | **1,541 B (88.3%)** | 88.3% | 1.7% |
 | Korean | 200 | 8,471 B | **2,046 B (75.8%)** | 75.8% | -0.3% |
-| Spanish | 200 | 7,675 B | **2,087 B (72.8%)** | new | — |
-| German | 200 | 8,510 B | **2,254 B (73.5%)** | new | — |
-| Italian | 200 | 7,703 B | **2,119 B (72.5%)** | new | — |
-| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | new | — |
-| Turkish | 200 | 8,032 B | **2,220 B (72.4%)** | new | — |
-| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | new | — |
-| Dutch | 200 | 7,893 B | **2,164 B (72.6%)** | new | — |
-| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | new | — |
+| Spanish | 200 | 7,675 B | **2,087 B (72.8%)** | 72.8% | — |
+| German | 200 | 8,510 B | **2,254 B (73.5%)** | 73.5% | — |
+| Italian | 200 | 7,703 B | **2,119 B (72.5%)** | 72.5% | — |
+| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | 72.7% | — |
+| Turkish | 200 | 8,032 B | **2,134 B (73.4%)** | 72.4% | — |
+| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | 79.6% | — |
+| Dutch | 200 | 7,893 B | **2,164 B (72.6%)** | 72.6% | — |
+| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | 72.0% | — |
+| Hungarian | 200 | 8,863 B | **2,510 B (71.7%)** | 24.6% (fallback) | — |
+| Finnish | 200 | 7,979 B | **2,117 B (73.5%)** | ~22% (fallback) | — |
+| Czech | 200 | 7,741 B | **2,296 B (70.3%)** | 21.2% (fallback) | — |
+| Swedish | 200 | 7,102 B | **1,918 B (73.0%)** | ~25% (fallback) | — |
+| Romanian | 200 | 8,055 B | **2,197 B (72.7%)** | 25.4% (fallback) | — |
+| Ukrainian | 200 | 11,898 B | **2,047 B (82.8%)** | ~55% (fallback) | — |
+| Hebrew | 200 | 9,539 B | **1,836 B (80.8%)** | 63.1% (fallback) | — |
+| Greek | 200 | 11,734 B | **1,925 B (83.6%)** | 61.2% (fallback) | — |
+| Persian | 200 | 11,984 B | **2,085 B (82.6%)** | 63.0% (fallback) | — |
 
 ### Universal Unicode & Classical Alphabet Fallback (Unmodeled Scripts)
 
@@ -114,11 +123,11 @@ though without sentences that nearly repeat one in it. Expect less on text of an
 
 See [blueprints/architecture.png](blueprints/architecture.png) ([PlantUML source](blueprints/architecture.puml)) for the full system architecture diagram.
 
-Each of the 21 languages has a model: a static dictionary of words and word parts, split over the text by
+Each of the 30 languages has a model: a static dictionary of words and word parts, split over the text by
 dynamic programming over a compact CSR trie so that the result is the shortest there is. There are 8–16 sets
 of canonical Huffman codes (decoded with a 9-bit lookup table), and the preceding character selects one.
-Training decides which characters go together; in Korean, all 11,172 Hangul syllables are split by whether they
-end in a final consonant (batchim).
+Training clusters preceding characters by follower distribution (capturing phonological features such as vowel
+harmony in Turkish/Hungarian/Finnish, palatalization in Slavic languages, and batchim across all 11,172 Hangul syllables).
 
 What differs between languages was chosen on sentences kept out of training:
 

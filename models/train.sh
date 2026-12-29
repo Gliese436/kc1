@@ -38,7 +38,16 @@ train es    -classes 12 -n 8192 -runes 12 -min 15 -freq-weight 8
 train de    -classes 12 -n 8192 -runes 14 -min 15 -freq-weight 8
 train it    -classes 12 -n 8192 -runes 12 -min 15 -freq-weight 8
 train pt    -classes 16 -n 12288 -runes 12 -min 10 -freq-weight 8
-train tr    -classes 12 -n 8192 -runes 14 -min 15 -raw 0100:7  -freq-weight 8
-train ar    -classes 12 -n 8192 -runes 12 -min 10 -raw 0600:8  -freq-weight 10
-train nl    -classes 12 -n 8192 -runes 14 -min 15 -freq-weight 8
+train tr    -classes 16 -n 12288 -runes 14 -min 10 -raw 0100:7  -freq-weight 8
+train ar    -classes 12 -n 8192  -runes 12 -min 10 -raw 0600:8  -freq-weight 10
+train nl    -classes 12 -n 8192  -runes 14 -min 15 -freq-weight 8
 train pl    -classes 16 -n 12288 -runes 14 -min 8  -raw 0100:7  -freq-weight 8
+train hu    -classes 16 -n 12288 -runes 14 -min 10 -raw 0100:7  -freq-weight 8
+train fi    -classes 16 -n 12288 -runes 14 -min 10 -freq-weight 8
+train cs    -classes 16 -n 12288 -runes 14 -min 8  -raw 0100:7  -freq-weight 8
+train sv    -classes 12 -n 8192  -runes 14 -min 10 -freq-weight 8
+train ro    -classes 12 -n 8192  -runes 12 -min 8  -raw 0100:7  -freq-weight 8
+train uk    -classes 16 -n 12288 -runes 12 -min 10 -raw 0400:7  -freq-weight 8
+train he    -classes 16 -n 12288 -runes 12 -min 8  -raw 0580:7  -freq-weight 8
+train el    -classes 16 -n 8192  -runes 12 -min 8  -raw 0380:7  -freq-weight 8
+train fa    -classes 16 -n 8192  -runes 12 -min 8  -raw 0600:8  -freq-weight 10

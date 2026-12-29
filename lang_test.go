@@ -12,8 +12,9 @@ func TestISO(t *testing.T) {
 		"zh": "zh", "zh-CN": "zh", "zh-SG": "zh", "zh-Hans": "zh", "zh-Hans-HK": "zh", "cmn-Hans-CN": "zh",
 		"zh-TW": "zh-TW", "zh-tw": "zh-TW", "zh-Hant": "zh-TW", "zh_Hant_HK": "zh-TW", "zh-HK": "zh-TW", "zh-MO": "zh-TW",
 		"pt-BR": "pt", "de-AT": "de", "es-MX": "es", "ar-SA": "ar", "nl-BE": "nl", "pl-PL": "pl", "tr-TR": "tr", "it-CH": "it",
+		"sv-SE": "sv", "el-GR": "el", "he-IL": "he", "uk-UA": "uk", "fa-IR": "fa", "hu-HU": "hu", "fi-FI": "fi", "cs-CZ": "cs", "ro-RO": "ro",
 		// Without a model, or no language at all.
-		"": "", "sv-SE": "sv-SE", "el": "el", "-": "-", "xx-ko": "xx-ko",
+		"": "", "da-DK": "da-DK", "nb": "nb", "-": "-", "xx-ko": "xx-ko",
 	} {
 		if got := ISO(tag); got != want {
 			t.Errorf("ISO(%q) = %q, want %q", tag, got, want)

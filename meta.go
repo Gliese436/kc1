@@ -16,7 +16,7 @@ type enumCodec struct {
 var (
 	genderCodes = enumCodec{3, []string{"", "F", "M", "X"}}
 	ageCodes    = enumCodec{3, []string{"", "10", "20", "30", "40", "50"}}
-	langCodes   = enumCodec{5, []string{"", "zh", "zh-TW", "tl", "id", "ms", "en", "ja", "ru", "fr", "hi", "vi", "th", "ko", "es", "de", "it", "pt", "tr", "ar", "nl", "pl"}}
+	langCodes   = enumCodec{5, []string{"", "zh", "zh-TW", "tl", "id", "ms", "en", "ja", "ru", "fr", "hi", "vi", "th", "ko", "es", "de", "it", "pt", "tr", "ar", "nl", "pl", "hu", "fi", "cs", "sv", "ro", "uk", "he", "el", "fa"}}
 )
 
 func (c enumCodec) write(w *bitWriter, s string) {

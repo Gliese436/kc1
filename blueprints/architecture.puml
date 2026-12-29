@@ -41,7 +41,7 @@ skinparam arrow {
   FontSize 10
 }
 
-title <size:24><color:#58A6FF><b>kc1 v0.8.0 — Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 21 Modeled Languages | Abugida, Classical & Algebraic Fallback | Wire Format v7 (batchVer=7, kc1model2)</color></size>
+title <size:24><color:#58A6FF><b>kc1 v0.9.0 — Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 30 Modeled Languages (Full 5-bit Table) | Abugida, Classical & Algebraic Fallback | Wire Format v8 (batchVer=8, kc1model2)</color></size>
 
 ' ============================================================================
 ' LAYER 1: PUBLIC API & LANGUAGE FACADE
@@ -62,7 +62,7 @@ package "1. Public API & Language Facade (kc1.go, lang.go)" as L1 #131B26 {
   class Codec {
     - t: *codecTables
     - phrases: Phrases
-    - models: [23]{once sync.Once, coder *modelCoder}
+    - models: [32]{once sync.Once, coder *modelCoder}
     --
     + New(Phrases): *Codec
     + Warm() [parallel wg.Go]
@@ -74,11 +74,13 @@ package "1. Public API & Language Facade (kc1.go, lang.go)" as L1 #131B26 {
     - decodeMessage(r, ctx, framed)
   }
 
-  class "Language Context Registry (numCtx = 23)" as LangReg {
+  class "Language Context Registry (numCtx = 32, Full 5-bit)" as LangReg {
     CtxLatin (0), CtxKo (1), CtxHanja (2)
     --
-    13 Original: ko, en, ja, zh, zh-TW, tl, id, ms, ru, fr, hi, vi, th
-    8 Tourist v0.6: es, de, it, pt, tr, ar, nl, pl
+    30 Modeled Languages:
+      ko, en, ja, zh, zh-TW, tl, id, ms, ru, fr, hi, vi, th,
+      es, de, it, pt, tr, ar, nl, pl,
+      hu, fi, cs, sv, ro, uk, he, el, fa
     --
     UnicodeToISO: fil->tl, zh-Hant/HK/MO->zh-TW, in->id, zsm->ms
   }
@@ -100,8 +102,8 @@ package "2. Wire Format v5 (codec.go, meta.go, kc1.go)" as L2 #161B26 {
     Zero EOF symbol overhead (all-1s reserved sentinel)
   }
 
-  class "Batch Packet Frame (EncodeBatch, batchVer = 7)" as BatchWire {
-    [2B] Magic: 'K','C' | [1B] Version: 0x07
+  class "Batch Packet Frame (EncodeBatch, batchVer = 8)" as BatchWire {
+    [2B] Magic: 'K','C' | [1B] Version: 0x08
     [uvarint] msgCount | [varint] baseSec (epoch/1000)
     [5b] defaultCtx (0..31)
     == Per Message (Continuous Bitstream, Zero Inter-Msg Padding) ==
@@ -122,7 +124,7 @@ package "2. Wire Format v5 (codec.go, meta.go, kc1.go)" as L2 #161B26 {
     + writeCountry / readCountry (2x5b ISO-3166 alpha-2)
     + genderCodes (3b enum: "",F,M,X)
     + ageCodes (3b enum: "",10..50)
-    + langCodes (5b enum: 22 ISO codes + raw fallback)
+    + langCodes (5b enum: 31 ISO codes + raw fallback)
   }
 
   BatchWire --> MetaCodecs

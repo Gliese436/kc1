@@ -44,8 +44,17 @@ const (
 	CtxArabic     = 20
 	CtxDutch      = 21
 	CtxPolish     = 22
+	CtxHungarian  = 23
+	CtxFinnish    = 24
+	CtxCzech      = 25
+	CtxSwedish    = 26
+	CtxRomanian   = 27
+	CtxUkrainian  = 28
+	CtxHebrew     = 29
+	CtxGreek      = 30
+	CtxPersian    = 31
 
-	numCtx = 23
+	numCtx = 32
 )
 
 // languages has the model file of each context, and the script table for
@@ -77,6 +86,15 @@ var languages = [numCtx]struct {
 	CtxArabic:     {"ar", CtxLatin},
 	CtxDutch:      {"nl", CtxLatin},
 	CtxPolish:     {"pl", CtxLatin},
+	CtxHungarian:  {"hu", CtxLatin},
+	CtxFinnish:    {"fi", CtxLatin},
+	CtxCzech:      {"cs", CtxLatin},
+	CtxSwedish:    {"sv", CtxLatin},
+	CtxRomanian:   {"ro", CtxLatin},
+	CtxUkrainian:  {"uk", CtxLatin},
+	CtxHebrew:     {"he", CtxLatin},
+	CtxGreek:      {"el", CtxLatin},
+	CtxPersian:    {"fa", CtxLatin},
 }
 
 // CtxFor returns the context for a language code such as "en" or "zh-TW", and
