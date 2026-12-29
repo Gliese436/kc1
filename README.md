@@ -65,23 +65,34 @@ v0.10.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 | Vietnamese | 200 | 11,326 B | **2,540 B (77.6%)** | 77.6% | -7.0% |
 | Thai | 200 | 13,212 B | **1,541 B (88.3%)** | 88.3% | 1.7% |
 | Korean | 200 | 8,471 B | **2,015 B (76.2%)** | 75.8% | -0.3% |
-| Spanish | 200 | 7,675 B | **2,009 B (73.8%)** | 73.8% | - |
-| German | 200 | 8,510 B | **2,176 B (74.4%)** | 74.4% | - |
-| Italian | 200 | 7,703 B | **2,052 B (73.4%)** | 73.4% | - |
-| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | 72.7% | - |
-| Turkish | 200 | 8,032 B | **2,134 B (73.4%)** | 73.4% | - |
-| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | 79.6% | - |
-| Dutch | 200 | 7,893 B | **2,082 B (73.6%)** | 73.6% | - |
-| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | 72.0% | - |
-| Hungarian | 200 | 8,863 B | **2,510 B (71.7%)** | 71.7% | - |
-| Finnish | 200 | 7,979 B | **2,117 B (73.5%)** | 73.5% | - |
-| Czech | 200 | 7,741 B | **2,296 B (70.3%)** | 70.3% | - |
-| Swedish | 200 | 7,102 B | **1,918 B (73.0%)** | 73.0% | - |
-| Romanian | 200 | 8,055 B | **2,197 B (72.7%)** | 72.7% | - |
-| Ukrainian | 200 | 11,898 B | **2,047 B (82.8%)** | 82.8% | - |
-| Hebrew | 200 | 9,539 B | **1,836 B (80.8%)** | 80.8% | - |
-| Greek | 200 | 11,734 B | **1,925 B (83.6%)** | 83.6% | - |
-| Persian | 200 | 11,984 B | **2,085 B (82.6%)** | 82.6% | - |
+| Spanish | 200 | 7,675 B | **2,009 B (73.8%)** | 73.8% | 14.2% |
+| German | 200 | 8,510 B | **2,176 B (74.4%)** | 74.4% | 10.4% |
+| Italian | 200 | 7,703 B | **2,052 B (73.4%)** | 73.4% | 14.7% |
+| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | 72.7% | 14.9% |
+| Turkish | 200 | 8,032 B | **2,134 B (73.4%)** | 73.4% | -4.3% |
+| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | 79.6% | -30.0% |
+| Dutch | 200 | 7,893 B | **2,082 B (73.6%)** | 73.6% | 12.4% |
+| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | 72.0% | -7.4% |
+| Hungarian | 200 | 8,863 B | **2,510 B (71.7%)** | 71.7% | 0.7% |
+| Finnish | 200 | 7,979 B | **2,117 B (73.5%)** | 73.5% | 6.0% |
+| Czech | 200 | 7,741 B | **2,296 B (70.3%)** | 70.3% | -4.5% |
+| Swedish | 200 | 7,102 B | **1,918 B (73.0%)** | 73.0% | 6.3% |
+| Romanian | 200 | 8,055 B | **2,197 B (72.7%)** | 72.7% | 4.9% |
+| Ukrainian | 200 | 11,898 B | **2,047 B (82.8%)** | 82.8% | 22.0% |
+| Hebrew | 200 | 9,539 B | **1,836 B (80.8%)** | 80.8% | -46.9% |
+| Greek | 200 | 11,734 B | **1,925 B (83.6%)** | 83.6% | -36.2% |
+| Persian | 200 | 11,984 B | **2,085 B (82.6%)** | 82.6% | -31.1% |
+
+### Batch Compression (`EncodeBatch`)
+
+`EncodeBatch` packs multiple chat messages (with ID, User, Country, Gender, Age, Lang, Verified, AI, Wait, and
+timestamps) into one continuous bitstream with a 16-sender LRU table, delta timestamps, 16-byte raw UUIDs, and
+**cross-message rune back-references** into a 1,024-rune sliding batch history (only enabled per message when
+strictly shorter than standalone encoding):
+
+- 5-message mixed-language batch (`TestEncodeDecodeBatchCoalescingSavings`): JSON 958 B -> **123 B (87.2% smaller)**
+- 8-message alternating-sender batch (`TestEncodeDecodeBatchSenderTable`): JSON 1,464 B -> **140 B (90.4% smaller)**
+- 8-message multilingual tourist chat (`TestEncodeDecodeBatchCrossMsgBackref`): JSON 1,833 B -> **243 B (86.7% smaller)**
 
 ### Universal Unicode & Classical Alphabet Fallback (Unmodeled / Unknown-Language Scripts)
 

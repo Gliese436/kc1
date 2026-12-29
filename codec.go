@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math/bits"
 	"sort"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -474,8 +475,193 @@ func senderIdxBits(n int) uint8 {
 const (
 	batchMagic0 = 'K'
 	batchMagic1 = 'C'
-	batchVer    = 10 // 9: Latin-Ext + 16-class major models, 10: kc1model3 Korean vowel-harmony/rieul phonology + 270k blended ko corpus
+	batchVer    = 11 // 10: kc1model3 Korean phonology, 11: cross-message batch back-references
 )
+
+const (
+	batchHistMax   = 1024
+	batchRefMinLen = 3
+)
+
+// encodeBatchText writes a framed message inside EncodeBatch, optionally using
+// rune-level back-references into hist (previous messages' text in the same batch)
+// whenever that produces strictly fewer bits than standalone encoding.
+func (c *Codec) encodeBatchText(bw *bitWriter, ctx int, text string, hist []rune, pairPos map[uint64]int) {
+	if len(hist) < batchRefMinLen {
+		c.encodeMessage(bw, ctx, text, true)
+		return
+	}
+	inRunes := []rune(text)
+	type chunk struct {
+		isRef  bool
+		lit    string
+		off    int
+		length int
+	}
+	var chunks []chunk
+	hasAnyRef := false
+	litStart := 0
+	for i := 0; i < len(inRunes); {
+		bestOff, bestLen := -1, 0
+		if i+batchRefMinLen <= len(inRunes) {
+			key := (uint64(inRunes[i]) << 21) | uint64(inRunes[i+1])
+			if pos, ok := pairPos[key]; ok {
+				if pos >= 0 && pos+batchRefMinLen <= len(hist) && hist[pos] == inRunes[i] && hist[pos+1] == inRunes[i+1] {
+					l := 2
+					for pos+l < len(hist) && i+l < len(inRunes) && hist[pos+l] == inRunes[i+l] {
+						l++
+					}
+					if l >= batchRefMinLen {
+						bestOff, bestLen = pos, l
+					}
+				}
+			}
+		}
+		if bestLen >= batchRefMinLen {
+			if i > litStart {
+				chunks = append(chunks, chunk{lit: string(inRunes[litStart:i])})
+			}
+			chunks = append(chunks, chunk{isRef: true, off: bestOff, length: bestLen})
+			hasAnyRef = true
+			i += bestLen
+			litStart = i
+		} else {
+			i++
+		}
+	}
+	if !hasAnyRef {
+		bw.WriteBits(0, 1)
+		c.encodeMessage(bw, ctx, text, true)
+		return
+	}
+	if litStart < len(inRunes) {
+		chunks = append(chunks, chunk{lit: string(inRunes[litStart:])})
+	}
+
+	plainBW := bwPool.Get().(*bitWriter)
+	plainBW.reset()
+	c.encodeMessage(plainBW, ctx, text, true)
+
+	refBW := bwPool.Get().(*bitWriter)
+	refBW.reset()
+	offBits := senderIdxBits(len(hist))
+	for _, ch := range chunks {
+		if ch.isRef {
+			refBW.WriteBits(2, 2)
+			if offBits > 0 {
+				refBW.WriteBits(uint32(ch.off), offBits)
+			}
+			if ch.length < batchRefMinLen+15 {
+				refBW.WriteBits(uint32(ch.length-batchRefMinLen), 4)
+			} else {
+				refBW.WriteBits(15, 4)
+				writeVarBits(refBW, uint32(ch.length-(batchRefMinLen+15)))
+			}
+		} else {
+			refBW.WriteBits(1, 2)
+			c.encodeMessage(refBW, ctx, ch.lit, true)
+		}
+	}
+	refBW.WriteBits(0, 2)
+
+	if refBW.BitLen() < plainBW.BitLen() {
+		bw.WriteBits(1, 1)
+		bw.append(refBW)
+	} else {
+		bw.WriteBits(0, 1)
+		bw.append(plainBW)
+	}
+	bwPool.Put(plainBW)
+	bwPool.Put(refBW)
+}
+
+func (c *Codec) decodeBatchText(br *bitReader, ctx int, hist []rune) (string, error) {
+	if len(hist) < batchRefMinLen {
+		return c.decodeMessage(br, ctx, true)
+	}
+	hasRef, err := br.ReadBit()
+	if err != nil {
+		return "", err
+	}
+	if hasRef == 0 {
+		return c.decodeMessage(br, ctx, true)
+	}
+	offBits := senderIdxBits(len(hist))
+	var out strings.Builder
+	for {
+		tag, err := br.ReadBits(2)
+		if err != nil {
+			return "", err
+		}
+		switch tag {
+		case 0:
+			return out.String(), nil
+		case 1:
+			lit, err := c.decodeMessage(br, ctx, true)
+			if err != nil {
+				return "", err
+			}
+			out.WriteString(lit)
+		case 2:
+			var off uint32
+			if offBits > 0 {
+				off, err = br.ReadBits(offBits)
+				if err != nil {
+					return "", err
+				}
+			}
+			lc, err := br.ReadBits(4)
+			if err != nil {
+				return "", err
+			}
+			length := int(lc) + batchRefMinLen
+			if lc == 15 {
+				extra, err := readVarBits(br)
+				if err != nil {
+					return "", err
+				}
+				length = batchRefMinLen + 15 + int(extra)
+			}
+			if int(off)+length > len(hist) {
+				return "", errors.New("invalid batch backref")
+			}
+			for k := int(off); k < int(off)+length; k++ {
+				out.WriteRune(hist[k])
+			}
+		default:
+			return "", errors.New("invalid batch text chunk tag")
+		}
+	}
+}
+
+func appendBatchHist(hist []rune, text string, pairPos map[uint64]int) []rune {
+	if len(text) == 0 {
+		return hist
+	}
+	start := len(hist)
+	for _, r := range text {
+		hist = append(hist, r)
+	}
+	if len(hist) > batchHistMax {
+		drop := len(hist) - batchHistMax
+		copy(hist, hist[drop:])
+		hist = hist[:batchHistMax]
+		if pairPos != nil {
+			clear(pairPos)
+			for i := 0; i+1 < len(hist); i++ {
+				pairPos[(uint64(hist[i])<<21)|uint64(hist[i+1])] = i
+			}
+		}
+		return hist
+	}
+	if pairPos != nil {
+		from := max(0, start-1)
+		for i := from; i+1 < len(hist); i++ {
+			pairPos[(uint64(hist[i])<<21)|uint64(hist[i+1])] = i
+		}
+	}
+	return hist
+}
 
 // EncodeBatch packs multiple short chat messages into a single compressed binary
 // payload using:
@@ -498,6 +684,8 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 
 	var senders [16]batchSender
 	numSenders := 0
+	var hist []rune
+	pairPos := make(map[uint64]int, 128)
 	prevSec := baseSec
 	for i, m := range msgs {
 		curSender := batchSender{m.User, m.Country, m.Gender, m.Age, m.Lang}
@@ -570,7 +758,8 @@ func (c *Codec) EncodeBatch(defaultCtx int, msgs []BatchMessage) []byte {
 		}
 
 		// All messages share one bit stream, without padding between them.
-		c.encodeMessage(bw, langCtx(m.Lang, defaultCtx), m.Text, true)
+		c.encodeBatchText(bw, langCtx(m.Lang, defaultCtx), m.Text, hist, pairPos)
+		hist = appendBatchHist(hist, m.Text, pairPos)
 	}
 
 	body := bw.FinishAllOnes()
@@ -610,6 +799,7 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 	out := make([]BatchMessage, 0, min(count, 256))
 	var senders [16]batchSender
 	numSenders := 0
+	var hist []rune
 	prevSec := baseSec
 	for i := uint64(0); i < count; i++ {
 		flags, err := br.ReadBits(4)
@@ -709,10 +899,11 @@ func (c *Codec) DecodeBatch(data []byte) ([]BatchMessage, error) {
 			waitPtr = &w
 		}
 
-		txt, err := c.decodeMessage(br, langCtx(s.lang, defaultCtx), true)
+		txt, err := c.decodeBatchText(br, langCtx(s.lang, defaultCtx), hist)
 		if err != nil {
 			return nil, err
 		}
+		hist = appendBatchHist(hist, txt, nil)
 
 		out = append(out, BatchMessage{
 			ID:          id,

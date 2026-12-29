@@ -199,6 +199,7 @@ export class Decoder {
     const defaultCtx = r.bits(5);
     const out = [];
     const senders = [];
+    const hist = [];
     for (let i = 0n; i < count; i++) {
       const flags = r.bits(4);
       if (r.bit()) {
@@ -233,7 +234,33 @@ export class Decoder {
       }
       const { user, country, gender, age, lang } = sender;
       const wait = flags & 8 ? r.varint() : null;
-      const text = this.#message(r, lang ? ctxFor(lang) : defaultCtx, true);
+      const msgCtx = lang ? ctxFor(lang) : defaultCtx;
+      let text;
+      if (hist.length >= 3 && r.bit() === 1) {
+        const offBits = hist.length > 1 ? 32 - Math.clz32(hist.length - 1) : 0;
+        text = "";
+        for (;;) {
+          const tag = r.bits(2);
+          if (tag === 0) break;
+          if (tag === 1) {
+            text += this.#message(r, msgCtx, true);
+          } else if (tag === 2) {
+            const off = offBits > 0 ? r.bits(offBits) : 0;
+            const lc = r.bits(4);
+            const length = lc < 15 ? 3 + lc : 18 + r.varint();
+            if (off + length > hist.length) throw new Error("kc1: invalid batch backref");
+            text += hist.slice(off, off + length).join("");
+          } else {
+            throw new Error("kc1: invalid batch text chunk tag");
+          }
+        }
+      } else {
+        text = this.#message(r, msgCtx, true);
+      }
+      if (text.length > 0) {
+        for (const ch of text) hist.push(ch);
+        if (hist.length > 1024) hist.splice(0, hist.length - 1024);
+      }
       out.push({
         id, user, country, gender, age, lang, text,
         ai: (flags & 2) !== 0,

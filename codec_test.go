@@ -123,6 +123,42 @@ func TestEncodeDecodeBatchSenderTable(t *testing.T) {
 	t.Logf("BATCH alternating senders (8 msgs): JSON=%dB -> KC1=%dB (%.1f%% smaller)", len(rawJSON), len(packed), savedPct)
 }
 
+func TestEncodeDecodeBatchCrossMsgBackref(t *testing.T) {
+	nowMs := int64(1798435200000)
+	// Realistic multilingual tourist chat discussing Gyeongbokgung wait times and food.
+	msgs := []BatchMessage{
+		{ID: "1", User: "Mika", Country: "JP", Gender: "F", Age: "20", Lang: "ko", Text: "지금 경복궁 동문 대기 20분이에요! 한복 줄은 5분이에요.", CreatedAtMs: nowMs},
+		{ID: "2", User: "Minjun", Country: "KR", Gender: "M", Age: "30", Lang: "ko", Text: "오 경복궁 동문 대기 20분이면 괜찮네요. 한복 줄은 5분이에요? 진짜 빠르다!", CreatedAtMs: nowMs + 2000},
+		{ID: "3", User: "Sofia", Country: "ES", Gender: "F", Age: "20", Lang: "en", Verified: true, Text: "Gyeongbokgung east gate wait is 20 minutes right now!", CreatedAtMs: nowMs + 4000},
+		{ID: "4", User: "Alex", Country: "US", Gender: "M", Age: "20", Lang: "en", Text: "Thanks! Heading to Gyeongbokgung east gate right now!", CreatedAtMs: nowMs + 6000},
+		{ID: "5", User: "Wei", Country: "CN", Gender: "M", Age: "30", Lang: "zh", Text: "景福宫东门排队20分钟，穿韩服免费入场只要5分钟。", CreatedAtMs: nowMs + 8000},
+		{ID: "6", User: "Lin", Country: "CN", Gender: "F", Age: "20", Lang: "zh", Text: "太好了！景福宫东门排队20分钟，我们马上穿韩服免费入场。", CreatedAtMs: nowMs + 9000},
+		{ID: "7", User: "Mika", Country: "JP", Gender: "F", Age: "20", Lang: "ko", Text: "근처에 토속촌 삼계탕 추천해요! 경복궁 동문에서 가까워요.", CreatedAtMs: nowMs + 12000},
+		{ID: "8", User: "Minjun", Country: "KR", Gender: "M", Age: "30", Lang: "ko", Text: "저도 토속촌 삼계탕 추천해요! 경복궁 동문에서 걸어서 5분이에요.", CreatedAtMs: nowMs + 15000},
+	}
+	rawJSON, _ := json.Marshal(msgs)
+	packed := codec.EncodeBatch(CtxKo, msgs)
+	decoded, err := codec.DecodeBatch(packed)
+	if err != nil {
+		t.Fatalf("DecodeBatch: %v", err)
+	}
+	if len(decoded) != len(msgs) {
+		t.Fatalf("got %d messages, want %d", len(decoded), len(msgs))
+	}
+	for i := range msgs {
+		if decoded[i] != msgs[i] {
+			t.Fatalf("msg[%d] mismatch:\n got: %+v\nwant: %+v", i, decoded[i], msgs[i])
+		}
+	}
+	// Compare packed batch size vs sum of individual EncodeText calls.
+	indivText := 0
+	for _, m := range msgs {
+		indivText += len(codec.EncodeText(CtxFor(m.Lang), m.Text))
+	}
+	savedPct := (1.0 - float64(len(packed))/float64(len(rawJSON))) * 100.0
+	t.Logf("BATCH cross-msg (8 msgs): JSON=%dB -> KC1=%dB (%.1f%% smaller; indiv texts alone=%dB)", len(rawJSON), len(packed), savedPct, indivText)
+}
+
 func BenchmarkDecode(b *testing.B) {
 	for _, bc := range []struct {
 		name string
