@@ -83,9 +83,9 @@ v0.8.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 | Greek | 200 | 11,734 B | **1,925 B (83.6%)** | 61.2% (fallback) | — |
 | Persian | 200 | 11,984 B | **2,085 B (82.6%)** | 63.0% (fallback) | — |
 
-### Universal Unicode & Classical Alphabet Fallback (Unmodeled Scripts)
+### Universal Unicode & Classical Alphabet Fallback (Unmodeled / Unknown-Language Scripts)
 
-Languages without a dedicated model still compress at **60–75%** with zero model files (`go test -v -run TestUniversalUnicodeFallback`):
+Languages without a dedicated model (or messages encoded in `CtxLatin` when the language is unknown) still compress at **60–75%** for non-Latin scripts with zero model files (`go test -v -run TestUniversalUnicodeFallback`):
 
 - **Classical alphabets** (Greek, Armenian, Hebrew, Georgian, Arabic/Persian/Urdu): routed to a compact
   zero-table frequency-ordered canonical Huffman coder (`id=6`) with bicameral `SHIFT` case folding and inline punctuation.
@@ -97,7 +97,7 @@ Languages without a dedicated model still compress at **60–75%** with zero mod
   Unicode window** computing the exact `min..max` codepoint span (5–8 bits/char) and automatically picking the
   shorter of tight bit-packing (`id=4`) or **Adaptive-Width Move-To-Front (MTF-16, 1–5 bits/hit, `id=5`)**.
 
-| Unmodeled Script / Language | Mode | UTF-8 | kc1 Fallback | Saved |
+| Script / Language (`CtxLatin` fallback) | Mode | UTF-8 | kc1 Fallback | Saved |
 | :-- | :-- | --: | --: | --: |
 | Georgian | Classical Huffman | 118 B | **29 B** | **75.4%** |
 | Bengali | Algebraic MTF-16 | 126 B | **41 B** | **67.5%** |
@@ -131,8 +131,8 @@ harmony in Turkish/Hungarian/Finnish, palatalization in Slavic languages, and ba
 
 What differs between languages was chosen on sentences kept out of training:
 
-- **Dictionary.** 8,192 words (4,096 for Thai; 12,288 for Portuguese and Polish). Words are up to
-  7 (Hindi) to 18 (Filipino, Thai) characters.
+- **Dictionary.** 8,192 words (4,096 for Thai; 12,288 for Portuguese, Polish, Turkish, Hungarian, Finnish, Czech,
+  Ukrainian, and Hebrew). Words are up to 7 (Hindi) to 18 (Filipino, Thai) characters.
 - **Capitals** are a shift and a small letter, and the one at the start of a sentence is left out.
 - **Japanese.** Kana outside the dictionary are split into a base letter, its mark (dakuten, handakuten or small),
   and hiragana or katakana. A mark is only coded after a base that can carry one, with codes that depend on
