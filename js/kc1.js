@@ -1003,9 +1003,12 @@ class Model {
   }
 
   readRaw(r) {
-    if (this.rawBits > 0 && r.bit() === 1) return this.rawFirst + r.bits(this.rawBits);
-    if (r.bit() === 1) return 0x1f300 + r.bits(11);
-    return r.rune();
+    if (this.rawBits > 0) {
+      if (r.bit() === 1) return this.rawFirst + r.bits(this.rawBits);
+      if (r.bit() === 1) return 0x1f300 + r.bits(11);
+      return r.rune();
+    }
+    return r.tableRune();
   }
 
   read(r, framed) {

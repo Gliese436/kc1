@@ -1,6 +1,6 @@
 {
   "name": "kc1",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Decoder for kc1, which compresses short chat messages",
   "type": "module",
   "exports": { ".": { "types": "./js/kc1.d.ts", "default": "./js/kc1.js" } },

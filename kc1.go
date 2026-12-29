@@ -341,11 +341,17 @@ func (m *modelCoder) write(w *bitWriter, steps []lm.Step) {
 			}
 			continue
 		}
-		if lm.InEmoji(s.Raw) {
+		if s.Raw >= 0x00C0 && s.Raw <= 0x017F {
 			w.WriteBits(1, 1)
+			w.WriteBits(uint32(s.Raw-0x00C0), 8)
+		} else if s.Raw >= 0x0218 && s.Raw <= 0x021B {
+			w.WriteBits(1, 1)
+			w.WriteBits(uint32(192+(s.Raw-0x0218)), 8)
+		} else if lm.InEmoji(s.Raw) {
+			w.WriteBits(0b01, 2)
 			w.WriteBits(uint32(s.Raw-lm.EmojiFirst), lm.EmojiBits)
 		} else {
-			w.WriteBits(0, 1)
+			w.WriteBits(0b00, 2)
 			writeRawRune(w, s.Raw)
 		}
 	}
@@ -361,16 +367,17 @@ func (m *modelCoder) readRaw(r *bitReader) (rune, error) {
 			v, err := r.ReadBits(uint8(m.lm.RawBits))
 			return m.lm.RawFirst + rune(v), err
 		}
+		emoji, err := r.ReadBit()
+		if err != nil {
+			return 0, err
+		}
+		if emoji == 1 {
+			v, err := r.ReadBits(lm.EmojiBits)
+			return lm.EmojiFirst + rune(v), err
+		}
+		return readRawRune(r)
 	}
-	emoji, err := r.ReadBit()
-	if err != nil {
-		return 0, err
-	}
-	if emoji == 1 {
-		v, err := r.ReadBits(lm.EmojiBits)
-		return lm.EmojiFirst + rune(v), err
-	}
-	return readRawRune(r)
+	return readTableRawRune(r)
 }
 
 func (m *modelCoder) read(r *bitReader, framed bool) (string, error) {

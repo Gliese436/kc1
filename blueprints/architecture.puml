@@ -41,7 +41,7 @@ skinparam arrow {
   FontSize 10
 }
 
-title <size:24><color:#58A6FF><b>kc1 v0.9.0 — Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 30 Modeled Languages (Full 5-bit Table) | Abugida, Classical & Algebraic Fallback | Wire Format v8 (batchVer=8, kc1model2)</color></size>
+title <size:24><color:#58A6FF><b>kc1 v0.10.0: Full System Architecture Blueprint (Monolith)</b></color></size>\n<size:12><color:#8B949E>Pure Go + Zero-Dependency JS | 30 Modeled Languages (17 at 12,288/16-class) | Abugida, Classical & Algebraic Fallback | Wire Format v9 (batchVer=9, kc1model2)</color></size>
 
 ' ============================================================================
 ' LAYER 1: PUBLIC API & LANGUAGE FACADE
@@ -102,8 +102,8 @@ package "2. Wire Format v5 (codec.go, meta.go, kc1.go)" as L2 #161B26 {
     Zero EOF symbol overhead (all-1s reserved sentinel)
   }
 
-  class "Batch Packet Frame (EncodeBatch, batchVer = 8)" as BatchWire {
-    [2B] Magic: 'K','C' | [1B] Version: 0x08
+  class "Batch Packet Frame (EncodeBatch, batchVer = 9)" as BatchWire {
+    [2B] Magic: 'K','C' | [1B] Version: 0x09
     [uvarint] msgCount | [varint] baseSec (epoch/1000)
     [5b] defaultCtx (0..31)
     == Per Message (Continuous Bitstream, Zero Inter-Msg Padding) ==
@@ -180,8 +180,9 @@ package "3. High-Speed Language Model Engine (internal/lm/)" as L3 #121D24 {
       '01' + 11b: Universal Emoji Window (U+1F300..U+1FAFF)
       '00' + 21b: Full Unicode Codepoint
     If RawBits == 0:
-      '1'  + 11b: Universal Emoji Window (U+1F300..U+1FAFF)
-      '0'  + 21b: Full Unicode Codepoint
+      '1'  + 8b:  Latin-Ext (U+00C0..017F, 0218..021B)
+      '01' + 11b: Universal Emoji Window (U+1F300..U+1FAFF)
+      '00' + 21b: Full Unicode Codepoint
   }
 
   LMModel *-- CSRTrie

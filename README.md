@@ -48,40 +48,40 @@ Use a CDN that sends a JavaScript content type: browsers refuse modules from raw
 ## Results
 
 Bytes saved on held-out sentences, encoded one at a time (`go test -v -run HeldOut`), against
-v0.8.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
+v0.9.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 
-| Text | Lines | UTF-8 | kc1 | v0.8.0 | rmw-utf8 |
+| Text | Lines | UTF-8 | kc1 | v0.9.0 | rmw-utf8 |
 | :-- | --: | --: | --: | --: | --: |
 | Simplified Chinese | 57 | 4,790 B | **1,336 B (72.1%)** | 72.1% | 68.8% |
 | Traditional Chinese | 30 | 2,313 B | **705 B (69.5%)** | 69.5% | 57.4% |
-| Filipino | 200 | 7,984 B | **2,291 B (71.3%)** | 71.3% | 9.4% |
+| Filipino | 200 | 7,984 B | **2,229 B (72.1%)** | 71.3% | 9.4% |
 | Indonesian | 200 | 8,526 B | **2,106 B (75.3%)** | 75.3% | 8.3% |
 | Malay | 200 | 8,592 B | **2,225 B (74.1%)** | 74.1% | 6.6% |
-| English | 200 | 9,738 B | **2,956 B (69.6%)** | 69.6% | 54.5% |
-| Japanese | 200 | 12,706 B | **3,029 B (76.2%)** | 76.2% | 54.4% |
-| Russian | 200 | 15,785 B | **2,876 B (81.8%)** | 81.8% | 26.9% |
-| French | 200 | 10,142 B | **2,655 B (73.8%)** | 73.8% | 15.5% |
+| English | 200 | 9,738 B | **2,820 B (71.0%)** | 69.6% | 54.5% |
+| Japanese | 200 | 12,706 B | **2,960 B (76.7%)** | 76.2% | 54.4% |
+| Russian | 200 | 15,785 B | **2,754 B (82.6%)** | 81.8% | 26.9% |
+| French | 200 | 10,142 B | **2,558 B (74.8%)** | 73.8% | 15.5% |
 | Hindi | 200 | 18,347 B | **2,324 B (87.3%)** | 87.3% | 4.1% |
 | Vietnamese | 200 | 11,326 B | **2,540 B (77.6%)** | 77.6% | -7.0% |
 | Thai | 200 | 13,212 B | **1,541 B (88.3%)** | 88.3% | 1.7% |
 | Korean | 200 | 8,471 B | **2,046 B (75.8%)** | 75.8% | -0.3% |
-| Spanish | 200 | 7,675 B | **2,087 B (72.8%)** | 72.8% | — |
-| German | 200 | 8,510 B | **2,254 B (73.5%)** | 73.5% | — |
-| Italian | 200 | 7,703 B | **2,119 B (72.5%)** | 72.5% | — |
-| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | 72.7% | — |
-| Turkish | 200 | 8,032 B | **2,134 B (73.4%)** | 72.4% | — |
-| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | 79.6% | — |
-| Dutch | 200 | 7,893 B | **2,164 B (72.6%)** | 72.6% | — |
-| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | 72.0% | — |
-| Hungarian | 200 | 8,863 B | **2,510 B (71.7%)** | 24.6% (fallback) | — |
-| Finnish | 200 | 7,979 B | **2,117 B (73.5%)** | ~22% (fallback) | — |
-| Czech | 200 | 7,741 B | **2,296 B (70.3%)** | 21.2% (fallback) | — |
-| Swedish | 200 | 7,102 B | **1,918 B (73.0%)** | ~25% (fallback) | — |
-| Romanian | 200 | 8,055 B | **2,197 B (72.7%)** | 25.4% (fallback) | — |
-| Ukrainian | 200 | 11,898 B | **2,047 B (82.8%)** | ~55% (fallback) | — |
-| Hebrew | 200 | 9,539 B | **1,836 B (80.8%)** | 63.1% (fallback) | — |
-| Greek | 200 | 11,734 B | **1,925 B (83.6%)** | 61.2% (fallback) | — |
-| Persian | 200 | 11,984 B | **2,085 B (82.6%)** | 63.0% (fallback) | — |
+| Spanish | 200 | 7,675 B | **2,009 B (73.8%)** | 72.8% | - |
+| German | 200 | 8,510 B | **2,176 B (74.4%)** | 73.5% | - |
+| Italian | 200 | 7,703 B | **2,052 B (73.4%)** | 72.5% | - |
+| Portuguese | 200 | 8,022 B | **2,189 B (72.7%)** | 72.7% | - |
+| Turkish | 200 | 8,032 B | **2,134 B (73.4%)** | 73.4% | - |
+| Arabic | 200 | 8,547 B | **1,746 B (79.6%)** | 79.6% | - |
+| Dutch | 200 | 7,893 B | **2,082 B (73.6%)** | 72.6% | - |
+| Polish | 200 | 8,089 B | **2,265 B (72.0%)** | 72.0% | - |
+| Hungarian | 200 | 8,863 B | **2,510 B (71.7%)** | 71.7% | - |
+| Finnish | 200 | 7,979 B | **2,117 B (73.5%)** | 73.5% | - |
+| Czech | 200 | 7,741 B | **2,296 B (70.3%)** | 70.3% | - |
+| Swedish | 200 | 7,102 B | **1,918 B (73.0%)** | 73.0% | - |
+| Romanian | 200 | 8,055 B | **2,197 B (72.7%)** | 72.7% | - |
+| Ukrainian | 200 | 11,898 B | **2,047 B (82.8%)** | 82.8% | - |
+| Hebrew | 200 | 9,539 B | **1,836 B (80.8%)** | 80.8% | - |
+| Greek | 200 | 11,734 B | **1,925 B (83.6%)** | 83.6% | - |
+| Persian | 200 | 11,984 B | **2,085 B (82.6%)** | 82.6% | - |
 
 ### Universal Unicode & Classical Alphabet Fallback (Unmodeled / Unknown-Language Scripts)
 
@@ -131,14 +131,16 @@ harmony in Turkish/Hungarian/Finnish, palatalization in Slavic languages, and ba
 
 What differs between languages was chosen on sentences kept out of training:
 
-- **Dictionary.** 8,192 words (4,096 for Thai; 12,288 for Portuguese, Polish, Turkish, Hungarian, Finnish, Czech,
-  Ukrainian, and Hebrew). Words are up to 7 (Hindi) to 18 (Filipino, Thai) characters.
+- **Dictionary.** 8,192 to 12,288 words (4,096 for Thai; 12,288 for 17 major languages). Words are up to
+  7 (Hindi) to 18 (Filipino, Thai) characters.
 - **Capitals** are a shift and a small letter, and the one at the start of a sentence is left out.
 - **Japanese.** Kana outside the dictionary are split into a base letter, its mark (dakuten, handakuten or small),
   and hiragana or katakana. A mark is only coded after a base that can carry one, with codes that depend on
   the base and on what is before it (a small ょ is likely after き).
-- **Characters outside the dictionary** take compact window bits (15 in Chinese/Japanese, 14 in Korean, 7–8 in
-  Russian, Hindi, Thai, and Vietnamese) and 11 bits for common emoji (U+1F300–U+1FAFF), instead of 21.
+- **Characters outside the dictionary** take compact window bits (15 in Chinese/Japanese, 14 in Korean, 7-8 in
+  Russian, Hindi, Thai, Vietnamese, Arabic, Ukrainian, Hebrew, Greek, Persian, Turkish, Polish, Hungarian, Czech,
+  and Romanian), 9 bits for Latin-Extended (`U+00C0..U+017F`, `U+0218..U+021B`) in Latin-script models, and 11 bits
+  for common emoji (`U+1F300..U+1FAFF`), instead of 21.
 - Splitting Korean syllables into jamo, and Vietnamese letters from their tones, both made messages longer, so
   neither is done.
 

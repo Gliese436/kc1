@@ -600,10 +600,13 @@ func (m *Model) RawCost(r rune) int {
 		}
 		return 2 + 21
 	}
-	if InEmoji(r) {
-		return 1 + EmojiBits
+	if (r >= 0x00C0 && r <= 0x017F) || (r >= 0x0218 && r <= 0x021B) {
+		return 1 + 8
 	}
-	return 1 + 21
+	if InEmoji(r) {
+		return 2 + EmojiBits
+	}
+	return 2 + 21
 }
 
 // InWindow reports whether the short form of a bare character can be used for r.
