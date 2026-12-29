@@ -78,13 +78,17 @@ v0.5.0 and [rmw-utf8](https://github.com/rmw-link/rmw-utf8) 0.0.6:
 
 Languages without a dedicated model still compress at **60–75%** with zero model files (`go test -v -run TestUniversalUnicodeFallback`):
 
-- **Classical alphabets** (Greek, Armenian, Hebrew, Georgian): routed to a compact zero-table frequency-ordered
-  canonical Huffman coder (`id=6`) with bicameral `SHIFT` case folding and inline punctuation.
+- **Classical alphabets** (Greek, Armenian, Hebrew, Georgian, Arabic/Persian/Urdu): routed to a compact
+  zero-table frequency-ordered canonical Huffman coder (`id=6`) with bicameral `SHIFT` case folding and inline punctuation.
+- **Ge'ez / Ethiopic abugida** (Amharic, Liturgical Ge'ez, Tigrinya): decomposed by its Unicode abugida grid
+  (`consonant_row = (r-0x1200)>>3`, `vowel_order = (r-0x1200)&7`, `id=7`) with frequency-ordered Huffman tables.
+- **Compact Latin-Extended & Emoji escapes**: Latin-1 / Latin Extended-A + Romanian (`U+00C0..U+017F`, `U+0218..U+021B`)
+  take 9 bits instead of 21, and Emoji (`U+1F300..U+1FAFF`) take 13 bits in script-table mode.
 - **All other Unicode scripts** (Bengali, Tamil, Myanmar, Khmer, Lao, etc.): compressed via an **algebraic
   Unicode window** computing the exact `min..max` codepoint span (5–8 bits/char) and automatically picking the
   shorter of tight bit-packing (`id=4`) or **Adaptive-Width Move-To-Front (MTF-16, 1–5 bits/hit, `id=5`)**.
 
-| Unmodeled Script | Mode | UTF-8 | kc1 Fallback | Saved |
+| Unmodeled Script / Language | Mode | UTF-8 | kc1 Fallback | Saved |
 | :-- | :-- | --: | --: | --: |
 | Georgian | Classical Huffman | 118 B | **29 B** | **75.4%** |
 | Bengali | Algebraic MTF-16 | 126 B | **41 B** | **67.5%** |
@@ -92,9 +96,16 @@ Languages without a dedicated model still compress at **60–75%** with zero mod
 | Myanmar | Algebraic MTF-16 | 113 B | **38 B** | **66.4%** |
 | Khmer | Algebraic Tight | 109 B | **37 B** | **66.1%** |
 | Lao | Algebraic MTF-16 | 106 B | **36 B** | **66.0%** |
+| Liturgical Ge'ez | Abugida Decomp | 112 B | **39 B** | **65.2%** |
+| Amharic | Abugida Decomp | 114 B | **40 B** | **64.9%** |
 | Hebrew | Classical Huffman | 84 B | **31 B** | **63.1%** |
+| Persian | Classical Huffman | 81 B | **30 B** | **63.0%** |
 | Greek | Classical Huffman | 98 B | **38 B** | **61.2%** |
 | Armenian | Classical Huffman | 76 B | **30 B** | **60.5%** |
+| Urdu | Classical Huffman | 85 B | **34 B** | **60.0%** |
+| Romanian | Latin + Compact Ext | 63 B | **47 B** | **25.4%** |
+| Hungarian | Latin + Compact Ext | 65 B | **49 B** | **24.6%** |
+| Czech | Latin + Compact Ext | 66 B | **52 B** | **21.2%** |
 
 The Chinese sentences were written by an LLM. The others are from Tatoeba, like the training text,
 though without sentences that nearly repeat one in it. Expect less on text of another kind.

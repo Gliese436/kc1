@@ -18,7 +18,8 @@ const (
 	scriptThai         = 3 // Thai U+0E01..U+0E7E (1..126), space=0, 7 bits/char, 127=end
 	scriptUnicodeTight = 4 // Algebraic min..max tight window (5..8 bits/char)
 	scriptUnicodeMTF   = 5 // Algebraic min..max + Adaptive-Width MTF-16 (1..5 bits/hit)
-	scriptClassical    = 6 // Zero-table frequency-ordered Huffman for classical alphabets (Greek, Armenian, Hebrew, Georgian)
+	scriptClassical    = 6 // Zero-table frequency-ordered Huffman (Greek, Armenian, Hebrew, Georgian, Arabic/Persian/Urdu)
+	scriptGeez         = 7 // Ge'ez/Amharic abugida (consonant_row + vowel_order) Huffman decomposition
 )
 
 const (
@@ -26,15 +27,17 @@ const (
 	classicalArmenian = 1
 	classicalHebrew   = 2
 	classicalGeorgian = 3
+	classicalArabic   = 4
 )
 
 const classicalPunct = ",.?!;:-"
 
-var classicalAlphabets = [4]string{
+var classicalAlphabets = [5]string{
 	classicalGreek:    " αεοιντσρηυπκμλδγάωέίόύήώςχθφβξζψϋϊ",
 	classicalArmenian: " անեիրսոկտմըդհլւվգպյբզէցշքչթխծձղճջռփժօֆև",
 	classicalHebrew:   " יוהלמרתאנבשעכדקפצגסחטזךםןףץ",
 	classicalGeorgian: " აიესრნომთლდკბგუვზცწხშჩტპყძჭჯღფქჟჰ",
+	classicalArabic:   " ایينمرودتبهسكلقشفزجعحخغصضطظثذپچژگکأإآةؤئٹڈڑںہھۓےى،؟",
 }
 
 type classicalCoder struct {
@@ -45,7 +48,28 @@ type classicalCoder struct {
 	huff     *huffTable
 }
 
-var classicalCoders [4]*classicalCoder
+var classicalCoders [5]*classicalCoder
+
+// Ge'ez/Ethiopic abugida (U+1200..U+137F): rune = 0x1200 + row*8 + order.
+var geezTopRows = []rune{
+	0x1208, 0x1218, 0x1260, 0x1270, 0x1290, 0x12A0, 0x12A8, 0x12C8,
+	0x12E8, 0x12F0, 0x1308, 0x1228, 0x1230, 0x1200, 0x1240, 0x1210,
+	0x1220, 0x12D8, 0x12D0, 0x1320, 0x1348, 0x1238, 0x1278, 0x1280,
+	0x1338, 0x1268, 0x1298, 0x12B8, 0x12E0, 0x1300, 0x1328, 0x1330,
+	0x1340, 0x1350,
+}
+
+const geezPunct = ".,?!:;።፣፤"
+
+var geezCoder struct {
+	syms      []rune // ' ', punct..., 0 (END), then 48 consonant row bases (0x1200..0x1378 step 8)
+	punctMap  map[rune]int
+	rowMap    [48]int
+	endSym    int
+	rowStart  int
+	rowHuff   *huffTable
+	orderHuff *huffTable
+}
 
 func init() {
 	for id, alpha := range classicalAlphabets {
@@ -94,6 +118,94 @@ func init() {
 			endSym:   endSym,
 			huff:     buildCanonicalHuffman(weights, false),
 		}
+	}
+
+	// Build Ge'ez abugida (consonant_row + vowel_order) Huffman tables.
+	geezCoder.punctMap = make(map[rune]int, 16)
+	var gSyms []rune
+	var gWeights []int
+	gSyms = append(gSyms, ' ')
+	gWeights = append(gWeights, 220)
+	geezCoder.punctMap[' '] = 0
+	for _, r := range geezPunct {
+		geezCoder.punctMap[r] = len(gSyms)
+		gSyms = append(gSyms, r)
+		gWeights = append(gWeights, 12)
+	}
+	geezCoder.endSym = len(gSyms)
+	gSyms = append(gSyms, 0)
+	gWeights = append(gWeights, 15)
+	geezCoder.rowStart = len(gSyms)
+
+	var seenRow [48]bool
+	rank := 0
+	addRow := func(base rune) {
+		idx := int((base - 0x1200) >> 3)
+		if seenRow[idx] {
+			return
+		}
+		seenRow[idx] = true
+		geezCoder.rowMap[idx] = len(gSyms)
+		gSyms = append(gSyms, base)
+		gWeights = append(gWeights, max(2, 1400/(rank*10+15)))
+		rank++
+	}
+	for _, b := range geezTopRows {
+		addRow(b)
+	}
+	for b := rune(0x1200); b < 0x1380; b += 8 {
+		addRow(b)
+	}
+	geezCoder.syms = gSyms
+	geezCoder.rowHuff = buildCanonicalHuffman(gWeights, false)
+	// Vowel order weights: 0=ä, 1=u, 2=i, 3=a, 4=e, 5=ə, 6=o, 7=wa
+	geezCoder.orderHuff = buildCanonicalHuffman([]int{280, 70, 95, 160, 45, 310, 45, 20}, false)
+}
+
+func isGeezRune(r rune) bool { return r >= 0x1200 && r <= 0x137F }
+
+func encodeGeezRun(w *bitWriter, text string) int {
+	pos := 0
+	for pos < len(text) {
+		r, sz := utf8.DecodeRuneInString(text[pos:])
+		if isGeezRune(r) {
+			rowIdx := int((r - 0x1200) >> 3)
+			order := int((r - 0x1200) & 7)
+			geezCoder.rowHuff.encode(w, geezCoder.rowMap[rowIdx])
+			geezCoder.orderHuff.encode(w, order)
+			pos += sz
+			continue
+		}
+		if sym, ok := geezCoder.punctMap[r]; ok {
+			geezCoder.rowHuff.encode(w, sym)
+			pos += sz
+			continue
+		}
+		break
+	}
+	geezCoder.rowHuff.encode(w, geezCoder.endSym)
+	return pos
+}
+
+func decodeGeezRun(r *bitReader) (string, error) {
+	var out strings.Builder
+	for {
+		sym, err := geezCoder.rowHuff.decode(r)
+		if err != nil {
+			return "", err
+		}
+		if sym == geezCoder.endSym {
+			return out.String(), nil
+		}
+		if sym < geezCoder.rowStart {
+			out.WriteRune(geezCoder.syms[sym])
+			continue
+		}
+		order, err := geezCoder.orderHuff.decode(r)
+		if err != nil {
+			return "", err
+		}
+		out.WriteRune(geezCoder.syms[sym] + rune(order))
 	}
 }
 
@@ -171,13 +283,17 @@ func detectClassicalScript(r rune) int {
 		return classicalHebrew
 	case (r >= 0x10D0 && r <= 0x10FA):
 		return classicalGeorgian
+	case (r >= 0x0600 && r <= 0x06FF):
+		if classicalCoders[classicalArabic].symMap[r] > 0 {
+			return classicalArabic
+		}
 	}
 	return -1
 }
 
 func encodeClassicalRun(w *bitWriter, cid int, text string) int {
 	cc := classicalCoders[cid]
-	w.WriteBits(uint32(cid&3), 2)
+	w.WriteBits(uint32(cid&7), 3)
 	pos := 0
 	for pos < len(text) {
 		r, sz := utf8.DecodeRuneInString(text[pos:])
@@ -197,9 +313,12 @@ func encodeClassicalRun(w *bitWriter, cid int, text string) int {
 }
 
 func decodeClassicalRun(r *bitReader) (string, error) {
-	cid, err := r.ReadBits(2)
+	cid, err := r.ReadBits(3)
 	if err != nil {
 		return "", err
+	}
+	if int(cid) >= len(classicalCoders) {
+		return "", errors.New("unknown classical script id")
 	}
 	cc := classicalCoders[cid]
 	var out strings.Builder
@@ -610,6 +729,9 @@ func decodeScriptRun(r *bitReader) (string, error) {
 	}
 	if scriptID == scriptClassical {
 		return decodeClassicalRun(r)
+	}
+	if scriptID == scriptGeez {
+		return decodeGeezRun(r)
 	}
 	if scriptID > scriptThai {
 		return "", errors.New("unknown script id")

@@ -291,6 +291,17 @@ class BitReader {
     return left <= 7 && (this.data[this.data.length - 1] & ones) === ones;
   }
 
+  tableRune() {
+    if (this.bit() === 1) {
+      const v = this.bits(8);
+      if (v < 192) return 0x00c0 + v;
+      if (v < 196) return 0x0218 + (v - 192);
+      throw new Error("kc1: invalid compact latin-ext code");
+    }
+    if (this.bit() === 1) return 0x1f300 + this.bits(11);
+    return this.rune();
+  }
+
   rune() {
     const v = this.bits(21);
     if (v > 0x10ffff || (v >= 0xd800 && v < 0xe000)) throw new Error("kc1: invalid character");
@@ -485,7 +496,7 @@ class Latin {
       case 3:
         return readScriptRun(r);
     }
-    return chr(r.rune());
+    return chr(r.tableRune());
   }
 }
 
@@ -528,7 +539,7 @@ class Korean {
       case 3:
         return readScriptRun(r);
     }
-    return chr(r.rune());
+    return chr(r.tableRune());
   }
 }
 
@@ -591,7 +602,7 @@ class Hanja {
       case 3:
         return readScriptRun(r);
       case 4:
-        return chr(r.rune());
+        return chr(r.tableRune());
     }
     state.fold = true;
     return "";
@@ -613,6 +624,7 @@ const classicalAlphabets = [
   " անեիրսոկտմըդհլւվգպյբզէցշքչթխծձղճջռփժօֆև",
   " יוהלמרתאנבשעכדקפצגסחטזךםןףץ",
   " აიესრნომთლდკბგუვზცწხშჩტპყძჭჯღფქჟჰ",
+  " ایينمرودتبهسكلقشفزجعحخغصضطظثذپچژگکأإآةؤئٹڈڑںہھۓےى،؟",
 ];
 const classicalPunct = ",.?!;:-";
 const greekAccentUpper = new Map([["ά", "Ά"], ["έ", "Έ"], ["ή", "Ή"], ["ί", "Ί"], ["ό", "Ό"], ["ύ", "Ύ"], ["ώ", "Ώ"]]);
@@ -645,8 +657,9 @@ const classicalCoders = classicalAlphabets.map((alpha) => {
 });
 
 function readClassicalRun(r) {
-  const cid = r.bits(2);
+  const cid = r.bits(3);
   const cc = classicalCoders[cid];
+  if (!cc) throw new Error("kc1: unknown classical script id");
   let out = "";
   let shifted = false;
   for (;;) {
@@ -678,9 +691,62 @@ function readClassicalRun(r) {
   }
 }
 
+const geezTopRows = [
+  0x1208, 0x1218, 0x1260, 0x1270, 0x1290, 0x12a0, 0x12a8, 0x12c8,
+  0x12e8, 0x12f0, 0x1308, 0x1228, 0x1230, 0x1200, 0x1240, 0x1210,
+  0x1220, 0x12d8, 0x12d0, 0x1320, 0x1348, 0x1238, 0x1278, 0x1280,
+  0x1338, 0x1268, 0x1298, 0x12b8, 0x12e0, 0x1300, 0x1328, 0x1330,
+  0x1340, 0x1350,
+];
+const geezPunct = ".,?!:;።፣፤";
+const geezCoder = (() => {
+  const syms = [" "];
+  const weights = [220];
+  for (const c of geezPunct) {
+    syms.push(c);
+    weights.push(12);
+  }
+  const endSym = syms.length;
+  syms.push("");
+  weights.push(15);
+  const rowStart = syms.length;
+  const seen = new Set();
+  let rank = 0;
+  const addRow = (b) => {
+    if (seen.has(b)) return;
+    seen.add(b);
+    syms.push(b);
+    weights.push(Math.max(2, Math.floor(1400 / (rank * 10 + 15))));
+    rank++;
+  };
+  for (const b of geezTopRows) addRow(b);
+  for (let b = 0x1200; b < 0x1380; b += 8) addRow(b);
+  return {
+    syms,
+    endSym,
+    rowStart,
+    rowHuff: new Huffman(weights, false),
+    orderHuff: new Huffman([280, 70, 95, 160, 45, 310, 45, 20], false),
+  };
+})();
+
+function readGeezRun(r) {
+  let out = "";
+  for (;;) {
+    const sym = geezCoder.rowHuff.read(r);
+    if (sym === geezCoder.endSym) return out;
+    if (sym < geezCoder.rowStart) {
+      out += geezCoder.syms[sym];
+      continue;
+    }
+    out += chr(geezCoder.syms[sym] + geezCoder.orderHuff.read(r));
+  }
+}
+
 function readScriptRun(r) {
   const id = r.bits(3);
   if (id === 6) return readClassicalRun(r);
+  if (id === 7) return readGeezRun(r);
   if (id === 4 || id === 5) {
     const width = 5 + r.bits(2);
     const isSMP = r.bit();

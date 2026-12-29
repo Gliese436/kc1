@@ -88,6 +88,13 @@ func TestUniversalUnicodeFallback(t *testing.T) {
 		{"georgian", "გამარჯობა, სად არის უახლოესი მეტროს სადგური?", 0.72},
 		{"armenian", "Բարև ձեզ, որտեղ է մոտակա մետրոյի կայարանը:", 0.55},
 		{"lao", "ສະບາຍດີ ຢູ່ໃກ້ໆນີ້ມີຮ້ານອາຫານແຊບໆບໍ່", 0.60},
+		{"amharic", "ወደ ጊዮንግቦክጉንግ ቤተ መንግሥት ለመግባት ምን ያህል ጊዜ ይጠብቃሉ?", 0.60},
+		{"geez", "አቡነ ዘበሰማያት ይትቀደስ ስምከ ትምጻእ መንግሥትከ ወይኩን ፈቃድከ", 0.60},
+		{"persian", "سلام، نزدیک اینجا رستوران خوب و ارزان کجاست؟", 0.55},
+		{"urdu", "السلام علیکم، یہاں قریب کوئی اچھا ریسٹورنٹ ہے؟", 0.55},
+		{"czech", "Dobrý den, jak dlouho se čeká na vstup do paláce Kjongbokkung?", 0.20},
+		{"hungarian", "Jó napot, mennyi a várakozási idő a Kjongbokkung palotánál?", 0.20},
+		{"romanian", "Bună ziua, cât durează așteptarea la palatul Gyeongbokgung?", 0.20},
 	}
 	for _, tc := range cases {
 		n := roundTrip(t, CtxLatin, tc.text)

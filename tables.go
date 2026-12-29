@@ -340,7 +340,57 @@ func (t *codecTables) encodeRaw(w *bitWriter, curCtx int, r rune) {
 	case CtxHanja:
 		t.hanjaHuff.encode(w, t.hanjaSymEscRaw)
 	}
+	// Compact Latin-1 / Latin Extended-A + Romanian (U+00C0..U+017F, U+0218..U+021B) in 9 bits,
+	// Emoji (U+1F300..U+1FAFF) in 13 bits, full Unicode in 23 bits.
+	if r >= 0x00C0 && r <= 0x017F {
+		w.WriteBits(1, 1)
+		w.WriteBits(uint32(r-0x00C0), 8)
+		return
+	}
+	if r >= 0x0218 && r <= 0x021B {
+		w.WriteBits(1, 1)
+		w.WriteBits(uint32(192+(r-0x0218)), 8)
+		return
+	}
+	if r >= 0x1F300 && r < 0x1F300+1<<11 {
+		w.WriteBits(0b01, 2)
+		w.WriteBits(uint32(r-0x1F300), 11)
+		return
+	}
+	w.WriteBits(0b00, 2)
 	writeRawRune(w, r)
+}
+
+func readTableRawRune(r *bitReader) (rune, error) {
+	lat, err := r.ReadBit()
+	if err != nil {
+		return 0, err
+	}
+	if lat == 1 {
+		v, err := r.ReadBits(8)
+		if err != nil {
+			return 0, err
+		}
+		if v < 192 {
+			return rune(0x00C0 + v), nil
+		}
+		if v < 196 {
+			return rune(0x0218 + (v - 192)), nil
+		}
+		return 0, errors.New("invalid compact latin-ext code")
+	}
+	em, err := r.ReadBit()
+	if err != nil {
+		return 0, err
+	}
+	if em == 1 {
+		v, err := r.ReadBits(11)
+		if err != nil {
+			return 0, err
+		}
+		return rune(0x1F300 + v), nil
+	}
+	return readRawRune(r)
 }
 
 func (t *codecTables) encodeTextInto(w *bitWriter, startCtx int, text string) {
@@ -527,7 +577,12 @@ func (t *codecTables) encodeTextInto(w *bitWriter, startCtx int, text string) {
 			}
 		}
 
-		// 5. Classical alphabet zero-table Huffman fallback (Greek, Armenian, Hebrew, Georgian).
+		// 5. Ge'ez/Amharic abugida decomposition & classical alphabet zero-table Huffman.
+		if isGeezRune(r) {
+			t.encodeEscScript(w, ctx, scriptGeez)
+			i += encodeGeezRun(w, text[i:])
+			continue
+		}
 		if cid := detectClassicalScript(r); cid >= 0 {
 			t.encodeEscScript(w, ctx, scriptClassical)
 			i += encodeClassicalRun(w, cid, text[i:])
@@ -590,7 +645,7 @@ func (t *codecTables) decodeNextToken(br *bitReader, ctx int, fold *bool) (strin
 			s, err := decodeScriptRun(br)
 			return s, ctx, err
 		case latinSymEscRaw:
-			ru, err := readRawRune(br)
+			ru, err := readTableRawRune(br)
 			if err != nil {
 				return "", ctx, err
 			}
@@ -638,7 +693,7 @@ func (t *codecTables) decodeNextToken(br *bitReader, ctx int, fold *bool) (strin
 			s, err := decodeScriptRun(br)
 			return s, ctx, err
 		case t.koSymEscRaw:
-			ru, err := readRawRune(br)
+			ru, err := readTableRawRune(br)
 			if err != nil {
 				return "", ctx, err
 			}
@@ -676,7 +731,7 @@ func (t *codecTables) decodeNextToken(br *bitReader, ctx int, fold *bool) (strin
 			s, err := decodeScriptRun(br)
 			return s, ctx, err
 		case t.hanjaSymEscRaw:
-			ru, err := readRawRune(br)
+			ru, err := readTableRawRune(br)
 			if err != nil {
 				return "", ctx, err
 			}
